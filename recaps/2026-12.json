@@ -3,7 +3,7 @@
   "title": "Итоги Ноября",
   "subtitle": "Твой месяц в музыке",
   "from": "2026-11-01",
-  "min_plays": 10,
+  "min_plays": 1,
   "theme": {
     "background": "#c62a2a",
     "background2": "#ac7e3e",
