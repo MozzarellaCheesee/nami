@@ -1,0 +1,49 @@
+{
+  "id": "tg-feedback-2026-12",
+  "active": true,
+  "badge": "Сообщество",
+  "title": "Присоединяйтесь к Telegram-каналу Nami",
+  "body": "Там выходят свежие сборки, опросы, и можно напрямую предложить идеи или сообщить об ошибке.",
+  "platforms": [
+    "android",
+    "desktop"
+  ],
+  "min_version": "1.1.50",
+  "show_mode": "once",
+  "dismissible": true,
+  "buttons": [
+    {
+      "label": "Перейти в Telegram-канал",
+      "url": "https://t.me/nami_player",
+      "primary": true,
+      "dismiss": true
+    },
+    {
+      "label": "Предложить идею",
+      "url": "https://t.me/nami_player",
+      "primary": false,
+      "dismiss": false
+    }
+  ],
+  "i18n": {
+    "en": {
+      "badge": "Community",
+      "title": "Join the Nami Telegram channel",
+      "body": "Get early builds, vote in polls, and share ideas or feedback.",
+      "buttons": [
+        {
+          "label": "Join in Telegram Channel",
+          "url": "https://t.me/nami_player",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "Suggest an idea",
+          "url": "https://t.me/nami_player",
+          "primary": false,
+          "dismiss": false
+        }
+      ]
+    }
+  }
+}
