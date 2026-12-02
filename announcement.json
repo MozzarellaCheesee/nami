@@ -1,0 +1,315 @@
+{
+  "id": "tg-feedback-2026-12-1",
+  "active": true,
+  "badge": "Сообщество",
+  "title": "Заглядывайте в Telegram-канал Nami",
+  "body": "Вся жизнь плеера происходит там: свежие тестовые сборки раньше всех, закулисье разработки и опросы, которые реально влияют на следующие обновления. Есть классная идея, пожелание или поймали странный баг? Пишите напрямую — давайте делать Nami лучше вместе!",
+  "platforms": [
+    "android",
+    "desktop"
+  ],
+  "min_version": "1.1.50",
+  "show_mode": "once",
+  "dismissible": true,
+  "buttons": [
+    {
+      "label": "Перейти в Telegram-канал",
+      "url": "https://t.me/dablyatch",
+      "primary": true,
+      "dismiss": true
+    },
+    {
+      "label": "Предложить идею",
+      "url": "https://t.me/dablyatch",
+      "primary": false,
+      "dismiss": true
+    }
+  ],
+  "i18n": {
+    "en": {
+      "badge": "Community",
+      "title": "Come hang out in the Nami Telegram channel",
+      "body": "That's where the heart of Nami beats: early test builds before anyone else, behind-the-scenes updates, and polls that genuinely shape what comes next. Got a wild idea, feature wish, or spotted a sneaky bug? Drop by and let's build a better player together!",
+      "buttons": [
+        {
+          "label": "Join Telegram Channel",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "Suggest an idea",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "ja": {
+      "badge": "コミュニティ",
+      "title": "Nami の Telegram チャンネルへようこそ",
+      "body": "最新のテストビルドの先行公開、開発の裏話、そして次のアップデートを左右するアンケートなど、Nami のすべてがここにあります。新機能のアイデアやちょっとした要望、バグの報告も大歓迎。一緒により良いプレーヤーを作っていきましょう！",
+      "buttons": [
+        {
+          "label": "Telegram チャンネルへ",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "アイデアを提案する",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "pl": {
+      "badge": "Społeczność",
+      "title": "Wpadnij na kanał Telegram Nami",
+      "body": "To tam bije serce Nami: świeże wersje testowe przed wszystkimi, kulisy prac i ankiety, które naprawdę wpływają na kolejne aktualizacje. Masz ciekawy pomysł, propozycję funkcji albo wpadłeś na dziwny błąd? Napisz śmiało — twórzmy lepszy odtwarzacz razem!",
+      "buttons": [
+        {
+          "label": "Przejdź do Telegrama",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "Zaproponuj pomysł",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "vi": {
+      "badge": "Cộng đồng",
+      "title": "Ghé thăm kênh Telegram của Nami",
+      "body": "Mọi nhịp đập của Nami đều ở đây: các bản dựng thử nghiệm sớm nhất, hậu trường phát triển và những cuộc bình chọn quyết định tính năng tiếp theo. Bạn có ý tưởng hay, góp ý hoặc bắt gặp lỗi lạ? Nhắn trực tiếp nhé — hãy cùng nhau làm Nami tuyệt vời hơn!",
+      "buttons": [
+        {
+          "label": "Vào kênh Telegram",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "Đề xuất ý tưởng",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "es": {
+      "badge": "Comunidad",
+      "title": "Pásate por el canal de Telegram de Nami",
+      "body": "Ahí es donde late el corazón de Nami: compilaciones de prueba antes que nadie, novedades entre bastidores y encuestas que de verdad deciden las próximas mejoras. ¿Tienes una buena idea o encontraste un error curioso? Escríbenos directo y construyamos juntos un mejor reproductor.",
+      "buttons": [
+        {
+          "label": "Ir al canal de Telegram",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "Proponer una idea",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "zh-CN": {
+      "badge": "社区",
+      "title": "欢迎加入 Nami 的 Telegram 频道",
+      "body": "这里是 Nami 最热闹的地方：抢先体验最新测试版、查看开发幕后花絮，还能通过投票决定下一个更新的方向。有好点子、新功能建议，或者遇到了奇怪的 Bug？欢迎直接来聊，一起把 Nami 打磨得更好！",
+      "buttons": [
+        {
+          "label": "前往 Telegram 频道",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "提出建议",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "zh-TW": {
+      "badge": "社群",
+      "title": "歡迎加入 Nami 的 Telegram 頻道",
+      "body": "這裡是 Nami 最熱鬧的地方：搶先體驗最新測試版、看開發幕後花絮，還能透過投票決定下一個更新的方向。有好點子、新功能建議，或遇到了奇怪的 Bug？歡迎直接來聊，一起把 Nami 打磨得更好！",
+      "buttons": [
+        {
+          "label": "前往 Telegram 頻道",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "提出建議",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "ar": {
+      "badge": "المجتمع",
+      "title": "انضم إلى قناة Nami على تيليجرام",
+      "body": "هناك ينبض قلب Nami: نسخ تجريبية مبكرة قبل الجميع، كواليس التطوير، واستطلاعات رأي تحدد شكل التحديثات القادمة. هل لديك فكرة رائعة، ميزة تتمنى إضافتها، أو واجهت مشكلة غريبة؟ تواصل مباشرة ولنصنع مشغلاً أفضل معًا!",
+      "buttons": [
+        {
+          "label": "الانتقال إلى قناة تيليجرام",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "اقترح فكرة",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "pt": {
+      "badge": "Comunidade",
+      "title": "Entre no canal do Telegram da Nami",
+      "body": "É lá que a Nami ganha vida: compilações de teste antes de todo mundo, bastidores do desenvolvimento e enquetes que realmente moldam as próximas atualizações. Tem uma ideia legal ou encontrou algum bug estranho? Mande direto por lá — vamos construir um player melhor juntos!",
+      "buttons": [
+        {
+          "label": "Abrir canal no Telegram",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "Sugerir uma ideia",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "fr": {
+      "badge": "Communauté",
+      "title": "Rejoins le canal Telegram de Nami",
+      "body": "C'est là que bat le cœur de Nami : versions de test en avant-première, coulisses du développement et sondages qui orientent vraiment les prochaines mises à jour. Une bonne idée, une envie ou un bug repéré ? Écris-nous directement et améliorons le lecteur ensemble !",
+      "buttons": [
+        {
+          "label": "Ouvrir le canal Telegram",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "Proposer une idée",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "de": {
+      "badge": "Community",
+      "title": "Schau im Nami-Telegram-Kanal vorbei",
+      "body": "Dort spielt die Musik hinter den Kulissen: frühe Test-Builds vor allen anderen, Einblicke in die Entwicklung und Umfragen, die das nächste Update wirklich mitgestalten. Du hast eine starke Idee oder einen seltsamen Bug entdeckt? Schreib direkt rein — lass uns Nami gemeinsam besser machen!",
+      "buttons": [
+        {
+          "label": "Zum Telegram-Kanal",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "Idee vorschlagen",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "ro": {
+      "badge": "Comunitate",
+      "title": "Intră pe canalul de Telegram Nami",
+      "body": "Acolo pulsează toată viața aplicației: versiuni de test înaintea tuturor, culisele dezvoltării și sondaje care chiar decid ce urmează în actualizări. Ai o idee tare, o dorință sau ai dat peste un bug ciudat? Scrie direct — hai să facem Nami mai bun împreună!",
+      "buttons": [
+        {
+          "label": "Deschide canalul Telegram",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "Propune o idee",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "uk": {
+      "badge": "Спільнота",
+      "title": "Зазирай у Telegram-канал Nami",
+      "body": "Усе життя плеєра відбувається саме там: свіжі тестові збірки раніше за всіх, залаштунки розробки та опитування, які реально впливають на наступні оновлення. Маєш круту ідею, побажання або спіймав дивний баг? Пиши напряму — робімо Nami кращим разом!",
+      "buttons": [
+        {
+          "label": "Перейти в Telegram-канал",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "Запропонувати ідею",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "it": {
+      "badge": "Community",
+      "title": "Passa sul canale Telegram di Nami",
+      "body": "È lì che batte il cuore di Nami: build di prova in anteprima, retroscena dello sviluppo e sondaggi che guidano davvero i prossimi aggiornamenti. Hai una bella idea o hai trovato un bug curioso? Scrivici direttamente — miglioriamo il player insieme!",
+      "buttons": [
+        {
+          "label": "Vai al canale Telegram",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "Suggerisci un'idea",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    },
+    "tr": {
+      "badge": "Topluluk",
+      "title": "Nami Telegram kanalına uğra",
+      "body": "Nami'nin kalbi orada atıyor: herkesten önce erken test sürümleri, geliştirme sürecinden notlar ve sıradaki güncellemeleri gerçekten şekillendiren anketler. Aklında güzel bir fikir mi var ya da garip bir hataya mı denk geldin? Doğrudan yaz — oynatıcıyı birlikte daha iyi hale getirelim!",
+      "buttons": [
+        {
+          "label": "Telegram Kanalına Git",
+          "url": "https://t.me/dablyatch",
+          "primary": true,
+          "dismiss": true
+        },
+        {
+          "label": "Fikir öner",
+          "url": "https://t.me/dablyatch",
+          "primary": false,
+          "dismiss": true
+        }
+      ]
+    }
+  }
+}
