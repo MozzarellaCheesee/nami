@@ -1,8 +1,8 @@
 {
   "id": "tg-feedback-2026-12",
-  "active": false,
+  "active": true,
   "badge": "Сообщество",
-  "title": "Test",
+  "title": "Присоединяйтесь к Telegram-каналу Nami",
   "body": "Там выходят свежие сборки, опросы, и можно напрямую предложить идеи или сообщить об ошибке.",
   "platforms": [
     "android",
