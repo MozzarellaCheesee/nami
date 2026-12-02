@@ -3,7 +3,10 @@
   "title": "Итоги Ноября",
   "subtitle": "Твой месяц в музыке",
   "from": "2026-11-01",
-  "min_plays": 0,
+  "to": "2026-11-30",
+  "available_from": "2026-12-01",
+  "available_until": "2026-12-03",
+  "min_plays": 1,
   "theme": {
     "background": "#c62a2a",
     "background2": "#ac7e3e",
@@ -179,7 +182,1101 @@
       }
     }
   ],
-  "to": "2026-11-30",
-  "available_from": "2026-12-01",
-  "available_until": "2026-12-03"
+  "i18n": {
+    "en": {
+      "title": "November Recap",
+      "subtitle": "Your month in music",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "Let's see how the last month of autumn 2026 sounded for you"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "You listened to music for"
+            },
+            {
+              "label": "{{plural:minutes|minute|minutes}}"
+            },
+            {
+              "text": "That's {{active_days}} {{plural:active_days|day|days}} out of {{period_days}}, with a {{streak_days}}-day streak"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artist of the month"
+            },
+            {},
+            {
+              "text": "{{top_artists.1.minutes}} {{plural:top_artists.1.minutes|minute|minutes}} together"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Most played tracks"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "New discoveries"
+            },
+            {
+              "text": "{{new_artists}} {{plural:new_artists|new artist|new artists}}"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "You listened most around {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Favorite day of the week — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "title": "11月のまとめ",
+      "subtitle": "あなたの音楽の1か月",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "2026年最後の秋がどんな音だったか振り返りましょう"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "音楽を聴いた時間"
+            },
+            {
+              "label": "分"
+            },
+            {
+              "text": "{{period_days}}日中{{active_days}}日聴き、最長連続記録は{{streak_days}}日でした"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "今月のアーティスト"
+            },
+            {},
+            {
+              "text": "一緒に過ごした時間 {{top_artists.1.minutes}} 分"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "よく聴いた曲"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "今月の新しい発見"
+            },
+            {
+              "text": "新しいアーティスト {{new_artists}} 組"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "よく聴いた時間帯は {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "お気に入りの曜日 — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "pl": {
+      "title": "Podsumowanie listopada",
+      "subtitle": "Twój miesiąc z muzyką",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "Zobaczmy, jak brzmiał Twój ostatni miesiąc jesieni 2026 roku"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Słuchałeś muzyki przez"
+            },
+            {
+              "label": "{{plural:minutes|minutę|minuty|minut}}"
+            },
+            {
+              "text": "To {{active_days}} {{plural:active_days|dzień|dni|dni}} z {{period_days}}, a najdłuższa seria to {{streak_days}} z rzędu"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artysta miesiąca"
+            },
+            {},
+            {
+              "text": "{{top_artists.1.minutes}} {{plural:top_artists.1.minutes|minuta|minuty|minut}} razem"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Najczęściej słuchane utwory"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Odkrycia miesiąca"
+            },
+            {
+              "text": "{{new_artists}} {{plural:new_artists|nowy artysta|nowych artystów|nowych artystów}}"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Najczęściej słuchałeś o {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Ulubiony dzień tygodnia — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "vi": {
+      "title": "Tổng kết tháng 11",
+      "subtitle": "Tháng âm nhạc của bạn",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "Hãy xem tháng cuối thu năm 2026 của bạn vang lên như thế nào"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Bạn đã nghe nhạc"
+            },
+            {
+              "label": "phút"
+            },
+            {
+              "text": "{{active_days}} ngày trong {{period_days}} ngày, chuỗi dài nhất là {{streak_days}} ngày liên tiếp"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Nghệ sĩ của tháng"
+            },
+            {},
+            {
+              "text": "{{top_artists.1.minutes}} phút đồng hành"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Bài hát nghe nhiều nhất"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Khám phá mới"
+            },
+            {
+              "text": "{{new_artists}} nghệ sĩ mới"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Bạn nghe nhiều nhất vào {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Ngày yêu thích trong tuần — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "es": {
+      "title": "Resumen de noviembre",
+      "subtitle": "Tu mes en música",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "Veamos cómo sonó tu último mes de otoño de 2026"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Escuchaste música durante"
+            },
+            {
+              "label": "{{plural:minutes|minuto|minutos}}"
+            },
+            {
+              "text": "Fueron {{active_days}} {{plural:active_days|día|días}} de {{period_days}}, con una racha de {{streak_days}} seguidos"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artista del mes"
+            },
+            {},
+            {
+              "text": "{{top_artists.1.minutes}} {{plural:top_artists.1.minutes|minuto|minutos}} juntos"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Canciones más escuchadas"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Descubrimientos del mes"
+            },
+            {
+              "text": "{{new_artists}} {{plural:new_artists|artista nuevo|artistas nuevos}}"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Escuchaste más a las {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Día favorito de la semana — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "zh-CN": {
+      "title": "11月音乐回顾",
+      "subtitle": "你的音乐之月",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "来看看 2026 年深秋的最后一个月为你奏响了怎样的旋律"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "你一共听歌"
+            },
+            {
+              "label": "分钟"
+            },
+            {
+              "text": "在 {{period_days}} 天中有 {{active_days}} 天在听歌，最长连续 {{streak_days}} 天"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "本月最爱艺人"
+            },
+            {},
+            {
+              "text": "相伴 {{top_artists.1.minutes}} 分钟"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "最常播放的歌曲"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "本月新发现"
+            },
+            {
+              "text": "{{new_artists}} 位新艺人"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "你最常在 {{top_hour}} 听歌"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "最喜欢的星期 — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "zh-TW": {
+      "title": "11月音樂回顧",
+      "subtitle": "你的音樂之月",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "來看看 2026 年深秋的最後一個月為你奏響了怎樣的旋律"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "你一共聽歌"
+            },
+            {
+              "label": "分鐘"
+            },
+            {
+              "text": "在 {{period_days}} 天中有 {{active_days}} 天在聽歌，最長連續 {{streak_days}} 天"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "本月最愛藝人"
+            },
+            {},
+            {
+              "text": "相伴 {{top_artists.1.minutes}} 分鐘"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "最常播放的歌曲"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "本月新發現"
+            },
+            {
+              "text": "{{new_artists}} 位新藝人"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "你最常在 {{top_hour}} 聽歌"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "最喜歡的星期 — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "ar": {
+      "title": "ملخص نوفمبر",
+      "subtitle": "شهرك في الموسيقى",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "لنرَ كيف بدا صوت الشهر الأخير من خريف 2026"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "استمعت إلى الموسيقى لمدة"
+            },
+            {
+              "label": "{{plural:minutes|دقيقة|دقائق}}"
+            },
+            {
+              "text": "أي {{active_days}} من أصل {{period_days}} يومًا، وأطول سلسلة {{streak_days}} أيام متتالية"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "فنان الشهر"
+            },
+            {},
+            {
+              "text": "{{top_artists.1.minutes}} {{plural:top_artists.1.minutes|دقيقة|دقائق}} معًا"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "الأغاني الأكثر استماعًا"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "اكتشافات الشهر"
+            },
+            {
+              "text": "{{new_artists}} {{plural:new_artists|فنان جديد|فنانين جدد}}"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "كنت تستمع أكثر في الساعة {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "اليوم المفضل في الأسبوع — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "pt": {
+      "title": "Resumo de novembro",
+      "subtitle": "Seu mês na música",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "Vamos ver como soou o último mês do outono de 2026"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Você ouviu música por"
+            },
+            {
+              "label": "{{plural:minutes|minuto|minutos}}"
+            },
+            {
+              "text": "Foram {{active_days}} {{plural:active_days|dia|dias}} de {{period_days}}, com sequência máxima de {{streak_days}} dias"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artista do mês"
+            },
+            {},
+            {
+              "text": "{{top_artists.1.minutes}} {{plural:top_artists.1.minutes|minuto|minutos}} juntos"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Faixas mais ouvidas"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Descobertas do mês"
+            },
+            {
+              "text": "{{new_artists}} {{plural:new_artists|novo artista|novos artistas}}"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Você ouviu mais por volta das {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Dia favorito da semana — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "fr": {
+      "title": "Bilan de novembre",
+      "subtitle": "Ton mois en musique",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "Découvrons comment a sonné ton dernier mois d'automne 2026"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Tu as écouté de la musique pendant"
+            },
+            {
+              "label": "{{plural:minutes|minute|minutes}}"
+            },
+            {
+              "text": "Soit {{active_days}} {{plural:active_days|jour|jours}} sur {{period_days}}, avec une série de {{streak_days}} jours"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artiste du mois"
+            },
+            {},
+            {
+              "text": "{{top_artists.1.minutes}} {{plural:top_artists.1.minutes|minute|minutes}} ensemble"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Titres les plus écoutés"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Découvertes du mois"
+            },
+            {
+              "text": "{{new_artists}} {{plural:new_artists|nouvel artiste|nouveaux artistes}}"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Tu as le plus écouté vers {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Jour préféré de la semaine — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "de": {
+      "title": "November-Rückblick",
+      "subtitle": "Dein Monat in Musik",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "Schauen wir, wie dein letzter Herbstmonat 2026 geklungen hat"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Du hast Musik gehört für"
+            },
+            {
+              "label": "{{plural:minutes|Minute|Minuten}}"
+            },
+            {
+              "text": "Das sind {{active_days}} von {{period_days}} Tagen, längste Serie: {{streak_days}} in Folge"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Künstler des Monats"
+            },
+            {},
+            {
+              "text": "{{top_artists.1.minutes}} {{plural:top_artists.1.minutes|Minute|Minuten}} zusammen"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Meistgehörte Titel"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Entdeckungen des Monats"
+            },
+            {
+              "text": "{{new_artists}} {{plural:new_artists|neuer Künstler|neue Künstler}}"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Am häufigsten hast du um {{top_hour}} gehört"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Lieblingswochentag — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "ro": {
+      "title": "Rezumatul lunii noiembrie",
+      "subtitle": "Luna ta în muzică",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "Să vedem cum a sunat ultima ta lună de toamnă din 2026"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Ai ascultat muzică timp de"
+            },
+            {
+              "label": "{{plural:minutes|minut|minute}}"
+            },
+            {
+              "text": "Adică {{active_days}} {{plural:active_days|zi|zile}} din {{period_days}}, cu cea mai lungă serie de {{streak_days}} la rând"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artistul lunii"
+            },
+            {},
+            {
+              "text": "{{top_artists.1.minutes}} {{plural:top_artists.1.minutes|minut|minute}} împreună"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Cele mai ascultate piese"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Descoperirile lunii"
+            },
+            {
+              "text": "{{new_artists}} {{plural:new_artists|artist nou|artiști noi}}"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Cel mai des ai ascultat la {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Ziua preferată a săptămânii — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "uk": {
+      "title": "Підсумки листопада",
+      "subtitle": "Твій місяць у музиці",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "Погляньмо, як звучав твій останній місяць осені 2026 року"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Ти слухав музику"
+            },
+            {
+              "label": "{{plural:minutes|хвилину|хвилини|хвилин}}"
+            },
+            {
+              "text": "Це {{active_days}} {{plural:active_days|день|дні|днів}} із {{period_days}}, а найдовша серія — {{streak_days}} поспіль"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Артист місяця"
+            },
+            {},
+            {
+              "text": "{{top_artists.1.minutes}} {{plural:top_artists.1.minutes|хвилина|хвилини|хвилин}} разом"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Найчастіше прослухані треки"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Відкриття місяця"
+            },
+            {
+              "text": "{{new_artists}} {{plural:new_artists|новий артист|нових артисти|нових артистів}}"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Найчастіше ти слухав о {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Улюблений день тижня — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "it": {
+      "title": "Riepilogo di novembre",
+      "subtitle": "Il tuo mese in musica",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "Vediamo come è suonato il tuo ultimo mese d'autunno 2026"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Hai ascoltato musica per"
+            },
+            {
+              "label": "{{plural:minutes|minuto|minuti}}"
+            },
+            {
+              "text": "Sono {{active_days}} {{plural:active_days|giorno|giorni}} su {{period_days}}, con una serie di {{streak_days}} di fila"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artista del mese"
+            },
+            {},
+            {
+              "text": "{{top_artists.1.minutes}} {{plural:top_artists.1.minutes|minuto|minuti}} insieme"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Brani più ascoltati"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Scoperte del mese"
+            },
+            {
+              "text": "{{new_artists}} {{plural:new_artists|nuovo artista|nuovi artisti}}"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Hai ascoltato più spesso alle {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Giorno preferito della settimana — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    },
+    "tr": {
+      "title": "Kasım Özeti",
+      "subtitle": "Müzikle geçen ayın",
+      "screens": [
+        {
+          "blocks": [
+            {},
+            {},
+            {
+              "text": "2026 sonbaharının son ayının nasıl tınladığına bakalım"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Müzik dinlediğin süre"
+            },
+            {
+              "label": "{{plural:minutes|dakika|dakika}}"
+            },
+            {
+              "text": "{{period_days}} günün {{active_days}} günü dinledin, en uzun seri {{streak_days}} gün"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Ayın sanatçısı"
+            },
+            {},
+            {
+              "text": "Birlikte {{top_artists.1.minutes}} dakika"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "En çok dinlenen parçalar"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Ayın keşifleri"
+            },
+            {
+              "text": "{{new_artists}} yeni sanatçı"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "En çok {{top_hour}} civarında dinledin"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Haftanın favori günü — {{top_weekday}}"
+            }
+          ]
+        }
+      ]
+    }
+  }
 }
