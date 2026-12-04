@@ -62,7 +62,7 @@ jobs:
           mkdir -p pkg/discord-bridge
           cp /tmp/bb/nami-discord-bridge /tmp/sdk/lib/release/libdiscord_partner_sdk.so pkg/discord-bridge/
           cp /tmp/sdk/License-Notices.txt pkg/discord-bridge/Discord-SDK-License-Notices.txt
-          sudo apt-get install -y -qq --no-install-recommends patchelf libpulse0 libasound2t64 libx11-6 libatomic1 >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends patchelf libpulse0 libasound2t64 libx11-6 libatomic1 >/dev/null
           patchelf --set-rpath '$ORIGIN' pkg/discord-bridge/nami-discord-bridge
           (cd pkg/discord-bridge && ./nami-discord-bridge --check)
       - name: Package
@@ -370,7 +370,7 @@ jobs:
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", KEY: "${{ secrets.APT_GPG_KEY }}" }
         shell: bash
         run: |
-          sudo apt-get install -y -qq createrepo-c >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq createrepo-c >/dev/null
           echo "$KEY" | gpg --batch --import
           mkdir -p pkgs site
           gh release download "$TAG" -R "${{ github.repository }}" -p '*.deb' -p '*.rpm' -D pkgs
