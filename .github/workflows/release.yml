@@ -27,6 +27,7 @@ env:
 
 jobs:
   server-linux:
+    if: ${{ !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
     name: Server (${{ matrix.arch }})
     runs-on: ${{ matrix.os }}
     # The noavx variant must not hold the release.
@@ -71,6 +72,7 @@ jobs:
 
   # ONNX Runtime has no riscv64 build: this server goes without karaoke word timings (--no-default-features).
   server-riscv64:
+    if: ${{ !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
     name: Server (riscv64)
     runs-on: ubuntu-24.04
     steps:
@@ -95,6 +97,7 @@ jobs:
         with: { name: server-riscv64, path: nami-server-linux-riscv64.tar.gz }
 
   server-windows:
+    if: ${{ !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
     name: Server (windows)
     runs-on: windows-latest
     steps:
@@ -142,6 +145,7 @@ jobs:
   docker:
     name: Docker image
     needs: server-linux
+    if: ${{ !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') && needs.server-linux.result == 'success' }}
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
@@ -202,6 +206,7 @@ jobs:
           tags: ${{ steps.meta-noavx.outputs.tags }}
 
   desktop:
+    if: ${{ !startsWith(inputs.tag, 'server-') && !startsWith(inputs.tag, 'android-') }}
     name: Desktop (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
     strategy:
@@ -266,7 +271,7 @@ jobs:
           LIBCLANG_PATH: "C:/Program Files/LLVM/bin"
         run: |
           quiet() { set -o pipefail; "$@" 2>&1 | sed -E '/^ *[0-9]* *\|/d; /^ *= (note|help)/d'; }
-          VER=$(sed -n 's/^version = "\(.*\)".*/\1/p' src/server/Cargo.toml | head -1)
+          VER=$(sed -n 's/^version = "\(.*\)".*/\1/p' src/apps/desktop/src-tauri/Cargo.toml | head -1)
           cd src/apps/desktop
           npm ci --silent
           quiet npx tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} \
@@ -295,11 +300,11 @@ jobs:
     name: Publish
     needs: [server-linux, server-riscv64, server-windows, desktop]
     # A failed desktop platform must not hold the release; its users simply get no update this time.
-    if: always() && needs.server-linux.result == 'success' && needs.server-windows.result == 'success'
+    if: always() && (startsWith(inputs.tag, 'desktop-') || startsWith(inputs.tag, 'android-') || (needs.server-linux.result == 'success' && needs.server-windows.result == 'success'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with: { repository: "${{ env.SOURCE_REPO }}", ref: "${{ env.TAG }}", token: "${{ secrets.SOURCE_TOKEN }}", path: src, sparse-checkout: "server/deploy\nserver/Cargo.toml\napps/android/app/build.gradle.kts", sparse-checkout-cone-mode: false }
+        with: { repository: "${{ env.SOURCE_REPO }}", ref: "${{ env.TAG }}", token: "${{ secrets.SOURCE_TOKEN }}", path: src, sparse-checkout: "server/deploy\nserver/Cargo.toml\napps/desktop/src-tauri/Cargo.toml\napps/android/app/build.gradle.kts", sparse-checkout-cone-mode: false }
       - uses: actions/download-artifact@v5
         with: { path: art }
       - uses: actions/checkout@v5
@@ -309,19 +314,22 @@ jobs:
         run: |
           mkdir -p dist
           find art -type f -exec cp {} dist/ \;
-          cp src/server/deploy/install.sh src/server/deploy/install.ps1 dist/
+          if [[ "$TAG" != desktop-* && "$TAG" != android-* ]]; then
+            cp src/server/deploy/install.sh src/server/deploy/install.ps1 dist/
+          fi
           VER=$(sed -n 's/^version = "\(.*\)".*/\1/p' src/server/Cargo.toml | head -1)
+          DESK=$(sed -n 's/^version = "\(.*\)".*/\1/p' src/apps/desktop/src-tauri/Cargo.toml | head -1)
           APP=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' src/apps/android/app/build.gradle.kts | head -1)
           BASE="https://github.com/${{ github.repository }}/releases/download/$TAG"
           entry() { [ -f "dist/$2.sig" ] || return 0; jq -n --arg k "$1" --arg s "$(cat "dist/$2.sig")" --arg u "$BASE/$2" '{($k): {signature: $s, url: $u}}'; }
           {
-            entry windows-x86_64 "Nami-$VER-windows-x64-setup.exe"
-            entry windows-aarch64 "Nami-$VER-windows-arm64-setup.exe"
-            entry linux-x86_64 "Nami-$VER-linux-x86_64.AppImage"
-            entry linux-aarch64 "Nami-$VER-linux-arm64.AppImage"
+            entry windows-x86_64 "Nami-$DESK-windows-x64-setup.exe"
+            entry windows-aarch64 "Nami-$DESK-windows-arm64-setup.exe"
+            entry linux-x86_64 "Nami-$DESK-linux-x86_64.AppImage"
+            entry linux-aarch64 "Nami-$DESK-linux-arm64.AppImage"
           } > entries.json
           NOTES=$(awk -v v="## $TAG " 'index($0, v) == 1 {on=1; next} /^## / {on=0} on' pub/CHANGELOG.md 2>/dev/null | tr -d '\r' | sed '/^$/d')
-          [ -s entries.json ] && jq -s --arg v "$VER" --arg n "$(echo "$NOTES" | sed 's/^- /• /')" --arg d "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+          [ -s entries.json ] && jq -s --arg v "$DESK" --arg n "$(echo "$NOTES" | sed 's/^- /• /')" --arg d "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             '{version: $v, notes: $n, pub_date: $d, platforms: add}' entries.json > dist/latest.json
           rm -f dist/*.sig
           {
@@ -329,7 +337,7 @@ jobs:
             echo
             echo "## Nami $TAG"
             echo
-            echo "* Android: \`$APP\` · сервер и ПК: \`$VER\`"
+            echo "* Android: \`$APP\` · ПК: \`$DESK\` · сервер: \`$VER\`"
             echo "* Что нового: [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md)"
             echo "* Установка сервера: [README](https://github.com/${{ github.repository }}#поставить-сервер)"
           } > body.md
@@ -338,7 +346,8 @@ jobs:
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         shell: bash
         run: |
-          PRE=$([[ "$TAG" == *-* ]] && echo --prerelease || echo --latest)
+          CLEAN=${TAG#desktop-}; CLEAN=${CLEAN#server-}; CLEAN=${CLEAN#android-}
+          PRE=$([[ "$CLEAN" == *-* ]] && echo --prerelease || ([[ "$TAG" == v* ]] && echo --latest || echo --latest=false))
           if gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/* --clobber -R "${{ github.repository }}"
           else
@@ -347,6 +356,7 @@ jobs:
 
   repo:
     name: Package repository
+    if: ${{ !startsWith(inputs.tag, 'server-') && !startsWith(inputs.tag, 'android-') }}
     needs: publish
     runs-on: ubuntu-24.04
     steps:
@@ -379,3 +389,4 @@ jobs:
           git add -A
           git -c user.name=nami-release -c user.email=release@nami-music.ru commit -q -m "packages $TAG"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
+
