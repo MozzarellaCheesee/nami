@@ -1,0 +1,36 @@
+Package: nami
+Architecture: amd64
+Version: 1.1.61
+Priority: optional
+Section: sound
+Maintainer: Nami
+Installed-Size: 44641
+Depends: pipewire-alsa | libasound2-plugins, libappindicator3-1, libwebkit2gtk-4.1-0, libgtk-3-0
+Filename: ./nami_1.1.61_amd64.deb
+Size: 32468664
+MD5sum: 781363d1b52bc4acac9e10012e683fe5
+SHA1: f9a2d8047bf37aa78aa2498e959907a873cf6f64
+SHA256: 9b4772eb203a14817c46cc5ec6cc00cd87904242c59ab082e22caab6f378a19b
+SHA512: bb6daf7f5223fb6ca9a582867b53a269d2feeb219e0b393416a6a9f4653f281286e01d831cb46574d9f202054194a17b3720985a98624919201a138ad8c6d236
+Homepage: https://nami-music.ru
+Description: Nami вЂ” РјСѓР·С‹РєР°Р»СЊРЅС‹Р№ РїР»РµРµСЂ
+ РџР»РµРµСЂ РґР»СЏ РІР°С€РµР№ РјСѓР·С‹РєР°Р»СЊРЅРѕР№ Р±РёР±Р»РёРѕС‚РµРєРё РЅР° СЃРµСЂРІРµСЂРµ Nami Рё РЅР° РєРѕРјРїСЊСЋС‚РµСЂРµ: bit-perfect РІС‹РІРѕРґ, СЌРєРІР°Р»Р°Р№Р·РµСЂ, СЃРёРЅС…СЂРѕРЅРёР·Р°С†РёСЏ СЃ С‚РµР»РµС„РѕРЅРѕРј, РїРµСЂРµРєР»СЋС‡РµРЅРёРµ СѓСЃС‚СЂРѕР№СЃС‚РІ.
+
+Package: nami
+Architecture: arm64
+Version: 1.1.61
+Priority: optional
+Section: sound
+Maintainer: Nami
+Installed-Size: 41963
+Depends: pipewire-alsa | libasound2-plugins, libappindicator3-1, libwebkit2gtk-4.1-0, libgtk-3-0
+Filename: ./nami_1.1.61_arm64.deb
+Size: 32109174
+MD5sum: 973f1fc9b587f9c2aadfaeb62a02431c
+SHA1: 0e0c513bb4ef20f13f79c94a83fbb97b18d87cf0
+SHA256: 5a0a3f4ed778c7440eee56ce5ece96a511247fad8afccb805f8fa34eadca1db1
+SHA512: e95ff2efc0d8142ba5ad7ea65436f6e5dfd6b4bb0f7d375d8189f24deb22c29db91ca05a0dc38740291c089688169adce9522e4021d8878650381736885b1490
+Homepage: https://nami-music.ru
+Description: Nami вЂ” РјСѓР·С‹РєР°Р»СЊРЅС‹Р№ РїР»РµРµСЂ
+ РџР»РµРµСЂ РґР»СЏ РІР°С€РµР№ РјСѓР·С‹РєР°Р»СЊРЅРѕР№ Р±РёР±Р»РёРѕС‚РµРєРё РЅР° СЃРµСЂРІРµСЂРµ Nami Рё РЅР° РєРѕРјРїСЊСЋС‚РµСЂРµ: bit-perfect РІС‹РІРѕРґ, СЌРєРІР°Р»Р°Р№Р·РµСЂ, СЃРёРЅС…СЂРѕРЅРёР·Р°С†РёСЏ СЃ С‚РµР»РµС„РѕРЅРѕРј, РїРµСЂРµРєР»СЋС‡РµРЅРёРµ СѓСЃС‚СЂРѕР№СЃС‚РІ.
+

@@ -1,0 +1,39 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Date: Fri, 04 Dec 2026 06:30:45 +0000
+Label: Nami
+Origin: Nami
+Suite: stable
+MD5Sum:
+ 690be14c361b7a49f625aad150e2f019             2422 Packages
+ b765a448dad4eaa384c0b54f8a28e18b              952 Packages.gz
+ b8725c11251e6d82b0ad6b95f72e99e1               77 Release
+SHA1:
+ c294f90e9b03cf2691aecd8d8a2498406a826451             2422 Packages
+ 6d796fd4d2284030ef3b5906476d6d943c4cf1a9              952 Packages.gz
+ 31f7dabfe08b0e82ead8d758fce4326db2367c75               77 Release
+SHA256:
+ cbc83e478f60d0929d39a4ef088ec0889f3e3ba25a6e634d8751940053cc26be             2422 Packages
+ 56938b39ba3dc16b5929946175993869212c53d45531a21426202345880aa718              952 Packages.gz
+ 79201d957880049153539eaa385240d9494f2f5efb86ef9cba2124c667c8c498               77 Release
+SHA512:
+ d8e1ea3432cbde462ceeb662caa284915d337a4261edd7db0522178d2ceb3c891ad5dbeb2a9b66b62a6ab373cea97c5075ad54fadff0b55509b1a827ae7d1bb0             2422 Packages
+ 5e4079d6478fb3c2325fbad444524dacb91b57e24daf02a57588c7f31017e4dfd8f4bd20b87b06f5c6234ea1ac20065105cf3de61d1ec57f0e14372b82a62d81              952 Packages.gz
+ d3e1a486a901e28a6f064c4aa7931c3ef628436bb7c3c434a2886e5a4b0555a471778685192e4fb937fa19d1bbbe87dda0c673d966a8b650eb4d2ab5d554405a               77 Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEdKmv3wFlhkmrbS2xjqdhGaDDq/kFAmsSXhUACgkQjqdhGaDD
+q/mC2Q//Z0J8N7K1OJdCObvtFDSwYaIv93JQKhMz2tF7lTQJcZcU9iiwzkSYlpkn
+JXJNlWUYE9jrpxPSwzmIug6bsG1n4zMzhpizHc9eS5nezt4Mp2oFmhUYRmX06Klw
+PSDJGtv+kepmmfqz6D9Q9bVRfTWvULPCAPTd1jubJMtw6u/6fyDOlC2UWDcHubOb
+80umTzbEgYAOPbYu8tixumAgPvYTwtHABUHDBdP/hzdhEz3mdhLp92e+pJY3ri44
+kbs78IKuHKbnJa4ezb12hMWTIwsRhfoTlSTUuwAx9OVYXaF3OkCMskS1RJcC213s
+qVsRE089JEehjqGBo3h9UUpslJMZFOzbEhIyZ/alke+FhmL6B8OOuNp6Rm5iQsSZ
+Hkmqm1JXZW69xG8o2hTqkd6nWgiCWnenGh1f4NcQzgtr9Hxi381FWjOhsLh75sGA
+c7ukIWgvrIPexeB0d8MQz2+cYJ4SDpmBvOHXi/XkfqP6+0jh6MpE965tL5yd7kq2
+79tQm7hgohoNj+zNdtJAZUW8WPxhBsb2Q2L7J8HotjECbLzvkrDtExGcIedOV9cu
+BH4FYIiJZf8MADezT0c4deqX9jmq5I1viOaPI5XMdomZj9chY5Eiv3a9TxwMG6ra
+6JxyKN/wxBu2JIhjyzA1QXsT3QwlsPggvZ6wfWsZyG+RhkNKyJU=
+=g06z
+-----END PGP SIGNATURE-----
