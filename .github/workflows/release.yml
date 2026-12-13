@@ -14,6 +14,10 @@ on:
       tag:
         description: Tag of the private source repo to build
         required: true
+      only:
+        description: Optional single desktop target (e.g. windows-x64) to rebuild and merge
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -27,7 +31,7 @@ env:
 
 jobs:
   server-linux:
-    if: ${{ !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
+    if: ${{ inputs.only == '' && !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
     name: Server (${{ matrix.arch }})
     runs-on: ${{ matrix.os }}
     # The noavx variant must not hold the release.
@@ -72,7 +76,7 @@ jobs:
 
   # ONNX Runtime has no riscv64 build: this server goes without karaoke word timings (--no-default-features).
   server-riscv64:
-    if: ${{ !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
+    if: ${{ inputs.only == '' && !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
     name: Server (riscv64)
     runs-on: ubuntu-24.04
     steps:
@@ -97,7 +101,7 @@ jobs:
         with: { name: server-riscv64, path: nami-server-linux-riscv64.tar.gz }
 
   server-windows:
-    if: ${{ !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
+    if: ${{ inputs.only == '' && !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
     name: Server (windows)
     runs-on: windows-latest
     steps:
@@ -145,7 +149,7 @@ jobs:
   docker:
     name: Docker image
     needs: server-linux
-    if: ${{ !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') && needs.server-linux.result == 'success' }}
+    if: ${{ inputs.only == '' && !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') && needs.server-linux.result == 'success' }}
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
@@ -220,19 +224,22 @@ jobs:
           - { name: macos-universal, os: macos-latest, target: universal-apple-darwin, bundles: dmg }
     steps:
       - uses: actions/checkout@v5
+        if: inputs.only == '' || inputs.only == matrix.name
         with: { repository: "${{ env.SOURCE_REPO }}", ref: "${{ env.TAG }}", token: "${{ secrets.SOURCE_TOKEN }}", path: src }
       - uses: dtolnay/rust-toolchain@stable
+        if: inputs.only == '' || inputs.only == matrix.name
         with:
           targets: ${{ matrix.target == 'universal-apple-darwin' && 'aarch64-apple-darwin,x86_64-apple-darwin' || matrix.target }}
       - uses: actions/setup-node@v5
+        if: inputs.only == '' || inputs.only == matrix.name
         with: { node-version: 22 }
       - name: Linux dependencies
-        if: runner.os == 'Linux'
+        if: (inputs.only == '' || inputs.only == matrix.name) && runner.os == 'Linux'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libasound2-dev libdbus-1-dev rpm xdg-utils nasm >/dev/null
       - name: MSYS2 for ffmpeg
-        if: runner.os == 'Windows'
+        if: (inputs.only == '' || inputs.only == matrix.name) && runner.os == 'Windows'
         uses: msys2/setup-msys2@v2
         with:
           msystem: ${{ matrix.msys }}
@@ -240,28 +247,29 @@ jobs:
           install: make diffutils tar xz curl
           pacboy: ${{ matrix.msys == 'CLANGARM64' && 'clang:p libopenmpt:p pkgconf:p' || 'gcc:p libopenmpt:p pkgconf:p' }}
       - name: ffmpeg (unix)
-        if: runner.os != 'Windows'
+        if: (inputs.only == '' || inputs.only == matrix.name) && runner.os != 'Windows'
         shell: bash
         run: |
           if [ "$RUNNER_OS" = macOS ]; then brew install -q pkgconf >/dev/null; fi
           bash src/apps/desktop/ffmpeg-min.sh ${{ matrix.target }} "src/apps/desktop/src-tauri/binaries/nami-ffmpeg-${{ matrix.target }}"
       - name: ffmpeg for each macOS CPU
-        if: matrix.target == 'universal-apple-darwin'
+        if: (inputs.only == '' || inputs.only == matrix.name) && matrix.target == 'universal-apple-darwin'
         # A universal build compiles each CPU separately, and each looks up its own sidecar name.
         run: |
           B=src/apps/desktop/src-tauri/binaries
           cp $B/nami-ffmpeg-universal-apple-darwin $B/nami-ffmpeg-aarch64-apple-darwin
           cp $B/nami-ffmpeg-universal-apple-darwin $B/nami-ffmpeg-x86_64-apple-darwin
       - name: ffmpeg (windows)
-        if: runner.os == 'Windows'
+        if: (inputs.only == '' || inputs.only == matrix.name) && runner.os == 'Windows'
         shell: msys2 {0}
         env: { CC: "${{ matrix.msys == 'CLANGARM64' && 'clang' || '' }}", CXX: "${{ matrix.msys == 'CLANGARM64' && 'clang++' || '' }}" }
         run: bash src/apps/desktop/ffmpeg-min.sh ${{ matrix.target }} "src/apps/desktop/src-tauri/binaries/nami-ffmpeg-${{ matrix.target }}.exe"
       - name: clang for ring on Windows arm64
-        if: matrix.name == 'windows-arm64'
+        if: (inputs.only == '' || inputs.only == matrix.name) && matrix.name == 'windows-arm64'
         shell: bash
         run: echo "C:\Program Files\LLVM\bin" >> $GITHUB_PATH
       - name: Build and sign
+        if: inputs.only == '' || inputs.only == matrix.name
         shell: bash
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -300,13 +308,14 @@ jobs:
           esac
           ls -la $OUT
       - uses: actions/upload-artifact@v5
+        if: inputs.only == '' || inputs.only == matrix.name
         with: { name: "desktop-${{ matrix.name }}", path: out/* }
 
   publish:
     name: Publish
     needs: [server-linux, server-riscv64, server-windows, desktop]
     # A failed desktop platform must not hold the release; its users simply get no update this time.
-    if: always() && (startsWith(inputs.tag, 'desktop-') || startsWith(inputs.tag, 'android-') || (needs.server-linux.result == 'success' && needs.server-windows.result == 'success'))
+    if: always() && (inputs.only != '' || startsWith(inputs.tag, 'desktop-') || startsWith(inputs.tag, 'android-') || (needs.server-linux.result == 'success' && needs.server-windows.result == 'success'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -316,11 +325,12 @@ jobs:
       - uses: actions/checkout@v5
         with: { path: pub, sparse-checkout: CHANGELOG.md }
       - name: Assemble
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         shell: bash
         run: |
           mkdir -p dist
           find art -type f -exec cp {} dist/ \;
-          if [[ "$TAG" != desktop-* && "$TAG" != android-* ]]; then
+          if [[ "$TAG" != desktop-* && "$TAG" != android-* && -z "${{ inputs.only }}" ]]; then
             cp src/server/deploy/install.sh src/server/deploy/install.ps1 dist/
           fi
           VER=$(sed -n 's/^version = "\(.*\)".*/\1/p' src/server/Cargo.toml | head -1)
@@ -335,8 +345,12 @@ jobs:
             entry linux-aarch64 "Nami-$DESK-linux-arm64.AppImage"
           } > entries.json
           NOTES=$(awk -v v="## $TAG " 'index($0, v) == 1 {on=1; next} /^## / {on=0} on' pub/CHANGELOG.md 2>/dev/null | tr -d '\r' | sed '/^$/d')
-          [ -s entries.json ] && jq -s --arg v "$DESK" --arg n "$(echo "$NOTES" | sed 's/^- /• /')" --arg d "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-            '{version: $v, notes: $n, pub_date: $d, platforms: add}' entries.json > dist/latest.json
+          if [ -n "${{ inputs.only }}" ] && gh release download "$TAG" -R "${{ github.repository }}" -p latest.json -O prev-latest.json 2>/dev/null; then
+            jq -s --arg d "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '.[0] * {pub_date: $d, platforms: ((.[0].platforms // {}) + (.[1:] | add))}' prev-latest.json entries.json > dist/latest.json
+          elif [ -s entries.json ]; then
+            jq -s --arg v "$DESK" --arg n "$(echo "$NOTES" | sed 's/^- /• /')" --arg d "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+              '{version: $v, notes: $n, pub_date: $d, platforms: add}' entries.json > dist/latest.json
+          fi
           rm -f dist/*.sig
           {
             echo "$NOTES"
@@ -362,7 +376,7 @@ jobs:
 
   repo:
     name: Package repository
-    if: ${{ !startsWith(inputs.tag, 'server-') && !startsWith(inputs.tag, 'android-') }}
+    if: ${{ inputs.only == '' && !startsWith(inputs.tag, 'server-') && !startsWith(inputs.tag, 'android-') }}
     needs: publish
     runs-on: ubuntu-24.04
     steps:
