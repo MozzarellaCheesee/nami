@@ -279,7 +279,8 @@ jobs:
             export INCLUDE="${INCLUDE:+$INCLUDE;}$ASIO_ROOT"
             export CXXFLAGS_x86_64_pc_windows_msvc="-I$ASIO_ROOT"
             export BINDGEN_EXTRA_CLANG_ARGS="-I$ASIO_ROOT"
-          fi          quiet npx tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} \
+          fi
+          quiet npx tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} \
             --config "{\"version\":\"$VER\",\"bundle\":{\"externalBin\":[\"binaries/nami-ffmpeg\"]}}"
           B=src-tauri/target/${{ matrix.target }}/release/bundle
           OUT=$GITHUB_WORKSPACE/out && mkdir -p $OUT
