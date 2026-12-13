@@ -274,7 +274,12 @@ jobs:
           VER=$(sed -n 's/^version = "\(.*\)".*/\1/p' src/apps/desktop/src-tauri/Cargo.toml | head -1)
           cd src/apps/desktop
           npm ci --silent
-          quiet npx tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} \
+          if [ "${{ matrix.name }}" = "windows-x64" ]; then
+            ASIO_ROOT="$(cygpath -w "${TEMP:-/tmp}/asio_sdk")"
+            export INCLUDE="${INCLUDE:+$INCLUDE;}$ASIO_ROOT"
+            export CXXFLAGS_x86_64_pc_windows_msvc="-I$ASIO_ROOT"
+            export BINDGEN_EXTRA_CLANG_ARGS="-I$ASIO_ROOT"
+          fi          quiet npx tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} \
             --config "{\"version\":\"$VER\",\"bundle\":{\"externalBin\":[\"binaries/nami-ffmpeg\"]}}"
           B=src-tauri/target/${{ matrix.target }}/release/bundle
           OUT=$GITHUB_WORKSPACE/out && mkdir -p $OUT
