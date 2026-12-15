@@ -43,9 +43,9 @@
 ## 📸 Nami in action
 
 <p align="center">
-  <img src="https://nami-music.ru/img/home.d83cb52e.webp" width="31%" alt="Nami home screen" />
-  <img src="https://nami-music.ru/img/library.f3c07be6.webp" width="31%" alt="Nami library" />
-  <img src="https://nami-music.ru/img/player.60dba2a7.webp" width="31%" alt="Nami player" />
+  <img src="assets/home.jpg" width="31%" alt="Nami home screen" />
+  <img src="assets/library.jpg" width="31%" alt="Nami library" />
+  <img src="assets/player.jpg" width="31%" alt="Nami player" />
   <img src="https://nami-music.ru/img/recap1.ac363360.webp" width="31%" alt="Nami listening recap" />
 </p>
 
