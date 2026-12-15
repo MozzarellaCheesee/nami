@@ -110,9 +110,12 @@ Supported formats vary by platform and device. They include:
 - FLAC, ALAC, DSD/DSF/DFF, and other audio formats
 - Hi-Res playback
 - USB bit-perfect on Android (beta) uses the Android 14+ preferred mixer attributes API through AudioTrack. It requires a USB DAC, firmware that exposes `BIT_PERFECT`, and a supported output format.
-- EQ and AutoEq
+- Graphic and 10–24 band parametric EQ (filter type, Q, preamp) and AutoEq
+- One-tap audio effects (`Slowed + Reverb`, `Nightcore`, `Lo-Fi`, `Bass Boost`, `8D`)
 - ReplayGain for volume leveling (beta)
 - Crossfade, limiter, crossfeed (beta), and Hi-Fi bypass (beta)
+- Nami Link remote playback control between phone and desktop/DAP over Bluetooth or LAN
+- Whole-library or selective track conversion to Ogg Opus (skipping already-converted files)
 - Waveform, BPM, and musical key in the player
 - Queue controls
 - Playback speed and Learn mode
@@ -129,12 +132,13 @@ Browse albums, artists, tracks, and folders, or search the collection. Build pla
 
 Android can export a library backup. Desktop can export and import backups.
 
-On Android, Spotify playlist link import (beta) requires Spotify app credentials and API access. On desktop, paste an Exportify CSV. Both methods build playlists from tracks that match your library.
+Import playlists from links, plain-text tracklists, Spotify links (beta), or Exportify CSVs; Nami matches tracks against your library. Share lyric quote cards from the player, and unlock collectible 3D listener badges in stats.
 
 ## 🔌 Integrations and sharing
 
 - Browse tracks, albums, favorites, and playlists in Android Auto (beta).
 - Cast from Android to Chromecast and DLNA/UPnP receivers on your local network.
+- Discord Rich Presence works directly on desktop without a server or through the Nami Server bridge.
 - Scrobble to Last.fm with a session key or to ListenBrainz with a user token.
 - Share music on your local network with Wi-Fi Drop.
 
@@ -172,7 +176,7 @@ Nami keeps a listening history. Depending on how you use the app, you can see li
 
 Find Windows and Linux builds in [GitHub Releases](https://github.com/MozzarellaCheesee/nami/releases).
 
-The desktop app can play local folders or connect to Nami Server. It supports playlists, favorites, history, device sync, EQ and other audio processing, and synced lyrics. Word-by-word karaoke is in beta on Windows. You can hand off playback through Nami Server, control playback on another device, and send music to compatible devices.
+The desktop app can play local folders, run an integrated local server wizard, or connect to Nami Server. It supports automatic app updates, playlists, favorites, history, device sync, parametric EQ and one-tap sound effects, synced lyrics, lyric quote cards, and right-click "Open in folder". Word-by-word karaoke is in beta on Windows. You can hand off playback through Nami Server, control playback on another device, and send music to compatible devices.
 
 On Linux, direct ALSA output (beta) is available if an ALSA `hw:` device appears in the output list.
 
@@ -267,7 +271,7 @@ Hand off playback from your phone to your computer through Nami Server. Ratings 
 
 # 🎨 Make Nami your own
 
-On desktop, choose a theme, set your own colors and fonts, or take an accent color from the album cover. You can also use AMOLED mode, switch Now Playing layouts, and use keyboard shortcuts.
+On desktop and Android, switch between the Classic and Air visual styles, pick a theme, set your own colors and fonts, or take an accent color from the album cover. Desktop also supports AMOLED mode, Now Playing layouts, and keyboard shortcuts.
 
 Android has home-screen widgets and Quick Settings tiles for play/pause and the sleep timer.
 
@@ -299,7 +303,10 @@ If you use Nami Server, your collection stays on the server you choose. You cont
 
 - ✅ Android, Windows, and Linux apps
 - ✅ Nami Server, library sync, playlists, and history
-- ✅ Jam and Discord Rich Presence
+- ✅ Graphic and 10–24 band parametric EQ, AutoEq, and one-tap audio effects
+- ✅ Selectable Classic and Air visual styles, collectible 3D badges, and lyric quote cards
+- ✅ Jam, Nami Link, and flexible Discord Rich Presence (direct or via server)
+- ✅ Universal playlist import (links, plain text, Exportify CSV) and selective Opus converter
 - ✅ Synced lyrics and word-by-word karaoke (beta)
 - ✅ Furigana and romaji
 - ✅ Listening stats, recaps, smart playlists, and offline downloads
