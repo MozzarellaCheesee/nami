@@ -172,7 +172,6 @@ Nami keeps a listening history. Depending on how you use the app, you can see li
 |---|---|
 | **Windows** | x64, ARM64 |
 | **Linux** | x86_64, ARM64 (AppImage, `.deb`, `.rpm`) |
-| **macOS (beta)** | Unsigned universal DMG test build for Apple Silicon and Intel, available as a CI artifact. |
 
 Find Windows and Linux builds in [GitHub Releases](https://github.com/MozzarellaCheesee/nami/releases).
 
@@ -312,7 +311,6 @@ If you use Nami Server, your collection stays on the server you choose. You cont
 - ✅ Listening stats, recaps, smart playlists, and offline downloads
 - ✅ Android USB bit-perfect, ReplayGain, crossfeed, Hi-Fi bypass, and Linux ALSA `hw:` output (beta)
 - ✅ Study mode (beta) with Anki vocabulary export
-- ✅ macOS test build (beta)
 - ✅ Android Auto (beta), Chromecast, and DLNA/UPnP
 - ✅ Last.fm and ListenBrainz scrobbling
 - ✅ OpenSubsonic (beta, partial support)
