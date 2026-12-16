@@ -231,7 +231,6 @@ Nami выходит за пределы телефона.
 |---|---|
 | **Windows** | x64, ARM64 |
 | **Linux** | x86_64, ARM64 (AppImage, `.deb`, `.rpm`) |
-| **macOS (бета)** | Тестовый универсальный DMG без подписи для Apple Silicon и Intel. Сохраняется как артефакт CI. |
 
 Сборки Windows и Linux ищите в [GitHub Releases](https://github.com/MozzarellaCheesee/nami/releases).
 
@@ -437,7 +436,6 @@ Nami развивается сразу в нескольких направле�
 - ✅ Discord Rich Presence (прямой и серверный)
 - ✅ USB bit-perfect на Android, ReplayGain, кроссфид, Hi-Fi bypass и вывод ALSA `hw:` на Linux (бета)
 - ✅ режим изучения (бета) с экспортом словаря в Anki
-- ✅ тестовая сборка macOS (бета)
 - ✅ Android Auto (бета), Chromecast и DLNA/UPnP
 - ✅ скробблинг в Last.fm и ListenBrainz
 - ✅ OpenSubsonic (бета, частичная поддержка)
