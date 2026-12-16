@@ -221,7 +221,6 @@ jobs:
           - { name: linux-arm64, os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, bundles: "appimage,deb,rpm" }
           - { name: windows-x64, os: windows-latest, target: x86_64-pc-windows-msvc, bundles: nsis, msys: MINGW64 }
           - { name: windows-arm64, os: windows-11-arm, target: aarch64-pc-windows-msvc, bundles: nsis, msys: CLANGARM64 }
-          - { name: macos-universal, os: macos-latest, target: universal-apple-darwin, bundles: dmg }
     steps:
       - uses: actions/checkout@v5
         if: inputs.only == '' || inputs.only == matrix.name
@@ -229,7 +228,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         if: inputs.only == '' || inputs.only == matrix.name
         with:
-          targets: ${{ matrix.target == 'universal-apple-darwin' && 'aarch64-apple-darwin,x86_64-apple-darwin' || matrix.target }}
+          targets: ${{ matrix.target }}
       - uses: actions/setup-node@v5
         if: inputs.only == '' || inputs.only == matrix.name
         with: { node-version: 22 }
@@ -250,15 +249,7 @@ jobs:
         if: (inputs.only == '' || inputs.only == matrix.name) && runner.os != 'Windows'
         shell: bash
         run: |
-          if [ "$RUNNER_OS" = macOS ]; then brew install -q pkgconf >/dev/null; fi
           bash src/apps/desktop/ffmpeg-min.sh ${{ matrix.target }} "src/apps/desktop/src-tauri/binaries/nami-ffmpeg-${{ matrix.target }}"
-      - name: ffmpeg for each macOS CPU
-        if: (inputs.only == '' || inputs.only == matrix.name) && matrix.target == 'universal-apple-darwin'
-        # A universal build compiles each CPU separately, and each looks up its own sidecar name.
-        run: |
-          B=src/apps/desktop/src-tauri/binaries
-          cp $B/nami-ffmpeg-universal-apple-darwin $B/nami-ffmpeg-aarch64-apple-darwin
-          cp $B/nami-ffmpeg-universal-apple-darwin $B/nami-ffmpeg-x86_64-apple-darwin
       - name: ffmpeg (windows)
         if: (inputs.only == '' || inputs.only == matrix.name) && runner.os == 'Windows'
         shell: msys2 {0}
@@ -303,8 +294,6 @@ jobs:
               APP=$(ls $B/appimage/*.AppImage)
               cp "$APP" "$OUT/Nami-$VER-linux-$ARCH.AppImage"; cp "$APP.sig" "$OUT/Nami-$VER-linux-$ARCH.AppImage.sig"
               cp $B/deb/*.deb "$OUT/nami_${VER}_${DEBARCH}.deb"; cp $B/rpm/*.rpm "$OUT/nami-${VER}-1.${RPMARCH}.rpm" ;;
-            macos-*)
-              cp $B/dmg/*.dmg "$OUT/Nami-$VER-macos-universal.dmg" ;;
           esac
           ls -la $OUT
       - uses: actions/upload-artifact@v5
