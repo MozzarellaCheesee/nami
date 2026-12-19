@@ -1,0 +1,39 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Date: Sat, 19 Dec 2026 15:01:50 +0000
+Label: Nami
+Origin: Nami
+Suite: beta
+MD5Sum:
+ bec945dad89111dd42ed7f0d3544c7f4             1904 Packages
+ 1640e7052d76a746192213376694b992              888 Packages.gz
+ 8a4d09363016fbee8f08e346651fcd96               75 Release
+SHA1:
+ 5bb6d47d508aec23bb9c429ae123c25b43813e41             1904 Packages
+ ef754aa4610dd10fd4cd1f37cb7905bcebe699a8              888 Packages.gz
+ 61084eb3c78bf8227d8b6b1e85e364467393068c               75 Release
+SHA256:
+ 2310bc80480d54975e0f58d1f971ee40a7d611b0ea105ddece872b97d3d2ee18             1904 Packages
+ 1492a0b1c55b65363e3355932d837ee500fb47838f14adbadef82f176eda2b42              888 Packages.gz
+ 2c8a32f1391259be71ad8192b4f492eebfbfd5dda956289fa7e2cd05beb8735e               75 Release
+SHA512:
+ 63c776222cebcf319010e51325d38a995cc56bcffa925db18719060af531ea664b564a6607ca034a37f7cb8de45bfc418bed29dbe9b1cdd4ed5b4be4e5607a44             1904 Packages
+ 887930c8622e55b3946905fda6e88cdf0ad186ec6d4654ad8abc1cf3bd943c054308d6b85fb775dd865a1f03b60d1f5436149a505a91de03fb88b754be1746c7              888 Packages.gz
+ dbe0d222e924b55604974017901e7ae01de3a42dafa23b02e463e4651b0fb948a839882e54ee657cc4c6af1a85d9f537904e6d37692a4a85962d04a0b267de6b               75 Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEdKmv3wFlhkmrbS2xjqdhGaDDq/kFAmsmnF4ACgkQjqdhGaDD
+q/lYSw/+PXj2gfK7rkUKCMeHmwQByYL7aG2QxOo8FZv+TDIc7hZntbNjHEcqqcEz
+xCeExEZs/Jh5NifnBIot5UBdmbxAsJKTTQdCXXQ4jw7t772gaGTVa9ok0RkzrNdR
+C6DlRByejChmV0rQhKwhDVLnrPqjoArOE7xLG+AKBatieV07A8Nqw/WmvF+kdLXN
+9FLoh+YeltKODvfqahxG0hlx5fOGC+Tns1EUaRynJbqFn5H7jA4V4wyxBriDMuHP
+sMlI4hJ9RLo3AnCPqDc0XsVx23XzahZKn7+Mhj6j+Ay5EAorUOxXINWtSmYLSxOF
+8POHd42a5jrhveZp5b3Y3Nb2jm5RIL78TKUgKLlHq9zbJ6mWM4hbedcNoBSIt19b
+6uCubEUi0davdRN9C/nCpinGWzvKZ5dvZrMt+wEJZ7qtGWH6Xm1fxui/zYUA7Vl5
+jog/3LpnWF6FL42iCaZMZ9U+DA598bbVV9k2bi/HkHt/71paT7sSDlw3Ut1o9QqG
+wJRHQLA6cXVV6fVykB7h3WciKNqUeMY0Wzwc5GdYi/uzzC0IyMLH6IGnKDmH26f/
+tVeZzFWQCETaQIT/+HRTDgXmEf2ldVglFM1SR6JTyH73Lht6LSAhvy88sW5EvbYL
+aMoaGSh5Gu/z5MNgTSFKpCsEuVGmCHHP/M7/hWqFWB1kcbTv0Ps=
+=SgXm
+-----END PGP SIGNATURE-----
