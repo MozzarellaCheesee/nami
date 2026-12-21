@@ -1,5 +1,12 @@
 # Изменения
 
+## v1.4.1-beta.3 — 1.4.1-beta.3
+
+- Импорт плейлистов (ПК): улучшен разбор Spotify (`initial-state`, `resource`, нормализация пробелов в именах артистов; обложка плейлиста больше не ставится на каждый трек), YouTube (`playlistPanelVideoRenderer` / `videoRenderer`) и Яндекс Музыки (fallback на публичный API и `__INITIAL_STATE__`).
+- «Онлайн и стриминг» (ПК): исправлен «Топ артистов» — отфильтрованы аудиокниги и детские сказки из региональных чартов Deezer с добивкой до 10 музыкальных артистов из чарта треков.
+- Локализация (ПК): добавлены недостающие ключи `hub.import_*`, `common.like`, `common.unlike`, `common.add_to_playlist`.
+- Android: исправлен вылет при открытии подробной информации о карте osu!, если в названии сложности есть символ `%` (`UnknownFormatConversionException`).
+
 ## v1.4.1-beta.2 — 1.4.1-beta.2
 
 - Платформа плагинов Nami v1 (ПК, Android и сервер): единый контракт манифеста, официальные плагины из голосования сообщества (`obs-now-playing`, `autoeq-headphones` с `ParametricEQ.txt`, `osu-autopause`), Themes / Branding / Packs / Remix, deep links `nami://plugin/<id>@<ver>` и документация на сайте `nami-music.ru/plugins`.
