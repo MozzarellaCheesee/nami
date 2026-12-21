@@ -1,5 +1,20 @@
 # Изменения
 
+## v1.4.1-beta.2 — 1.4.1-beta.2
+
+- Платформа плагинов v2 + v3 (ПК, Android и сервер): единый контракт манифеста, официальные плагины из голосования сообщества (`obs-now-playing`, `autoeq-headphones` с `ParametricEQ.txt`, `osu-autopause`), Themes / Branding / Packs / Remix, deep links `nami://plugin/<id>@<ver>` и документация на сайте `nami-music.ru/plugins`.
+- Изолированная песочница ПК: каждый активный JS-плагин работает в отдельном скрытом окне `WebviewWindow` (`nami-plugin://<id>/`) с жёсткой CSP без `unsafe-eval`, Rust RPC-брокером (проверка прав по `window.label()`), watchdog 5 с и авто-усыплением фоновых плагинов через 60 с.
+- Нативные системные диалоги согласия ОС перед выдачей чувствительных прав, runtime `optional_permissions` (`Nami.permissions.request`) и защищённое хранилище секретов `Nami.secrets` (Windows DPAPI / `CHACHA20_POLY1305`).
+- Криптографическая защита цепочки поставок: Ed25519-подпись автора, контрподпись каталога при `approve`/`publish`, key pinning, защита от отката версий (downgrade guard), kill-switch, diff-review в модерации, `packages/nami-plugin-cli` и `@nami/plugin-sdk/testing`.
+- Серверные сценарии и WASM: `sharedKv` с ACL (`owner`/`friends`/`members`) и живыми SSE-обновлениями, серверные T2-рецепты с входящими вебхуками `POST /api/plugins/{id}/hook/{secret}` и защитой от DNS rebinding SSRF, `wasmi` серверные расширения (`/api/plugins/{id}/ext/*`, лимит 8 МиБ / 5M fuel) и WASM DSP-узлы в аудиотракте ПК (4 МиБ / 200k fuel, автобайпас).
+- Android: изолированная JS-песочница Rhino (лимит инструкций/таймаута, `ClassShutter`), нативный Compose-рендерер непрозрачного VDOM, нативный раннер T2-рецептов, проверка Ed25519 (API 33+) с key pinning/downgrade guard, boot crash-guard (Safe Mode) и фикс отложенной установки скачанного APK.
+- Кастомный фирменный установщик Windows (установка, переустановка, обновление и тихое автообновление через `/P` / `/PASSIVE`) и фикс передачи prerelease-канала при обновлении локального сервера из верхней плашки и мастера на ПК.
+
+## v1.4.1-beta.1 — 1.4.1-beta.1
+
+- Универсальное ядро на Rust (`nami-core`) для ПК и Android: общие модели очереди, слияния изменений, парсер текстов, аудиосинхронизация Connect и бейджи.
+- Исправлены синхронизация пультов и переключение треков с анимацией, корректный подсчёт размера всей библиотеки в очереди, бейджи на телефоне и сдвиг контента при открытии левой панели на ПК.
+
 ## v1.4.0-beta.14 — 1.4.0-beta.14
 
 - Система плагинов Nami (API v1): манифесты `data/plugins/<id>/plugin.toml`, изолированное KV-хранилище, исходящие HMAC-SHA256 webhooks (`track.uploaded`, `track.deleted`, `scan.finished`, `track.played`, `sync.updated`), каталог с установкой в 1 клик / по HTTPS URL, удаление и запуск декларативных кнопок; добавлены панели управления на сервере (WebUI), ПК и Android + документация `docs/plugins.md`.
