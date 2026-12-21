@@ -2,7 +2,7 @@
 
 ## v1.4.1-beta.2 — 1.4.1-beta.2
 
-- Платформа плагинов v2 + v3 (ПК, Android и сервер): единый контракт манифеста, официальные плагины из голосования сообщества (`obs-now-playing`, `autoeq-headphones` с `ParametricEQ.txt`, `osu-autopause`), Themes / Branding / Packs / Remix, deep links `nami://plugin/<id>@<ver>` и документация на сайте `nami-music.ru/plugins`.
+- Платформа плагинов Nami v1 (ПК, Android и сервер): единый контракт манифеста, официальные плагины из голосования сообщества (`obs-now-playing`, `autoeq-headphones` с `ParametricEQ.txt`, `osu-autopause`), Themes / Branding / Packs / Remix, deep links `nami://plugin/<id>@<ver>` и документация на сайте `nami-music.ru/plugins`.
 - Изолированная песочница ПК: каждый активный JS-плагин работает в отдельном скрытом окне `WebviewWindow` (`nami-plugin://<id>/`) с жёсткой CSP без `unsafe-eval`, Rust RPC-брокером (проверка прав по `window.label()`), watchdog 5 с и авто-усыплением фоновых плагинов через 60 с.
 - Нативные системные диалоги согласия ОС перед выдачей чувствительных прав, runtime `optional_permissions` (`Nami.permissions.request`) и защищённое хранилище секретов `Nami.secrets` (Windows DPAPI / `CHACHA20_POLY1305`).
 - Криптографическая защита цепочки поставок: Ed25519-подпись автора, контрподпись каталога при `approve`/`publish`, key pinning, защита от отката версий (downgrade guard), kill-switch, diff-review в модерации, `packages/nami-plugin-cli` и `@nami/plugin-sdk/testing`.
