@@ -40,7 +40,7 @@ FLAC & Hi-Res · тексты и караоке · параметрически�
 &nbsp;&nbsp;·&nbsp;&nbsp;
 <a href="https://nami-music.ru/plugins/"><strong>🧩 Дока по плагинам</strong></a>
 &nbsp;&nbsp;·&nbsp;
-<a href="CHANGELOG.md"><strong>📋 Changelog</strong></a>
+<a href="https://nami-music.ru/updates/"><strong>📋 Changelog</strong></a>
 
 </div>
 
@@ -196,7 +196,7 @@ irm https://raw.githubusercontent.com/MozzarellaCheesee/nami/main/install.ps1 | 
   <strong>Nami</strong> — сделано для тех, кто любит свою музыку.<br/>
   <a href="https://nami-music.ru">Сайт</a> ·
   <a href="https://nami-music.ru/plugins/">Документация плагинов</a> ·
-  <a href="CHANGELOG.md">История изменений</a> ·
+  <a href="https://nami-music.ru/updates/">История изменений</a> ·
   <a href="https://github.com/MozzarellaCheesee/nami/issues">Сообщить о проблеме</a>
 </sub>
 
