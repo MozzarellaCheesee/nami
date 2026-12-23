@@ -55,21 +55,28 @@ FLAC & Hi-Res · тексты и караоке · параметрически�
 
 <table>
   <tr>
-    <td align="center" width="33%">
-      <img src="assets/home.jpg" alt="Главная" /><br/>
-      <sub><strong>Главная</strong> · быстрый доступ и «Моя волна»</sub>
+    <td align="center" width="70%">
+      <img src="assets/desktop-home.jpg" alt="Nami Desktop" /><br/>
+      <sub><strong>Desktop (Windows &amp; Linux)</strong> · «Моя волна», плавающий плеер Air и Nami Link</sub>
     </td>
-    <td align="center" width="33%">
-      <img src="assets/player.jpg" alt="Плеер" /><br/>
-      <sub><strong>Плеер</strong> · обложки, тексты и DSP</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="assets/library.jpg" alt="Библиотека" /><br/>
-      <sub><strong>Библиотека</strong> · альбомы, артисты и плейлисты</sub>
+    <td align="center" width="30%">
+      <img src="assets/android-home.png" alt="Nami Android" /><br/>
+      <sub><strong>Android</strong> · «Моя волна» и передача с ПК</sub>
     </td>
   </tr>
 </table>
 
+<details>
+<summary><strong>Ещё скриншоты Android</strong></summary>
+<br/>
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="assets/home.jpg" alt="Главная" /><br/><sub>Главная</sub></td>
+    <td align="center" width="33%"><img src="assets/player.jpg" alt="Плеер" /><br/><sub>Плеер</sub></td>
+    <td align="center" width="33%"><img src="assets/library.jpg" alt="Библиотека" /><br/><sub>Библиотека</sub></td>
+  </tr>
+</table>
+</details>
 ---
 
 ## Экосистема Nami
