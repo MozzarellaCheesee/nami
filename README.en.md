@@ -1,117 +1,203 @@
-<p align="right">
+<div align="right">
   <a href="README.md">Русский</a> · <strong>English</strong>
-</p>
+</div>
 
-<p align="center">
-  <img src="assets/icon-wave.png" width="120" alt="Nami" />
-</p>
+<div align="center">
 
-<h1 align="center">Nami</h1>
+<br/>
 
-<p align="center">
-  <strong>your music, your day.</strong>
-</p>
+<img src="assets/icon-wave.png" width="128" alt="Nami" />
 
-<p align="center">
-  A local-first music player for Android, Windows and Linux, with an optional self-hosted server.<br/>
-  Your files, on-demand streaming, karaoke lyrics, built-in <code>osu!</code> mode and plugins — no mandatory cloud.
-</p>
+# Nami
 
-<p align="center">
-  <a href="https://github.com/MozzarellaCheesee/nami/releases/tag/v1.4.1-beta.5">
-    <img src="https://img.shields.io/badge/release-1.4.1--beta.5-C24A34?style=for-the-badge" alt="Release 1.4.1-beta.5">
-  </a>
-  <a href="https://github.com/MozzarellaCheesee/nami/releases">
-    <img src="https://img.shields.io/github/downloads/MozzarellaCheesee/nami/total?style=for-the-badge&label=Downloads&color=31343A" alt="Downloads">
-  </a>
-  <a href="https://github.com/MozzarellaCheesee/nami/issues">
-    <img src="https://img.shields.io/github/issues/MozzarellaCheesee/nami?style=for-the-badge&color=31343A" alt="Issues">
-  </a>
-  <a href="https://github.com/MozzarellaCheesee/nami/stargazers">
-    <img src="https://img.shields.io/github/stars/MozzarellaCheesee/nami?style=for-the-badge&color=2B5B84" alt="Stars">
-  </a>
-</p>
+### **your music, your day.**
 
-<p align="center">
-  <a href="https://github.com/MozzarellaCheesee/nami/releases/latest"><strong>⬇ Download Nami</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://nami-music.ru"><strong>🌊 Website</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://nami-music.ru/plugins/"><strong>🧩 Plugin Docs</strong></a>
-  &nbsp;·&nbsp;
-  <a href="CHANGELOG.md"><strong>📋 Changelog</strong></a>
-</p>
+A local-first music player for **Android**, **Windows** and **Linux**, with an optional self-hosted **Rust** server.<br/>
+FLAC & Hi-Res · synced karaoke lyrics · parametric EQ · built-in <code>osu!</code> mode · plugins — **no mandatory cloud**.
+
+<br/>
+
+<a href="https://github.com/MozzarellaCheesee/nami/releases/tag/v1.4.1-beta.5"><img src="https://img.shields.io/badge/release-1.4.1--beta.5-C24A34?style=for-the-badge" alt="Release 1.4.1-beta.5"></a>
+<a href="https://github.com/MozzarellaCheesee/nami/releases"><img src="https://img.shields.io/github/downloads/MozzarellaCheesee/nami/total?style=for-the-badge&label=downloads&color=1F2328" alt="Downloads"></a>
+<a href="https://github.com/MozzarellaCheesee/nami/stargazers"><img src="https://img.shields.io/github/stars/MozzarellaCheesee/nami?style=for-the-badge&color=2B5B84" alt="Stars"></a>
+<a href="https://github.com/MozzarellaCheesee/nami/issues"><img src="https://img.shields.io/github/issues/MozzarellaCheesee/nami?style=for-the-badge&color=1F2328" alt="Issues"></a>
+
+<br/>
+
+<img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+">
+<img src="https://img.shields.io/badge/Windows-x64%20%7C%20ARM64-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows">
+<img src="https://img.shields.io/badge/Linux-AppImage%20%7C%20DEB%20%7C%20RPM-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux">
+<img src="https://img.shields.io/badge/Rust-server%20%2B%20core-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+<img src="https://img.shields.io/badge/Tauri%202-desktop-24C8DB?style=flat-square&logo=tauri&logoColor=white" alt="Tauri 2">
+<img src="https://img.shields.io/badge/Kotlin-Compose-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin">
+<img src="https://img.shields.io/badge/i18n-16%20languages-31343A?style=flat-square" alt="16 languages">
+
+<br/><br/>
+
+<a href="https://github.com/MozzarellaCheesee/nami/releases/latest"><strong>⬇ Download Nami</strong></a>
+&nbsp;&nbsp;·&nbsp;&nbsp;
+<a href="https://nami-music.ru"><strong>🌊 Website</strong></a>
+&nbsp;&nbsp;·&nbsp;&nbsp;
+<a href="https://nami-music.ru/plugins/"><strong>🧩 Plugin Docs</strong></a>
+&nbsp;&nbsp;·&nbsp;&nbsp;
+<a href="CHANGELOG.md"><strong>📋 Changelog</strong></a>
+
+</div>
+
+<br/>
+
+> [!NOTE]
+> **Nami is free and works without an account.** Your local library, equalizer, plugins and self-hosted server are ready right out of the box.
 
 ---
 
-> [!IMPORTANT]
-> Current beta: **`1.4.1-beta.5`**. The local library and self-hosted server are free and work without an account.
+## Screenshots
 
 <table>
-<tr>
-<td width="33%" valign="top">
-
-### 🎧 Android
-- Native Kotlin + Jetpack Compose + Media3.
-- Parametric EQ (speaker, Bluetooth, USB-C), USB bit-perfect (**beta**).
-- Synced lyrics, furigana, romaji, karaoke.
-- Auto playlist covers, widgets and Nami Link remote.
-
-</td>
-<td width="34%" valign="top">
-
-### 🖥️ Windows & Linux
-- Tauri 2 + React + native Rust audio engine.
-- WASAPI exclusive, ASIO, ALSA `hw:` (**beta**), DSD/DoP.
-- Air floating UI, AMOLED theme, themes and plugins.
-- Drag & Drop, folder watching, mini player.
-
-</td>
-<td width="33%" valign="top">
-
-### 🦀 Nami Server
-- Rust + Axum + SQLite + Docker.
-- Byte-for-byte Range streaming, Opus/AAC transcoding, HLS.
-- Durable multi-device sync.
-- Multi-user libraries, Jam sessions and OpenSubsonic.
-
-</td>
-</tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/home.jpg" alt="Home" /><br/>
+      <sub><strong>Home</strong> · quick access &amp; My Wave</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/player.jpg" alt="Player" /><br/>
+      <sub><strong>Player</strong> · artwork, lyrics &amp; DSP</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/library.jpg" alt="Library" /><br/>
+      <sub><strong>Library</strong> · albums, artists &amp; playlists</sub>
+    </td>
+  </tr>
 </table>
+
+---
+
+## The Nami Ecosystem
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>🎧 Android</h3>
+      <ul>
+        <li>Kotlin + Jetpack Compose + Media3</li>
+        <li>Parametric EQ (speaker, Bluetooth, USB-C)</li>
+        <li>USB bit-perfect (<b>beta</b>) on Android 14+</li>
+        <li>Lyrics, furigana, romaji &amp; karaoke</li>
+        <li>Auto playlist covers &amp; widgets</li>
+      </ul>
+    </td>
+    <td width="34%" valign="top">
+      <h3>🖥️ Windows &amp; Linux</h3>
+      <ul>
+        <li>Tauri 2 + React + native Rust audio engine</li>
+        <li>WASAPI exclusive, ASIO, ALSA <code>hw:</code> (<b>beta</b>)</li>
+        <li>DSD/DoP, mini player &amp; Air UI</li>
+        <li>Drag &amp; Drop and automatic folder watching</li>
+        <li>AMOLED, Midnight Sakura &amp; Cyber AMOLED themes</li>
+      </ul>
+    </td>
+    <td width="33%" valign="top">
+      <h3>🦀 Nami Server</h3>
+      <ul>
+        <li>Rust + Axum + SQLite + Docker</li>
+        <li>Byte-for-byte original streaming with Range</li>
+        <li>Opus/AAC transcoding &amp; optional HLS</li>
+        <li>Durable multi-device sync</li>
+        <li>Jam sessions, guest links &amp; OpenSubsonic</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+---
 
 ## Features
 
-| Area | Highlights |
-|---|---|
-| **Audio & DSP** | Parametric EQ, AutoEQ preset import, Sound Moods (`Slowed + Reverb`, `Speed Up`, `Bass Boost`, `8D`, `Lo-Fi`), Freesound ambient layers, BPM/key detection, A–B loops, gapless and crossfade. |
-| **Local library** | Works fully without a server. Drag & Drop, smart deduplication, moved/renamed file detection, automatic folder watching, smart playlists and backups. |
-| **Search & import** | Stream and download from YouTube, SoundCloud and Deezer; import playlists (Spotify, Yandex Music, SoundCloud, YouTube, Deezer, Exportify CSV); Deezer charts with original ordering. |
-| **Sync & Nami Link** | Persistent offline queue, reliable delivery without losing edits, separate caches per server and user, playback handoff and two-way audio effects sync in remote mode. |
-| **`osu!` mode & OWC** | Supports `osu!stable` and `osu!lazer`, beatmap browser, `NM / HT / DT / NC`, video & storyboard previews, Skillset Analyzer in profiles, OWC mappools (`2013–2026`), VODs and `osu!live`. |
-| **Plugins v1** | Sandboxed plugins with permissions, built-in plugins (AutoEQ, OBS Now Playing, Pomodoro, LRCLIB Plus, `osu!` Autopause), Midnight Sakura and Cyber AMOLED themes. Docs: [nami-music.ru/plugins](https://nami-music.ru/plugins/). |
-| **Lyrics & languages** | Synced LRC lyrics, Japanese furigana & romaji, translation (DeepL / ML Kit), word-by-word karaoke (**beta**). Localized into **16 languages**. |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🎚 Audio &amp; DSP</h4>
+      Parametric EQ, <b>AutoEQ</b> preset import, Sound Moods (<code>Slowed + Reverb</code>, <code>Speed Up</code>, <code>Bass Boost</code>, <code>8D</code>, <code>Lo-Fi</code>), Freesound ambient layers, BPM/key detection, A–B loops, gapless and crossfade.
+    </td>
+    <td width="50%" valign="top">
+      <h4>📂 Local library</h4>
+      Works completely without a server. Drag &amp; Drop, smart deduplication, moved/renamed file detection, automatic folder watching, smart playlists, tag editor and backups.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🌐 Search &amp; import</h4>
+      Stream and download from YouTube, SoundCloud and Deezer. Import playlists from Spotify, Yandex Music, SoundCloud, YouTube, Deezer and Exportify CSV. Deezer charts with original ordering.
+    </td>
+    <td width="50%" valign="top">
+      <h4>🔄 Sync &amp; Nami Link</h4>
+      Persistent offline queue that survives restarts. Separate caches per server and user. Playback handoff and two-way audio effects sync in remote mode.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🎮 <code>osu!</code> mode &amp; OWC</h4>
+      Supports <code>osu!stable</code> and <code>osu!lazer</code>, beatmap browser, <code>NM / HT / DT / NC</code> mods, video &amp; storyboards, <b>Skillset Analyzer</b> in profiles, OWC mappools (<code>2013–2026</code>), VODs and <code>osu!live</code>.
+    </td>
+    <td width="50%" valign="top">
+      <h4>🧩 Plugins v1</h4>
+      Sandboxed plugins with permissions and settings. Built-in: AutoEQ, OBS Now Playing, Pomodoro, LRCLIB Plus, <code>osu!</code> Autopause. Docs: <a href="https://nami-music.ru/plugins/">nami-music.ru/plugins</a>.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🎤 Lyrics &amp; languages</h4>
+      Synced LRC lyrics, Japanese furigana &amp; romaji, translation (DeepL / ML Kit), word-by-word karaoke (<b>beta</b>). Fully localized into <b>16 languages</b>.
+    </td>
+    <td width="50%" valign="top">
+      <h4>🏅 Badges &amp; customization</h4>
+      Listener achievements, redeem codes, themes, theme-adaptive logo and splash screen, quote cards and listening recaps.
+    </td>
+  </tr>
+</table>
 
-## Installation
+---
+
+## Quick Install
 
 ### Apps
-- **Windows:** NSIS / MSI (`x64`, `ARM64`) — [latest release](https://github.com/MozzarellaCheesee/nami/releases/latest).
-- **Linux:** `AppImage`, `DEB`, `RPM` (`x86_64`, `ARM64`) — [latest release](https://github.com/MozzarellaCheesee/nami/releases/latest).
-- **Android 8.0+:** APK — [latest release](https://github.com/MozzarellaCheesee/nami/releases/latest).
+
+| Platform | Format | Link |
+|---|---|---|
+| **Windows** `x64` / `ARM64` | NSIS / MSI | [Download latest release](https://github.com/MozzarellaCheesee/nami/releases/latest) |
+| **Linux** `x86_64` / `ARM64` | `AppImage`, `DEB`, `RPM` | [Download latest release](https://github.com/MozzarellaCheesee/nami/releases/latest) |
+| **Android** `8.0+` | APK | [Download latest release](https://github.com/MozzarellaCheesee/nami/releases/latest) |
 
 ### Nami Server
 
-**Linux / macOS:**
+<details>
+<summary><strong>Linux / macOS — one-line install</strong></summary>
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/MozzarellaCheesee/nami/main/install.sh | bash
 ```
 
-**Windows (PowerShell):**
+</details>
+
+<details>
+<summary><strong>Windows (PowerShell) — one-line install</strong></summary>
+
 ```powershell
 irm https://raw.githubusercontent.com/MozzarellaCheesee/nami/main/install.ps1 | iex
 ```
 
+</details>
+
 ---
 
-<p align="center">
-  Found a bug or have an idea? <a href="https://github.com/MozzarellaCheesee/nami/issues">Open an issue</a> · Full release history in <a href="CHANGELOG.md">CHANGELOG.md</a>.
-</p>
+<div align="center">
+
+<sub>
+  <strong>Nami</strong> — built for people who own their music.<br/>
+  <a href="https://nami-music.ru">Website</a> ·
+  <a href="https://nami-music.ru/plugins/">Plugin docs</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/MozzarellaCheesee/nami/issues">Report an issue</a>
+</sub>
+
+</div>
