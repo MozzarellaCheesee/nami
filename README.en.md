@@ -40,7 +40,7 @@ FLAC & Hi-Res · synced karaoke lyrics · parametric EQ · built-in <code>osu!</
 &nbsp;&nbsp;·&nbsp;&nbsp;
 <a href="https://nami-music.ru/plugins/"><strong>🧩 Plugin Docs</strong></a>
 &nbsp;&nbsp;·&nbsp;&nbsp;
-<a href="CHANGELOG.md"><strong>📋 Changelog</strong></a>
+<a href="https://nami-music.ru/updates/"><strong>📋 Changelog</strong></a>
 
 </div>
 
@@ -196,7 +196,7 @@ irm https://raw.githubusercontent.com/MozzarellaCheesee/nami/main/install.ps1 | 
   <strong>Nami</strong> — built for people who own their music.<br/>
   <a href="https://nami-music.ru">Website</a> ·
   <a href="https://nami-music.ru/plugins/">Plugin docs</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://nami-music.ru/updates/">Changelog</a> ·
   <a href="https://github.com/MozzarellaCheesee/nami/issues">Report an issue</a>
 </sub>
 
