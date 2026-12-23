@@ -1,0 +1,2532 @@
+{
+  "id": "2026",
+  "title": "Твой 2026 с Nami",
+  "from": "2026-01-01",
+  "to": "2026-12-31",
+  "available_from": "2026-12-24",
+  "available_until": "2027-01-03",
+  "min_plays": 10,
+  "theme": {
+    "background": "#13172f",
+    "background2": "#453059",
+    "text": "#FFFFFF",
+    "accent": "#ffca94",
+    "motion": "vinyl"
+  },
+  "screens": [
+    {
+      "duration_ms": 5000,
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Твой",
+          "size": "26",
+          "weight": "bold"
+        },
+        {
+          "type": "text",
+          "text": "{{year}}",
+          "size": "94",
+          "weight": "black",
+          "effect": "pressing"
+        },
+        {
+          "type": "text",
+          "text": "с Nami",
+          "weight": "bold",
+          "size": "31"
+        }
+      ],
+      "style": {
+        "background": "#100B24",
+        "background2": "#42214F",
+        "accent": "#FFA0BB"
+      }
+    },
+    {
+      "duration_ms": 6500,
+      "show_if": "first_track",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "С этой песни всё началось",
+          "size": "19"
+        },
+        {
+          "type": "image",
+          "src": "{{first_track_artwork}}",
+          "size": "164"
+        },
+        {
+          "type": "text",
+          "text": "{{first_track}}",
+          "weight": "black",
+          "size": "32"
+        },
+        {
+          "type": "text",
+          "text": "{{first_track_artist}}",
+          "size": "17"
+        }
+      ],
+      "style": {
+        "background": "#0D132A",
+        "background2": "#15404B",
+        "accent": "#8FF9E3"
+      }
+    },
+    {
+      "duration_ms": 6000,
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ты слушал музыку",
+          "size": "22"
+        },
+        {
+          "type": "number",
+          "value": "{{minutes}}",
+          "label": "{{plural:minutes|минуту|минуты|минут}}"
+        },
+        {
+          "type": "text",
+          "text": "Это {{active_days}} {{plural:active_days|день|дня|дней}} из {{period_days}}, а самая длинная серия — {{streak_days}} подряд",
+          "size": "16"
+        }
+      ],
+      "show_if": "minutes",
+      "style": {
+        "background": "#201030",
+        "background2": "#602440",
+        "accent": "#FFC88A"
+      }
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Разных треков за год",
+          "size": "22",
+          "weight": "bold"
+        },
+        {
+          "type": "number",
+          "value": "{{tracks}}",
+          "size": "68"
+        }
+      ],
+      "duration_ms": 7000,
+      "show_if": "tracks",
+      "style": {
+        "background": "#07172B",
+        "background2": "#154854",
+        "accent": "#8BFFF1"
+      }
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "На повторе",
+          "size": "22",
+          "weight": "bold"
+        },
+        {
+          "type": "image",
+          "src": "{{top_tracks.1.artwork}}",
+          "size": "150"
+        },
+        {
+          "type": "text",
+          "text": "{{top_tracks.1.title}}",
+          "size": "32",
+          "weight": "bold"
+        },
+        {
+          "type": "text",
+          "text": "{{top_tracks.1.subtitle}}",
+          "size": "17",
+          "weight": "bold"
+        },
+        {
+          "type": "text",
+          "text": "{{top_tracks.1.plays}}×",
+          "size": "28",
+          "weight": "bold"
+        }
+      ],
+      "duration_ms": 7000,
+      "show_if": "top_tracks.1.title",
+      "style": {
+        "background": "#1C0B1D",
+        "background2": "#6D2339",
+        "accent": "#FFC289"
+      }
+    },
+    {
+      "duration_ms": 7000,
+      "show_if": "top_artists.1.title",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Артист года",
+          "size": "18"
+        },
+        {
+          "type": "text",
+          "text": "{{top_artists.1.title}}",
+          "size": "44",
+          "weight": "black"
+        },
+        {
+          "type": "text",
+          "text": "{{top_artists.1.plays}}×",
+          "size": "18"
+        }
+      ],
+      "style": {
+        "background": "#1B0E23",
+        "background2": "#491850",
+        "accent": "#FF98DE"
+      }
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Твои главные артисты",
+          "size": "22",
+          "weight": "bold"
+        },
+        {
+          "type": "spacer",
+          "height": "18"
+        },
+        {
+          "type": "list",
+          "source": "top_artists",
+          "limit": "5",
+          "show": "plays",
+          "artwork": "false"
+        }
+      ],
+      "duration_ms": 7000,
+      "show_if": "top_artists.2.title",
+      "style": {
+        "background": "#161334",
+        "background2": "#452579",
+        "accent": "#CDB0FF"
+      }
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Альбом года",
+          "size": "22",
+          "weight": "bold"
+        },
+        {
+          "type": "image",
+          "src": "{{top_albums.1.artwork}}",
+          "size": "150"
+        },
+        {
+          "type": "text",
+          "text": "{{top_albums.1.title}}",
+          "size": "32",
+          "weight": "bold"
+        },
+        {
+          "type": "text",
+          "text": "{{top_albums.1.subtitle}}",
+          "size": "17",
+          "weight": "bold"
+        }
+      ],
+      "duration_ms": 7000,
+      "show_if": "top_albums.1.title",
+      "style": {
+        "background": "#0E1E25",
+        "background2": "#275247",
+        "accent": "#B5F599"
+      }
+    },
+    {
+      "duration_ms": 8000,
+      "show_if": "top_tracks.1.title",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Самые заслушанные треки",
+          "size": "24",
+          "weight": "bold"
+        },
+        {
+          "type": "spacer",
+          "height": "16"
+        },
+        {
+          "type": "list",
+          "source": "top_tracks",
+          "limit": "5",
+          "show": "plays",
+          "artwork": "true"
+        }
+      ],
+      "style": {
+        "background": "#071927",
+        "background2": "#123646",
+        "accent": "#89EFFF"
+      }
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Самый музыкальный день",
+          "size": "22",
+          "weight": "bold"
+        },
+        {
+          "type": "text",
+          "text": "{{top_day}}",
+          "size": "38",
+          "weight": "bold"
+        },
+        {
+          "type": "number",
+          "value": "{{top_day_minutes}}",
+          "size": "68",
+          "label": "{{plural:top_day_minutes|минуту|минуты|минут}}"
+        }
+      ],
+      "duration_ms": 7000,
+      "show_if": "top_day_minutes",
+      "style": {
+        "background": "#271323",
+        "background2": "#713626",
+        "accent": "#FFD591"
+      }
+    },
+    {
+      "duration_ms": 6000,
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Чаще всего ты слушал в {{top_hour}}",
+          "size": "22",
+          "weight": "bold"
+        },
+        {
+          "type": "spacer",
+          "height": "16"
+        },
+        {
+          "type": "bars",
+          "source": "hours",
+          "metric": "plays"
+        },
+        {
+          "type": "spacer",
+          "height": "16"
+        },
+        {
+          "type": "text",
+          "text": "Любимый день недели — {{top_weekday}}",
+          "size": "16"
+        }
+      ],
+      "style": {
+        "background": "#151031",
+        "background2": "#302362",
+        "accent": "#B4ACFF"
+      }
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Новые имена в истории",
+          "size": "22",
+          "weight": "bold"
+        },
+        {
+          "type": "number",
+          "value": "{{new_artists}}",
+          "size": "68"
+        },
+        {
+          "type": "list",
+          "source": "new_artists",
+          "limit": "5",
+          "show": "plays",
+          "artwork": "false"
+        }
+      ],
+      "duration_ms": 7000,
+      "show_if": "new_artists.1.title",
+      "style": {
+        "background": "#111327",
+        "background2": "#153D5A",
+        "accent": "#9CD7FF"
+      }
+    },
+    {
+      "duration_ms": 12000,
+      "blocks": [
+        {
+          "type": "text",
+          "text": "{{title}}",
+          "weight": "bold",
+          "size": "23"
+        },
+        {
+          "type": "number",
+          "value": "{{plays}}",
+          "label": "Прослушивания",
+          "size": "64"
+        },
+        {
+          "type": "spacer",
+          "height": "12"
+        },
+        {
+          "type": "list",
+          "source": "top_tracks",
+          "limit": "3",
+          "show": "plays"
+        },
+        {
+          "type": "text",
+          "text": "Спасибо, что слушаешь с нами",
+          "size": "17",
+          "weight": "bold"
+        }
+      ],
+      "style": {
+        "background": "#170E24",
+        "background2": "#4F193D",
+        "accent": "#FFA3BC"
+      }
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Your 2026 in music",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "Your year in music"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Your first track of the year"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "You listened to music for"
+            },
+            {
+              "label": "{{plural:minutes|minute|minutes}}"
+            },
+            {
+              "text": "That's {{active_days}} {{plural:active_days|day|days}} out of {{period_days}}, with a {{streak_days}}-day streak"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Different tracks this year"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "On repeat"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artist of the year"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Your top artists"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Album of the year"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Most played tracks"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Your biggest listening day"
+            },
+            {},
+            {
+              "label": "{{plural:top_day_minutes|minute|minutes}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "You listened most around {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Favorite day of the week — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "New names in your history"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "Plays"
+            },
+            {},
+            {},
+            {
+              "text": "Thanks for listening with us"
+            }
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "title": "音楽で振り返る2026年",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "あなたの音楽の一年"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "今年最初の曲"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "音楽を聴いた時間"
+            },
+            {
+              "label": "分"
+            },
+            {
+              "text": "{{period_days}}日中{{active_days}}日聴き、最長連続記録は{{streak_days}}日でした"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "今年聴いた曲数"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "リピート再生"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "今年のアーティスト"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "トップアーティスト"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "今年のアルバム"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "よく聴いた曲"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "一番聴いた日"
+            },
+            {},
+            {
+              "label": "分"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "よく聴いた時間帯は {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "お気に入りの曜日 — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "新しく聴いたアーティスト"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "再生回数"
+            },
+            {},
+            {},
+            {
+              "text": "一緒に聴いてくれてありがとう"
+            }
+          ]
+        }
+      ]
+    },
+    "pl": {
+      "title": "Twój muzyczny rok 2026",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "Twój rok w muzyce"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Pierwszy utwór roku"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Słuchałeś muzyki przez"
+            },
+            {
+              "label": "{{plural:minutes|minutę|minuty|minut}}"
+            },
+            {
+              "text": "To {{active_days}} {{plural:active_days|dzień|dni|dni}} z {{period_days}}, a najdłuższa seria to {{streak_days}} z rzędu"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Różne utwory w tym roku"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "W kółko"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artysta roku"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Twoi ulubieni wykonawcy"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Album roku"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Najczęściej słuchane utwory"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Dzień z największą ilością muzyki"
+            },
+            {},
+            {
+              "label": "{{plural:top_day_minutes|minutę|minuty|minut}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Najczęściej słuchałeś o {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Ulubiony dzień tygodnia — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Nowe nazwiska w historii"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "Odtworzenia"
+            },
+            {},
+            {},
+            {
+              "text": "Dzięki, że słuchasz z nami"
+            }
+          ]
+        }
+      ]
+    },
+    "vi": {
+      "title": "Năm 2026 của bạn qua âm nhạc",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "Một năm âm nhạc của bạn"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Bài hát đầu tiên trong năm"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Bạn đã nghe nhạc"
+            },
+            {
+              "label": "phút"
+            },
+            {
+              "text": "{{active_days}} ngày trong {{period_days}} ngày, chuỗi dài nhất là {{streak_days}} ngày liên tiếp"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Số bài hát khác nhau trong năm"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Nghe đi nghe lại"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Nghệ sĩ của năm"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Nghệ sĩ hàng đầu"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Album của năm"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Bài hát nghe nhiều nhất"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Ngày nghe nhiều nhất"
+            },
+            {},
+            {
+              "label": "phút"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Bạn nghe nhiều nhất vào {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Ngày yêu thích trong tuần — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Tên mới trong lịch sử"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "Lượt phát"
+            },
+            {},
+            {},
+            {
+              "text": "Cảm ơn bạn đã nghe cùng chúng tôi"
+            }
+          ]
+        }
+      ]
+    },
+    "es": {
+      "title": "Tu 2026 en música",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "Tu año en música"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Tu primera canción del año"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Escuchaste música durante"
+            },
+            {
+              "label": "{{plural:minutes|minuto|minutos}}"
+            },
+            {
+              "text": "Fueron {{active_days}} {{plural:active_days|día|días}} de {{period_days}}, con una racha de {{streak_days}} seguidos"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Canciones distintas este año"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "En bucle"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artista del año"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Tus artistas principales"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Álbum del año"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Canciones más escuchadas"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Tu día con más música"
+            },
+            {},
+            {
+              "label": "{{plural:top_day_minutes|minuto|minutos}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Escuchaste más a las {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Día favorito de la semana — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Nuevos nombres en tu historial"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "Reproducciones"
+            },
+            {},
+            {},
+            {
+              "text": "Gracias por escuchar con nosotros"
+            }
+          ]
+        }
+      ]
+    },
+    "zh-CN": {
+      "title": "你的 2026 音乐回顾",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "你的音乐年度回顾"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "今年听的第一首歌"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "你一共听歌"
+            },
+            {
+              "label": "分钟"
+            },
+            {
+              "text": "在 {{period_days}} 天中有 {{active_days}} 天在听歌，最长连续 {{streak_days}} 天"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "今年听过的歌曲数"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "单曲循环"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "年度艺人"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "最爱艺人"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "年度专辑"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "最常播放的歌曲"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "听歌最多的一天"
+            },
+            {},
+            {
+              "label": "分钟"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "你最常在 {{top_hour}} 听歌"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "最喜欢的星期 — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "历史中的新面孔"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "播放次数"
+            },
+            {},
+            {},
+            {
+              "text": "感谢你与我们一起听歌"
+            }
+          ]
+        }
+      ]
+    },
+    "zh-TW": {
+      "title": "你的 2026 音樂回顧",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "你的音樂年度回顧"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "今年聽的第一首歌"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "你一共聽歌"
+            },
+            {
+              "label": "分鐘"
+            },
+            {
+              "text": "在 {{period_days}} 天中有 {{active_days}} 天在聽歌，最長連續 {{streak_days}} 天"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "今年聽過的歌曲數"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "單曲循環"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "年度藝人"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "最愛藝人"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "年度專輯"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "最常播放的歌曲"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "聽歌最多的一天"
+            },
+            {},
+            {
+              "label": "分鐘"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "你最常在 {{top_hour}} 聽歌"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "最喜歡的星期 — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "歷史中的新面孔"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "播放次數"
+            },
+            {},
+            {},
+            {
+              "text": "感謝你和我們一起聽歌"
+            }
+          ]
+        }
+      ]
+    },
+    "ar": {
+      "title": "عامك الموسيقي 2026",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "عامك في الموسيقى"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "أول أغنية في العام"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "استمعت إلى الموسيقى لمدة"
+            },
+            {
+              "label": "{{plural:minutes|دقيقة|دقائق}}"
+            },
+            {
+              "text": "أي {{active_days}} من أصل {{period_days}} يومًا، وأطول سلسلة {{streak_days}} أيام متتالية"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "أغانٍ مختلفة هذا العام"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "على التكرار"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "فنان العام"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "أفضل الفنانين"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "ألبوم العام"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "الأغاني الأكثر استماعًا"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "أكثر يوم استماعًا"
+            },
+            {},
+            {
+              "label": "{{plural:top_day_minutes|دقيقة|دقائق}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "كنت تستمع أكثر في الساعة {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "اليوم المفضل في الأسبوع — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "أسماء جديدة في سجلك"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "مرات التشغيل"
+            },
+            {},
+            {},
+            {
+              "text": "شكرًا لاستماعك معنا"
+            }
+          ]
+        }
+      ]
+    },
+    "pt": {
+      "title": "O teu 2026 em música",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "Seu ano em música"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Sua primeira música do ano"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Você ouviu música por"
+            },
+            {
+              "label": "{{plural:minutes|minuto|minutos}}"
+            },
+            {
+              "text": "Foram {{active_days}} {{plural:active_days|dia|dias}} de {{period_days}}, com sequência máxima de {{streak_days}} dias"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Faixas diferentes neste ano"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Em repetição"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artista do ano"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Seus artistas favoritos"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Álbum do ano"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Faixas mais ouvidas"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Seu dia com mais música"
+            },
+            {},
+            {
+              "label": "{{plural:top_day_minutes|minuto|minutos}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Você ouviu mais por volta das {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Dia favorito da semana — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Novos nomes no histórico"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "Reproduções"
+            },
+            {},
+            {},
+            {
+              "text": "Obrigado por ouvir com a gente"
+            }
+          ]
+        }
+      ]
+    },
+    "fr": {
+      "title": "Ton année 2026 en musique",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "Ton année en musique"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Ton premier morceau de l’année"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Tu as écouté de la musique pendant"
+            },
+            {
+              "label": "{{plural:minutes|minute|minutes}}"
+            },
+            {
+              "text": "Soit {{active_days}} {{plural:active_days|jour|jours}} sur {{period_days}}, avec une série de {{streak_days}} jours"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Titres différents cette année"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "En boucle"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artiste de l’année"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Tes artistes préférés"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Album de l’année"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Titres les plus écoutés"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Ta journée la plus musicale"
+            },
+            {},
+            {
+              "label": "{{plural:top_day_minutes|minute|minutes}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Tu as le plus écouté vers {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Jour préféré de la semaine — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Nouveaux noms dans ton historique"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "Écoutes"
+            },
+            {},
+            {},
+            {
+              "text": "Merci d’écouter avec nous"
+            }
+          ]
+        }
+      ]
+    },
+    "de": {
+      "title": "Dein Musikjahr 2026",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "Dein Jahr in Musik"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Dein erster Song des Jahres"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Du hast Musik gehört für"
+            },
+            {
+              "label": "{{plural:minutes|Minute|Minuten}}"
+            },
+            {
+              "text": "Das sind {{active_days}} von {{period_days}} Tagen, längste Serie: {{streak_days}} in Folge"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Verschiedene Songs dieses Jahr"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "In Dauerschleife"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Künstler des Jahres"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Deine Top-Artists"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Album des Jahres"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Meistgehörte Titel"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Dein Tag mit der meisten Musik"
+            },
+            {},
+            {
+              "label": "{{plural:top_day_minutes|Minute|Minuten}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Am häufigsten hast du um {{top_hour}} gehört"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Lieblingswochentag — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Neue Namen in deinem Verlauf"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "Wiedergaben"
+            },
+            {},
+            {},
+            {
+              "text": "Danke, dass du mit uns hörst"
+            }
+          ]
+        }
+      ]
+    },
+    "ro": {
+      "title": "Anul tău muzical 2026",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "Anul tău în muzică"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Prima piesă din an"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Ai ascultat muzică timp de"
+            },
+            {
+              "label": "{{plural:minutes|minut|minute}}"
+            },
+            {
+              "text": "Adică {{active_days}} {{plural:active_days|zi|zile}} din {{period_days}}, cu cea mai lungă serie de {{streak_days}} la rând"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Piese diferite anul acesta"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Pe repeat"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artistul anului"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artiștii tăi preferați"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Albumul anului"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Cele mai ascultate piese"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Ziua cu cea mai multă muzică"
+            },
+            {},
+            {
+              "label": "{{plural:top_day_minutes|minut|minute}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Cel mai des ai ascultat la {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Ziua preferată a săptămânii — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Nume noi în istoric"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "Redări"
+            },
+            {},
+            {},
+            {
+              "text": "Mulțumim că asculți alături de noi"
+            }
+          ]
+        }
+      ]
+    },
+    "uk": {
+      "title": "Твій 2026 у музиці",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "Твій рік у музиці"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Перша пісня року"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Ти слухав музику"
+            },
+            {
+              "label": "{{plural:minutes|хвилину|хвилини|хвилин}}"
+            },
+            {
+              "text": "Це {{active_days}} {{plural:active_days|день|дні|днів}} із {{period_days}}, а найдовша серія — {{streak_days}} поспіль"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Різних треків за рік"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "На повторі"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Артист року"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Твої топові виконавці"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Альбом року"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Найчастіше прослухані треки"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Наймузичніший день"
+            },
+            {},
+            {
+              "label": "{{plural:top_day_minutes|хвилину|хвилини|хвилин}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Найчастіше ти слухав о {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Улюблений день тижня — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Нові імена в історії"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "Прослуховування"
+            },
+            {},
+            {},
+            {
+              "text": "Дякуємо, що слухаєш з нами"
+            }
+          ]
+        }
+      ]
+    },
+    "it": {
+      "title": "Il tuo 2026 in musica",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "Il tuo anno in musica"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Il tuo primo brano dell’anno"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Hai ascoltato musica per"
+            },
+            {
+              "label": "{{plural:minutes|minuto|minuti}}"
+            },
+            {
+              "text": "Sono {{active_days}} {{plural:active_days|giorno|giorni}} su {{period_days}}, con una serie di {{streak_days}} di fila"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Brani diversi quest’anno"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "In loop"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Artista dell’anno"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "I tuoi artisti preferiti"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Album dell’anno"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Brani più ascoltati"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Il giorno con più musica"
+            },
+            {},
+            {
+              "label": "{{plural:top_day_minutes|minuto|minuti}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Hai ascoltato più spesso alle {{top_hour}}"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Giorno preferito della settimana — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Nuovi nomi nella cronologia"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "Riproduzioni"
+            },
+            {},
+            {},
+            {
+              "text": "Grazie per aver ascoltato con noi"
+            }
+          ]
+        }
+      ]
+    },
+    "tr": {
+      "title": "Müzikle 2026 yılın",
+      "screens": [
+        {
+          "blocks": [
+            {
+              "text": "✦   N A M I   ✦"
+            },
+            {},
+            {
+              "text": "Müzikle geçen yılın"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Yılın ilk şarkısı"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Müzik dinlediğin süre"
+            },
+            {
+              "label": "{{plural:minutes|dakika|dakika}}"
+            },
+            {
+              "text": "{{period_days}} günün {{active_days}} günü dinledin, en uzun seri {{streak_days}} gün"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Bu yıl dinlediğin farklı şarkılar"
+            },
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Tekrar tekrar"
+            },
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Yılın sanatçısı"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Favori sanatçıların"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Yılın albümü"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "En çok dinlenen parçalar"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "En çok müzik dinlediğin gün"
+            },
+            {},
+            {
+              "label": "{{plural:top_day_minutes|dakika|dakika}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "En çok {{top_hour}} civarında dinledin"
+            },
+            {},
+            {},
+            {},
+            {
+              "text": "Haftanın favori günü — {{top_weekday}}"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "text": "Geçmişindeki yeni isimler"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "blocks": [
+            {},
+            {
+              "label": "Dinleme sayısı"
+            },
+            {},
+            {},
+            {
+              "text": "Bizimle dinlediğin için teşekkürler"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "auto_open": true
+}
