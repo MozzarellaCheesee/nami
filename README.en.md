@@ -55,21 +55,28 @@ FLAC & Hi-Res · synced karaoke lyrics · parametric EQ · built-in <code>osu!</
 
 <table>
   <tr>
-    <td align="center" width="33%">
-      <img src="assets/home.jpg" alt="Home" /><br/>
-      <sub><strong>Home</strong> · quick access &amp; My Wave</sub>
+    <td align="center" width="70%">
+      <img src="assets/desktop-home.jpg" alt="Nami Desktop" /><br/>
+      <sub><strong>Desktop (Windows &amp; Linux)</strong> · My Wave, floating Air player &amp; Nami Link</sub>
     </td>
-    <td align="center" width="33%">
-      <img src="assets/player.jpg" alt="Player" /><br/>
-      <sub><strong>Player</strong> · artwork, lyrics &amp; DSP</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="assets/library.jpg" alt="Library" /><br/>
-      <sub><strong>Library</strong> · albums, artists &amp; playlists</sub>
+    <td align="center" width="30%">
+      <img src="assets/android-home.png" alt="Nami Android" /><br/>
+      <sub><strong>Android</strong> · My Wave &amp; live handoff from PC</sub>
     </td>
   </tr>
 </table>
 
+<details>
+<summary><strong>More Android screenshots</strong></summary>
+<br/>
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="assets/home.jpg" alt="Home" /><br/><sub>Home</sub></td>
+    <td align="center" width="33%"><img src="assets/player.jpg" alt="Player" /><br/><sub>Player</sub></td>
+    <td align="center" width="33%"><img src="assets/library.jpg" alt="Library" /><br/><sub>Library</sub></td>
+  </tr>
+</table>
+</details>
 ---
 
 ## The Nami Ecosystem
