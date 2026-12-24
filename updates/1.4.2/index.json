@@ -1,0 +1,84 @@
+{
+  "title": [
+    "Общая история для итогов года",
+    "One listening history for your year in review"
+  ],
+  "summary": [
+    "Телефон и компьютер теперь считают итоги по одной серверной истории. В этом выпуске также исправили порядок новых треков на Android и добавили быстрые переходы в панели сервера.",
+    "Your phone and computer now use the same server history for recaps. This update also fixes the order of recent tracks on Android and adds shortcuts to the server dashboard."
+  ],
+  "sections": [
+    {
+      "label": [
+        "Итоги года",
+        "Year in review"
+      ],
+      "title": [
+        "Один год на двух устройствах",
+        "One year across two devices"
+      ],
+      "body": [
+        [
+          "Раньше каждое устройство могло добавить к серверной истории свои локальные записи. Поэтому минуты и даже любимый артист могли различаться. Теперь при подключении к одному аккаунту на одном сервере оба приложения берут общую историю. Без связи можно посмотреть итоги по данным устройства.",
+          "Each device used to add its own local records to server history. That could change your total minutes or even your top artist. Both apps now use shared history when connected to the same server account. Offline, you can still view a recap based on the data on your device."
+        ],
+        [
+          "Привели к одному виду записи с приглашёнными исполнителями. Например, если в названии песни есть «feat.», второй исполнитель тоже попадёт в рейтинг.",
+          "Both apps now handle featured artists consistently. For example, an artist listed after “feat.” in a song title also gets credit in your rankings."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Синхронизация",
+        "Sync"
+      ],
+      "title": [
+        "Как добавить старые прослушивания",
+        "Bring older listens into your recap"
+      ],
+      "body": [
+        [
+          "На компьютере откройте «Сервер» → «История с этого компьютера» → «Импорт». Nami покажет, сколько записей не хватает, и попросит подтвердить аккаунт. Музыкальные файлы останутся на компьютере.",
+          "On desktop, open Server → History from this computer → Import. Nami shows how many records are missing and asks you to confirm the account. Your music files stay on your computer."
+        ],
+        [
+          "Android при первой синхронизации после обновления сверяет историю с сервером. Чтобы проверить её ещё раз, запустите полную синхронизацию. После этого заново откройте итоги на обоих устройствах.",
+          "Android checks listening history against the server on the first sync after updating. Run a full sync to check again, then reopen the recap on both devices."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Библиотека",
+        "Library"
+      ],
+      "title": [
+        "Недавно добавленные остаются наверху",
+        "Recent additions stay at the top"
+      ],
+      "body": [
+        [
+          "После перезапуска сервера старые треки могли подниматься в начало списка на телефоне. Теперь Android получает с сервера дату добавления трека. Для этого обновите и приложение, и сервер.",
+          "Older tracks could jump to the top of the list on your phone after a server restart. Android now uses the date a track was added to the server. Update both the app and the server to get this fix."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Оформление",
+        "Design"
+      ],
+      "title": [
+        "Маскот Nami и навигация по серверу",
+        "The Nami mascot and server shortcuts"
+      ],
+      "body": [
+        [
+          "Маскот появился в приложениях и панели сервера. В верхней части панели теперь можно сразу перейти к пользователям, устройствам, библиотекам или обновлениям.",
+          "The Nami mascot has joined the apps and the server dashboard. Use the shortcuts at the top of the dashboard to jump to users, devices, libraries or updates."
+        ]
+      ]
+    }
+  ]
+}
