@@ -1,0 +1,68 @@
+{
+  "title": [
+    "Разбери свою игру в osu!mania",
+    "A closer look at your osu!mania scores"
+  ],
+  "summary": [
+    "Узнай, какие паттерны даются легче, на своих картах. В маркете появились 10 инструментов для плеера и 5 тем.",
+    "See which patterns suit you on your own maps. The marketplace adds 10 player tools and 5 themes."
+  ],
+  "sections": [
+    {
+      "label": [
+        "osu!mania",
+        "osu!mania"
+      ],
+      "title": [
+        "Что получается лучше всего?",
+        "Where do you shine?"
+      ],
+      "body": [
+        [
+          "На компьютере выбери mania в разделе osu!, открой библиотеку, введи игровой ник и нажми Skillset Analyzer. Результаты для 4K и 7K считаются отдельно.",
+          "On desktop, select mania in osu!, open the library, enter your player name and click Skillset Analyzer. 4K and 7K are scored separately."
+        ],
+        [
+          "Подойдут локальные результаты stable или сохранённые реплеи lazer. Нужны три подходящих результата в одном режиме клавиш и сами карты. Если папка не нашлась, укажи её вручную. Для lazer можно положить .osr и .osz в одну папку.",
+          "Use local stable scores or saved lazer replays. You need three qualifying plays in the same key mode and the corresponding maps. If detection fails, select a folder manually. For lazer, you can put .osr and .osz exports together."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Маркет",
+        "Marketplace"
+      ],
+      "title": [
+        "Поймай тот самый момент",
+        "Find that one part"
+      ],
+      "body": [
+        [
+          "Phrase Loop повторяет отрывок между A и B. Cue Point запоминает момент в текущем треке, а Tap Tempo определяет BPM по нажатиям. Это три из десяти новых виджетов для компьютера.",
+          "Phrase Loop repeats the part between A and B. Cue Point marks a position in the current song, and Tap Tempo measures BPM from your taps. These are three of ten new desktop widgets."
+        ],
+        [
+          "Добавили пять тем для Android и компьютера. Для собственного маркета обнови Nami Server.",
+          "Five new themes are available for Android and desktop. Update Nami Server for the new self-hosted catalog."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Android",
+        "Android"
+      ],
+      "title": [
+        "Синхронизация после сбоя",
+        "Sync after an interruption"
+      ],
+      "body": [
+        [
+          "Исправили повторную отправку правок плейлистов после перезапуска и разделение данных при смене аккаунта.",
+          "Fixed playlist edits retrying after a restart and improved separation of data when switching accounts."
+        ]
+      ]
+    }
+  ]
+}
