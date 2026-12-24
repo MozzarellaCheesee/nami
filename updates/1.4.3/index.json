@@ -4,8 +4,8 @@
     "New themes and player tools"
   ],
   "summary": [
-    "В маркете появились пять тем и десять инструментов. Зацикли фрагмент трека, поставь метку на любимом соло или подбери тему под вечерний плейлист.",
-    "Explore five new themes and ten tools. Loop a section of a track, bookmark a solo or pick a theme for your late-night playlist."
+    "Зацикли соло, настучи темп трека или подбери тему под вечерний плейлист. Всё это можно найти в маркете Nami.",
+    "Loop a solo, tap out a beat or pick a theme for your late-night playlist. Find them all in the Nami marketplace."
   ],
   "sections": [
     {
@@ -39,12 +39,12 @@
       ],
       "body": [
         [
-          "Phrase Loop повторяет отрывок между A и B. Cue Point запоминает момент в текущем треке, а Tap Tempo определяет BPM по нажатиям. Это три из десяти новых виджетов для компьютера.",
-          "Phrase Loop repeats the part between A and B. Cue Point marks a position in the current song, and Tap Tempo measures BPM from your taps. These are three of ten new desktop widgets."
+          "В Phrase Loop отметь начало и конец отрывка, чтобы слушать его по кругу. В Tap Tempo нажимай в ритм музыки, чтобы узнать BPM.",
+          "Set the start and end points in Phrase Loop to repeat a section. Tap along in Tap Tempo to find the BPM."
         ],
         [
-          "Добавили пять тем для Android и компьютера. Для собственного маркета обнови Nami Server.",
-          "Five new themes are available for Android and desktop. Update Nami Server for the new self-hosted catalog."
+          "Попробуй тёмную тему Last Train или светлую Paper. Если используешь собственный маркет, обнови Nami Server.",
+          "Try Last Train for a darker look or Paper for a lighter one. Update Nami Server if you host your own marketplace."
         ]
       ]
     },
