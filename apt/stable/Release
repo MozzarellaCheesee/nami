@@ -1,0 +1,20 @@
+Date: Thu, 24 Dec 2026 23:11:56 +0000
+Label: Nami
+Origin: Nami
+Suite: stable
+MD5Sum:
+ e47687a2a58c44296f68d51207e1e069             1904 Packages
+ f7be0e85f21359a535f362384358df64              888 Packages.gz
+ 43bf0236e6aeec7862a53c0ccd69816e               77 Release
+SHA1:
+ 6e70d6a2abec6c412530e3c3180a5f8960b3d93a             1904 Packages
+ 6396b43f74fcb025c7df0d67acf9b687d52e77e1              888 Packages.gz
+ eeeb8e29cd7f80c74b09d15ae33c53876790a326               77 Release
+SHA256:
+ 06bec4fbec623a7d85948e3eb49594932ea24de1f05c1621f54d3666571c15e9             1904 Packages
+ 556b64c77556b9f38de093e178eb4f3bef817eb92d59845fc2d9fc1d3d09b1f8              888 Packages.gz
+ 4c3a1ab6b518c60c6c53215c462d29d97f70eb740a646edf847e94bae5cdf57b               77 Release
+SHA512:
+ 1ac2a2a4c706213b94f9255dbebb2c67e3b371360d6250029303c579dd575664306c43d09f80a58ef252d9ac8d1f107a90c7c21014d0f9ba0cdb3c85b46d17d4             1904 Packages
+ 38a19510df384682ec26c98881204d2de0484cb44a918ee5026152af7066e7845b839aa60acc1d4614409d071b3309bc9616b7b08793be3a91e1d31cb8a059f7              888 Packages.gz
+ 7892081cd68736f5a6873326a3594ef9a105c631e32fcecad4e7cd6aad0e2ecb847a50901c5568091537b4fe6c632beacd1ebfb6a1afeb272b9a129c1013316a               77 Release

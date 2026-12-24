@@ -1,0 +1,36 @@
+Package: nami
+Architecture: amd64
+Version: 1.4.3
+Priority: optional
+Section: sound
+Maintainer: Nami
+Installed-Size: 55711
+Depends: pipewire-alsa | libasound2-plugins, libappindicator3-1, libwebkit2gtk-4.1-0, libgtk-3-0
+Filename: ./nami_1.4.3_amd64.deb
+Size: 37054792
+MD5sum: 03d76212659d89d820eeade7fc92f314
+SHA1: 88a55fdda987b806b9647fcd93cc2d45c49dc28f
+SHA256: 68d109c7ddcd307874220f9b9498d1c670f5054db861afbec5755ba1f7b1ce6f
+SHA512: b124a1159d531711e0eaf75362e4d63f9885cad0a5d88af333f1dbf2b0932ea1d580fe3715c77b2de0e33ba1c9d22c1dcd07951839c8ccc007f51096343c196d
+Homepage: https://nami-music.ru
+Description: Nami — музыкальный плеер
+ Плеер для вашей музыкальной коллекции на сервере Nami и на компьютере: bit-perfect вывод, эквалайзер, конвертер в Opus, синхронизация с телефоном и переключение устройств.
+
+Package: nami
+Architecture: arm64
+Version: 1.4.3
+Priority: optional
+Section: sound
+Maintainer: Nami
+Installed-Size: 51903
+Depends: pipewire-alsa | libasound2-plugins, libappindicator3-1, libwebkit2gtk-4.1-0, libgtk-3-0
+Filename: ./nami_1.4.3_arm64.deb
+Size: 36492132
+MD5sum: dad7cef30a1c17437930929c62885701
+SHA1: f1ed04176888487713134c5051cb881c6fd6ff77
+SHA256: fee52a7e93cc41bf97fb14743a4b0c9d965cc508d3dd7172e00c9bcdf81001eb
+SHA512: 534ba486c27c6c1a2243210400149b98cb406ee999642e533d58825b5319058ee383ed1b0d01b4bfb06473217e25140495f73e658dacaa8501c96bc7d43b990c
+Homepage: https://nami-music.ru
+Description: Nami — музыкальный плеер
+ Плеер для вашей музыкальной коллекции на сервере Nami и на компьютере: bit-perfect вывод, эквалайзер, конвертер в Opus, синхронизация с телефоном и переключение устройств.
+
