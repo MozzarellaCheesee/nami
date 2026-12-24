@@ -1,0 +1,108 @@
+{
+  "title": [
+    "Профили, итоги года и новые возможности плеера",
+    "Profiles, year in review and new player features"
+  ],
+  "summary": [
+    "Делитесь музыкой с друзьями в Nami ID, соберите витрину достижений и вспомните, как звучал ваш год.",
+    "Share music with friends in Nami ID, showcase your achievements and revisit the sound of your year."
+  ],
+  "sections": [
+    {
+      "label": [
+        "Nami ID",
+        "Nami ID"
+      ],
+      "title": [
+        "Музыка в кругу друзей",
+        "Music with friends"
+      ],
+      "body": [
+        [
+          "Нажмите на профиль в приложении и войдите через Telegram или Discord. Можно связать оба способа входа с одним профилем. Подключение к музыкальному серверу при этом сохранится.",
+          "Open your profile in the app and sign in with Telegram or Discord. You can link both sign-in methods to one profile. Your music server connection stays in place."
+        ],
+        [
+          "Выберите аватар и обложку, найдите друзей по имени пользователя и подпишитесь на их записи. В ленте можно писать посты, ставить лайки и комментировать. Посты с фото проходят проверку перед публикацией.",
+          "Pick an avatar and cover, look up friends by username and follow their posts. Write posts, leave likes and join conversations in the feed. Posts with photos are reviewed before publication."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Статистика",
+        "Stats"
+      ],
+      "title": [
+        "Твой 2026 с Nami",
+        "Your 2026 with Nami"
+      ],
+      "body": [
+        [
+          "Откройте итоги на главной, чтобы узнать, какой трек чаще всего был на повторе и в какой день вы слушали больше всего. Любым экраном можно поделиться отдельно.",
+          "Open your recap on Home to see which track you played on repeat and which day you spent the most time listening. Share any slide on its own."
+        ],
+        [
+          "У достижений новые значки и более высокие пороги. Перенесите награды из статистики в Nami ID и выберите до шести для витрины профиля.",
+          "Achievements have new artwork and higher thresholds. Transfer awards from Stats to Nami ID and choose up to six to show on your profile."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Плеер",
+        "Player"
+      ],
+      "title": [
+        "Сохраните свою версию трека",
+        "Keep your own version of a track"
+      ],
+      "body": [
+        [
+          "В настройках звучания выберите эффект и нажмите «Сохранить копию». В библиотеке появится отдельный трек, а оригинал останется без изменений.",
+          "Choose an effect in the sound settings and select Save a copy. The new track appears in your library and the original stays intact."
+        ],
+        [
+          "На ПК при просмотре видео и сторибордов osu! можно включить автоплей, выбрать сложность и скин, отдельно настроить громкость музыки и звуков попаданий.",
+          "On desktop, turn on autoplay while watching osu! videos and storyboards. Pick a difficulty and skin, then adjust music and hit sound levels separately."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Библиотека",
+        "Library"
+      ],
+      "title": [
+        "Одна коллекция или несколько",
+        "One collection or several"
+      ],
+      "body": [
+        [
+          "В веб-панели сервера можно выбрать общую, раздельную или смешанную библиотеку. Перед применением посмотрите, сколько треков будет доступно каждому участнику.",
+          "Choose shared, separate or mixed libraries in the server dashboard. Preview how many tracks each member will have access to before applying the change."
+        ],
+        [
+          "При работе без сети очередь изменений сохраняется между перезапусками. Улучшили распознавание перемещённых файлов и импорт плейлистов по ссылке.",
+          "Offline changes stay queued across restarts. Nami also handles moved files and playlist links more reliably."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Оформление",
+        "Appearance"
+      ],
+      "title": [
+        "Зима по желанию",
+        "Winter on demand"
+      ],
+      "body": [
+        [
+          "В настройках оформления можно включить снегопад и зимних персонажей. Обновили темы плагинов и исправили восстановление цветов при их отключении.",
+          "Enable snowfall and winter characters in Appearance. We also updated plugin themes and fixed how colors are restored when you disable them."
+        ]
+      ]
+    }
+  ]
+}
