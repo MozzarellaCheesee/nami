@@ -236,7 +236,7 @@ jobs:
         if: (inputs.only == '' || inputs.only == matrix.name) && runner.os == 'Linux'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libasound2-dev libdbus-1-dev rpm xdg-utils nasm >/dev/null
+          sudo apt-get install -y -qq --no-install-recommends libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libasound2-dev libdbus-1-dev rpm xdg-utils nasm mono-mcs >/dev/null
       - name: MSYS2 for ffmpeg
         if: (inputs.only == '' || inputs.only == matrix.name) && runner.os == 'Windows'
         uses: msys2/setup-msys2@v2
@@ -310,8 +310,8 @@ jobs:
   publish:
     name: Publish
     needs: [server-linux, server-riscv64, server-windows, desktop]
-    # A failed desktop platform must not hold the release; its users simply get no update this time.
-    if: always() && (inputs.only != '' || startsWith(inputs.tag, 'desktop-') || startsWith(inputs.tag, 'android-') || (needs.server-linux.result == 'success' && needs.server-windows.result == 'success'))
+    # A full release requires all desktop targets.
+    if: always() && !cancelled() && (needs.desktop.result == 'success' || startsWith(inputs.tag, 'android-') || startsWith(inputs.tag, 'server-')) && (inputs.only != '' || startsWith(inputs.tag, 'desktop-') || startsWith(inputs.tag, 'android-') || (needs.server-linux.result == 'success' && needs.server-windows.result == 'success'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
