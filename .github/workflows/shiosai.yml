@@ -1,0 +1,146 @@
+name: Shiosai release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Private Shiosai release tag
+        default: v0.0.1-shiosai-beta
+        required: true
+      source:
+        description: Optional fixed private commit for a build retry
+        required: false
+permissions:
+  contents: read
+concurrency: shiosai-${{ inputs.tag }}
+env:
+  TAG: ${{ inputs.tag }}
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: 0
+  RUSTFLAGS: -Awarnings
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, cpu: x64, platform: windows }
+          - { os: windows-11-arm, target: aarch64-pc-windows-msvc, cpu: arm64, platform: windows }
+          - { os: ubuntu-24.04, target: x86_64-unknown-linux-gnu, cpu: x64, platform: linux }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, cpu: arm64, platform: linux }
+    runs-on: ${{ matrix.os }}
+    name: Shiosai (${{ matrix.platform }}-${{ matrix.cpu }})
+    env:
+      TARGET: ${{ matrix.target }}
+      CPU: ${{ matrix.cpu }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: MozzarellaCheesee/nami-dev
+          ref: ${{ inputs.source || inputs.tag }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+          path: src
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Check release version
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-shiosai(-[a-zA-Z0-9.]+)?$ ]]
+          test "$TAG" = "v$(awk -F'"' '/^version = /{print $2;exit}' src/apps/desktop-gpu/Cargo.toml)"
+          mkdir out
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends pkg-config libasound2-dev libxkbcommon-x11-dev libwayland-dev libx11-xcb-dev libxcb-xkb-dev libxcb-shape0-dev libxcb-xfixes0-dev libxcb-randr0-dev libxcb-render0-dev libfontconfig1-dev libudev-dev libvulkan-dev libssl-dev libzstd-dev libgtk-3-dev libayatana-appindicator3-dev libxdo-dev libdbus-1-dev libclang-dev libxcb-xinput-dev libxcb-icccm4-dev libsqlite3-dev libxi-dev libxrandr-dev libxcursor-dev libgl1-mesa-dev libgbm-dev libpulse-dev nasm mono-mcs cmake > /dev/null
+      - name: Windows dependencies
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          "C:\Program Files\LLVM\bin" >> $env:GITHUB_PATH
+          choco install nsis --no-progress -y
+      - name: Compile
+        shell: bash
+        working-directory: src
+        run: |
+          if ! cargo build --locked --release --target "$TARGET" --bin shiosai --manifest-path apps/desktop-gpu/Cargo.toml --message-format short >compile.log 2>&1; then
+            grep -E '^error(\[E[0-9]+\])?:|\.rs:[0-9]+:[0-9]+: error' compile.log | cut -c1-200 | tail -20 || true
+            exit 1
+          fi
+      - name: Branded Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $bin = "$env:GITHUB_WORKSPACE/src/apps/desktop-gpu/target/$env:TARGET/release/shiosai.exe"
+          try {
+            ./src/apps/installer/build-shiosai.ps1 -Exe $bin -Target $env:TARGET -Version $env:TAG.Substring(1) -OutDir "$env:GITHUB_WORKSPACE/out" *> "$env:RUNNER_TEMP/installer.log"
+          } catch {
+            Write-Host "Installer failed at line $($_.InvocationInfo.ScriptLineNumber)"
+            Get-Content "$env:RUNNER_TEMP/installer.log" | Where-Object { $_ -match '^error:|^Error in script' } | Select-Object -Last 4
+            exit 1
+          }
+          if (!(Test-Path "out/Shiosai-$($env:TAG.Substring(1))-windows-$env:CPU-setup.exe")) {exit 1}
+      - name: Debian package and portable archive
+        if: runner.os == 'Linux'
+        run: |
+          name="Shiosai-${TAG#v}-linux-$CPU"
+          mkdir -p pkg/DEBIAN pkg/usr/share/applications pkg/usr/share/pixmaps
+          install -Dm755 "src/apps/desktop-gpu/target/$TARGET/release/shiosai" pkg/usr/bin/shiosai
+          install -m644 src/apps/desktop-gpu/assets/shiosai.png pkg/usr/share/pixmaps/shiosai.png
+          printf '%s\n' '[Desktop Entry]' Type=Application Name=Shiosai Exec=shiosai Icon=shiosai 'Categories=AudioVideo;Audio;Player;' Terminal=false >pkg/usr/share/applications/shiosai.desktop
+          cat >pkg/DEBIAN/control <<EOF
+          Package: shiosai
+          Version: ${TAG#v}
+          Architecture: $(dpkg --print-architecture)
+          Maintainer: Nami <info@nami-music.ru>
+          Depends: libasound2t64, libgtk-3-0t64, libayatana-appindicator3-1, libxkbcommon-x11-0, libx11-xcb1, libxcb-xkb1, libxcb-randr0, libxcb-xfixes0, libxcb-xinput0, libvulkan1, libwayland-client0, libxdo3, xdg-utils
+          Recommends: ffmpeg, mono-runtime
+          Description: Shiosai music player
+          EOF
+          if ldd pkg/usr/bin/shiosai | grep 'not found'; then exit 1; fi
+          dpkg-deb --root-owner-group -Zxz -z6 --build pkg "out/$name.deb"
+          dpkg-deb --info "out/$name.deb"
+          tar czf "out/$name.tar.gz" -C pkg/usr/bin shiosai
+      - uses: actions/upload-artifact@v5
+        with:
+          name: shiosai-${{ matrix.platform }}-${{ matrix.cpu }}
+          path: |
+            out/Shiosai-*-setup.exe
+            out/Shiosai-*.deb
+            out/Shiosai-*.tar.gz
+          if-no-files-found: error
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: dist
+          pattern: shiosai-*
+          merge-multiple: true
+      - name: Publish beta and dedicated update manifest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=${TAG#v}
+          notes="Shiosai $version · Windows / Linux · x64 / ARM64"
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && exit 1
+          for os in windows linux; do
+            suffix=-setup.exe
+            if [[ $os == linux ]]; then suffix=.deb; fi
+            for cpu in x64 arm64; do
+              arch=x86_64
+              if [[ $cpu == arm64 ]]; then arch=aarch64; fi
+              file="Shiosai-$version-$os-$cpu$suffix"
+              test -s "dist/$file"
+              url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$file"
+              sha=$(sha256sum "dist/$file" | cut -d' ' -f1)
+              jq -n --arg key "shiosai-$os-$arch" --arg url "$url" --arg sha "$sha" '{($key):{url:$url,sha256:$sha}}' >> entries.json
+            done
+          done
+          jq -s --arg v "$version" --arg n "$notes" --arg d "$(date -u +%FT%TZ)" '{version:$v,notes:$n,pub_date:$d,platforms:add}' entries.json >dist/shiosai.json
+          jq -e '(.platforms | length) == 4' dist/shiosai.json
+          gh release create "$TAG" dist/Shiosai-* dist/shiosai.json --prerelease --latest=false --target main -R "$GITHUB_REPOSITORY" --title "Shiosai $version" --notes "$notes"
