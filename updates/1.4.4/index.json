@@ -1,24 +1,65 @@
 {
-  "title": ["Музыка без пауз", "Keep the music playing"],
-  "summary": ["Отправляйте трек на сервер прямо во время прослушивания, меняйте темп и сверяйте итоги на телефоне и ПК.", "Upload a track as you listen, change the tempo and check your recap on desktop and Android."],
+  "title": [
+    "Музыка без пауз",
+    "Keep the music playing"
+  ],
+  "summary": [
+    "Отправляйте трек на сервер прямо во время прослушивания, меняйте темп и сверяйте итоги на телефоне и ПК.",
+    "Upload a track as you listen, change the tempo and check your recap on desktop and Android."
+  ],
   "sections": [
     {
-      "label": ["Библиотека", "Library"],
-      "title": ["Трек остаётся в плеере", "Your track stays in the player"],
+      "label": [
+        "Библиотека",
+        "Library"
+      ],
+      "title": [
+        "Трек остаётся в плеере",
+        "Your track stays in the player"
+      ],
       "body": [
-        ["Раньше при отправке текущего трека на сервер музыка продолжала играть, а мини-плеер пустел. Теперь в нём остаются трек и позиция воспроизведения.", "Uploading the current track used to clear the mini player while the music kept playing. The track and playback position now stay in view."],
-        ["Исправили обработку тегов и обложек при импорте. На Android также исправили воспроизведение некоторых файлов Ogg и Opus.", "We fixed tag and cover handling during import, along with playback of some Ogg and Opus files on Android."]
+        [
+          "Раньше при отправке текущего трека на сервер музыка продолжала играть, а мини-плеер пустел. Теперь в нём остаются трек и позиция воспроизведения.",
+          "Uploading the current track used to clear the mini player while the music kept playing. The track and playback position now stay in view."
+        ],
+        [
+          "Исправили обработку тегов и обложек при импорте. На Android также исправили воспроизведение некоторых файлов Ogg и Opus.",
+          "We fixed tag and cover handling during import, along with playback of some Ogg and Opus files on Android."
+        ]
+      ],
+      "image": "1.4.4.png"
+    },
+    {
+      "label": [
+        "Эффекты",
+        "Effects"
+      ],
+      "title": [
+        "Один трек в разном темпе",
+        "One track, different tempos"
+      ],
+      "body": [
+        [
+          "Попробуйте замедлить сложный отрывок до 0,75× или ускорить трек до 1,5×, сохранив тональность. «Найткор» меняет и скорость, и высоту звука.",
+          "Slow a tricky passage down to 0.75× or speed the track up to 1.5× while keeping the original pitch. Nightcore raises both speed and pitch."
+        ]
       ]
     },
     {
-      "label": ["Эффекты", "Effects"],
-      "title": ["Один трек в разном темпе", "One track, different tempos"],
-      "body": [["Попробуйте замедлить сложный отрывок до 0,75× или ускорить трек до 1,5×, сохранив тональность. «Найткор» меняет и скорость, и высоту звука.", "Slow a tricky passage down to 0.75× or speed the track up to 1.5× while keeping the original pitch. Nightcore raises both speed and pitch."]]
-    },
-    {
-      "label": ["Статистика", "Stats"],
-      "title": ["Итоги на разных устройствах", "Recaps across devices"],
-      "body": [["Исправили подсчёт минут прослушивания в итогах и синхронизацию достижений между телефоном и компьютером.", "We fixed how listening minutes are counted in recaps and how achievements sync between your phone and computer."]]
+      "label": [
+        "Статистика",
+        "Stats"
+      ],
+      "title": [
+        "Итоги на разных устройствах",
+        "Recaps across devices"
+      ],
+      "body": [
+        [
+          "Исправили подсчёт минут прослушивания в итогах и синхронизацию достижений между телефоном и компьютером.",
+          "We fixed how listening minutes are counted in recaps and how achievements sync between your phone and computer."
+        ]
+      ]
     }
   ]
 }

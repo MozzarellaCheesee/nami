@@ -1,0 +1,15 @@
+{
+  "title": ["Shiosai 0.0.1 Beta", "Shiosai 0.0.1 Beta"],
+  "summary": ["Первый публичный бета-релиз нового настольного клиента Shiosai для Windows и Linux.", "The first public beta of Shiosai, a new desktop client for Windows and Linux."],
+  "sections": [
+    {
+      "label": ["Новый клиент", "New client"],
+      "title": ["Музыка в отдельном GPU-интерфейсе", "Music in a dedicated GPU interface"],
+      "body": [
+        ["Shiosai использует общее ядро Nami и отдельный интерфейс на Rust. В бете доступны сборки для Windows и Linux на x64 и ARM64.", "Shiosai uses the shared Nami core with a dedicated Rust interface. The beta includes Windows and Linux builds for x64 and ARM64."],
+        ["Скачать установщик можно со страницы релиза. Отзывы и сообщения об ошибках помогут подготовить стабильную версию.", "Download an installer from the release page. Feedback and bug reports will help us prepare the stable version."]
+      ],
+      "image": "shiosai-beta.png"
+    }
+  ]
+}
