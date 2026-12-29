@@ -1,0 +1,29 @@
+{
+  "title": ["Nami 1.4.5", "Nami 1.4.5"],
+  "summary": ["Надёжнее скачивайте музыку, обновляйте библиотеку и находите карты osu! без возврата к началу страницы.", "Download music more reliably, keep your library in sync and browse osu! maps without losing your place."],
+  "sections": [
+    {
+      "label": ["Поиск и загрузки", "Search and downloads"],
+      "title": ["Трек из поиска сразу готов к прослушиванию", "A search result is ready to play"],
+      "body": [
+        ["Улучшили подготовку потокового аудио и скачивание из найденных результатов. Очередь повторяет временно неудачные запросы, сохраняет метаданные и показывает состояние каждой загрузки.", "We improved streaming preparation and downloads from search results. The queue retries temporary failures, keeps metadata and shows the state of every download."],
+        ["Добавили поддержку DoujinStyle и сделали обработку нескольких внешних источников устойчивее.", "DoujinStyle is now available, and handling of several external sources is more resilient."]
+      ]
+    },
+    {
+      "label": ["Библиотека", "Library"],
+      "title": ["Скачанное появляется сразу", "Downloaded music appears right away"],
+      "body": [
+        ["Исправили индексацию альбомов и треков после скачивания. Обложки, теги и записи на устройстве обновляются без повторного входа в приложение.", "We fixed album and track indexing after downloads. Covers, tags and on-device entries update without reopening the app."],
+        ["Удаление альбомов, артистов и связанных файлов стало идемпотентным, поэтому одну и ту же запись не приходится удалять несколько раз.", "Deleting albums, artists and related files is now idempotent, so the same entry does not need to be removed repeatedly."]
+      ]
+    },
+    {
+      "label": ["osu!", "osu!"],
+      "title": ["Поиск и просмотр карт без скачков", "Search and browse maps without jumps"],
+      "body": [
+        ["Исправили поиск карт и прокрутку подробной информации. При просмотре карточка сохраняет текущую позицию.", "We fixed map search and scrolling through map details. The detail view keeps the current position while you browse."]
+      ]
+    }
+  ]
+}

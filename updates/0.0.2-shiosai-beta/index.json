@@ -1,0 +1,29 @@
+{
+  "title": ["Shiosai 0.0.2 Beta", "Shiosai 0.0.2 Beta"],
+  "summary": ["Обновлённая бета Shiosai с более устойчивыми загрузками, библиотекой и отдельным каналом обновлений.", "An updated Shiosai beta with more reliable downloads, library indexing and a dedicated update channel."],
+  "sections": [
+    {
+      "label": ["Загрузки", "Downloads"],
+      "title": ["Альбомы скачиваются целиком", "Albums download as a complete set"],
+      "body": [
+        ["Очередь загрузок повторяет временно неудачные запросы, проверяет длительность результата и не подменяет полный трек тридцатисекундным превью.", "The download queue retries temporary failures, checks the result duration and does not replace a full track with a thirty-second preview."],
+        ["Обложки, теги и записи в библиотеке обновляются сразу после завершения загрузки.", "Covers, tags and library entries update as soon as a download finishes."]
+      ]
+    },
+    {
+      "label": ["Библиотека", "Library"],
+      "title": ["Синхронный индекс устройства", "A consistent device index"],
+      "body": [
+        ["Исправили пропуски треков после скачивания альбомов, повторное появление удалённых записей и задержки в разделе «На устройстве».", "We fixed missing album tracks, deleted entries reappearing and delays in the On device section."],
+        ["Удаление альбомов и артистов обрабатывается повторно безопасно и не требует нескольких нажатий.", "Album and artist deletion is safe to retry and no longer requires repeated clicks."]
+      ]
+    },
+    {
+      "label": ["Надёжность", "Reliability"],
+      "title": ["Меньше фоновых сбоев", "Fewer background failures"],
+      "body": [
+        ["Укрепили диагностику, поиск osu! и прокрутку подробной информации о картах. Сборка Shiosai публикуется отдельным бета-релизом для Windows и Linux на x64 и ARM64.", "We hardened diagnostics, osu! search and map detail scrolling. Shiosai is released through a separate beta channel for Windows and Linux on x64 and ARM64."]
+      ]
+    }
+  ]
+}
