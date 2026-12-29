@@ -8,7 +8,8 @@
       "body": [
         ["Улучшили подготовку потокового аудио и скачивание из найденных результатов. Очередь повторяет временно неудачные запросы, сохраняет метаданные и показывает состояние каждой загрузки.", "We improved streaming preparation and downloads from search results. The queue retries temporary failures, keeps metadata and shows the state of every download."],
         ["Добавили поддержку DoujinStyle и сделали обработку нескольких внешних источников устойчивее.", "DoujinStyle is now available, and handling of several external sources is more resilient."]
-      ]
+      ],
+      "image": "1.4.5.png"
     },
     {
       "label": ["Библиотека", "Library"],

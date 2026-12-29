@@ -8,7 +8,8 @@
       "body": [
         ["Очередь загрузок повторяет временно неудачные запросы, проверяет длительность результата и не подменяет полный трек тридцатисекундным превью.", "The download queue retries temporary failures, checks the result duration and does not replace a full track with a thirty-second preview."],
         ["Обложки, теги и записи в библиотеке обновляются сразу после завершения загрузки.", "Covers, tags and library entries update as soon as a download finishes."]
-      ]
+      ],
+      "image": "shiosai-beta.png"
     },
     {
       "label": ["Библиотека", "Library"],
