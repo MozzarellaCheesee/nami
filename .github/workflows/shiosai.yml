@@ -4,7 +4,7 @@ on:
     inputs:
       tag:
         description: Private Shiosai release tag
-        default: v0.0.1-shiosai-beta
+        default: shiosai-v0.0.2-beta
         required: true
       source:
         description: Optional fixed private commit for a build retry
@@ -46,8 +46,13 @@ jobs:
       - name: Check release version
         shell: bash
         run: |
-          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-shiosai(-[a-zA-Z0-9.]+)?$ ]]
-          test "$TAG" = "v$(awk -F'"' '/^version = /{print $2;exit}' src/apps/desktop-gpu/Cargo.toml)"
+          version=$(awk -F'"' '/^version = /{print $2;exit}' src/apps/desktop-gpu/Cargo.toml)
+          case "$TAG" in
+            shiosai-v*) release_version="${TAG#shiosai-v}" ;;
+            v*) release_version="${TAG#v}" ;;
+            *) echo "Invalid Shiosai tag: $TAG" >&2; exit 1 ;;
+          esac
+          test "$release_version" = "$version"
           mkdir out
       - name: Linux dependencies
         if: runner.os == 'Linux'
@@ -125,7 +130,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          version=${TAG#v}
+          if [[ "$TAG" == shiosai-v* ]]; then version=${TAG#shiosai-v}; else version=${TAG#v}; fi
           notes="Shiosai $version · Windows / Linux · x64 / ARM64"
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && exit 1
           for os in windows linux; do
