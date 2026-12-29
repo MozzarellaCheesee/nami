@@ -77,15 +77,16 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
+          $ver = $env:TAG -replace '^(?:shiosai-)?v', ''
           $bin = "$env:GITHUB_WORKSPACE/src/apps/desktop-gpu/target/$env:TARGET/release/shiosai.exe"
           try {
-            ./src/apps/installer/build-shiosai.ps1 -Exe $bin -Target $env:TARGET -Version $env:TAG.Substring(1) -OutDir "$env:GITHUB_WORKSPACE/out" *> "$env:RUNNER_TEMP/installer.log"
+            ./src/apps/installer/build-shiosai.ps1 -Exe $bin -Target $env:TARGET -Version $ver -OutDir "$env:GITHUB_WORKSPACE/out" *> "$env:RUNNER_TEMP/installer.log"
           } catch {
-            Write-Host "Installer failed at line $($_.InvocationInfo.ScriptLineNumber)"
-            Get-Content "$env:RUNNER_TEMP/installer.log" | Where-Object { $_ -match '^error:|^Error in script' } | Select-Object -Last 4
+            Write-Host "Installer failed at line $($_.InvocationInfo.ScriptLineNumber): $($_.Exception.Message)"
+            Get-Content "$env:RUNNER_TEMP/installer.log" -ErrorAction SilentlyContinue | Select-Object -Last 20
             exit 1
           }
-          if (!(Test-Path "out/Shiosai-$($env:TAG.Substring(1))-windows-$env:CPU-setup.exe")) {exit 1}
+          if (!(Test-Path "out/Shiosai-$ver-windows-$env:CPU-setup.exe")) { exit 1 }
       - name: Debian package and portable archive
         if: runner.os == 'Linux'
         env:
@@ -143,14 +144,19 @@ jobs:
           rm -rf "$RUNNER_TEMP/Shiosai.AppDir"
           mkdir -p "$RUNNER_TEMP/Shiosai.AppDir"
           cp -a pkg/. "$RUNNER_TEMP/Shiosai.AppDir/"
+          rm -rf "$RUNNER_TEMP/Shiosai.AppDir/DEBIAN"
+          cp pkg/usr/share/applications/shiosai.desktop "$RUNNER_TEMP/Shiosai.AppDir/shiosai.desktop"
+          cp pkg/usr/share/pixmaps/shiosai.png "$RUNNER_TEMP/Shiosai.AppDir/shiosai.png"
+          ln -sf shiosai.png "$RUNNER_TEMP/Shiosai.AppDir/.DirIcon"
           cat > "$RUNNER_TEMP/Shiosai.AppDir/AppRun" <<'EOF'
           #!/bin/sh
           HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
           exec "$HERE/usr/bin/shiosai" "$@"
           EOF
           chmod +x "$RUNNER_TEMP/Shiosai.AppDir/AppRun"
-          APPIMAGE_EXTRACT_AND_RUN=1 "$appimage_tool" "$RUNNER_TEMP/Shiosai.AppDir" "out/$name.AppImage"
+          ARCH="$app_arch" APPIMAGE_EXTRACT_AND_RUN=1 "$appimage_tool" --no-appstream "$RUNNER_TEMP/Shiosai.AppDir" "out/$name.AppImage"
           chmod +x "out/$name.AppImage"
+          test -s "out/$name.deb" && test -s "out/$name.tar.gz" && test -s "out/$name.rpm" && test -s "out/$name.AppImage"
       - uses: actions/upload-artifact@v5
         with:
           name: shiosai-${{ matrix.platform }}-${{ matrix.cpu }}
@@ -190,6 +196,11 @@ jobs:
               url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$file"
               sha=$(sha256sum "dist/$file" | cut -d' ' -f1)
               jq -n --arg key "shiosai-$os-$arch" --arg url "$url" --arg sha "$sha" '{($key):{url:$url,sha256:$sha}}' >> entries.json
+            done
+          done
+          for cpu in x64 arm64; do
+            for ext in rpm AppImage tar.gz; do
+              test -s "dist/Shiosai-$version-linux-$cpu.$ext"
             done
           done
           jq -s --arg v "$version" --arg n "$notes" --arg d "$(date -u +%FT%TZ)" '{version:$v,notes:$n,pub_date:$d,platforms:add}' entries.json >dist/shiosai.json
