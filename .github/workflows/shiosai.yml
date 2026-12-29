@@ -89,14 +89,16 @@ jobs:
       - name: Debian package and portable archive
         if: runner.os == 'Linux'
         run: |
-          name="Shiosai-${TAG#v}-linux-$CPU"
+          version="${TAG#shiosai-v}"
+          if [[ "$version" == "$TAG" ]]; then version="${TAG#v}"; fi
+          name="Shiosai-$version-linux-$CPU"
           mkdir -p pkg/DEBIAN pkg/usr/share/applications pkg/usr/share/pixmaps
           install -Dm755 "src/apps/desktop-gpu/target/$TARGET/release/shiosai" pkg/usr/bin/shiosai
           install -m644 src/apps/desktop-gpu/assets/shiosai.png pkg/usr/share/pixmaps/shiosai.png
           printf '%s\n' '[Desktop Entry]' Type=Application Name=Shiosai Exec=shiosai Icon=shiosai 'Categories=AudioVideo;Audio;Player;' Terminal=false >pkg/usr/share/applications/shiosai.desktop
           cat >pkg/DEBIAN/control <<EOF
           Package: shiosai
-          Version: ${TAG#v}
+          Version: $version
           Architecture: $(dpkg --print-architecture)
           Maintainer: Nami <info@nami-music.ru>
           Depends: libasound2t64, libgtk-3-0t64, libayatana-appindicator3-1, libxkbcommon-x11-0, libx11-xcb1, libxcb-xkb1, libxcb-randr0, libxcb-xfixes0, libxcb-xinput0, libvulkan1, libwayland-client0, libxdo3, xdg-utils
