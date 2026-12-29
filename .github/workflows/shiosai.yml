@@ -111,7 +111,7 @@ jobs:
           dpkg-deb --root-owner-group -Zxz -z6 --build pkg "out/$name.deb"
           dpkg-deb --info "out/$name.deb"
           tar czf "out/$name.tar.gz" -C pkg/usr/bin shiosai
-          rpm_version="${version/-/~}"
+          rpm_version="${version//-/_}"
           rpm_arch="$([ "$CPU" = arm64 ] && echo aarch64 || echo x86_64)"
           top="$RUNNER_TEMP/rpmbuild"
           mkdir -p "$top"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
