@@ -143,6 +143,12 @@ jobs:
           rm -rf "$RUNNER_TEMP/Shiosai.AppDir"
           mkdir -p "$RUNNER_TEMP/Shiosai.AppDir"
           cp -a pkg/. "$RUNNER_TEMP/Shiosai.AppDir/"
+          cat > "$RUNNER_TEMP/Shiosai.AppDir/AppRun" <<'EOF'
+          #!/bin/sh
+          HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+          exec "$HERE/usr/bin/shiosai" "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/Shiosai.AppDir/AppRun"
           APPIMAGE_EXTRACT_AND_RUN=1 "$appimage_tool" "$RUNNER_TEMP/Shiosai.AppDir" "out/$name.AppImage"
           chmod +x "out/$name.AppImage"
       - uses: actions/upload-artifact@v5
