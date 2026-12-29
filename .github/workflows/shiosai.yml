@@ -58,7 +58,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends pkg-config libasound2-dev libxkbcommon-x11-dev libwayland-dev libx11-xcb-dev libxcb-xkb-dev libxcb-shape0-dev libxcb-xfixes0-dev libxcb-randr0-dev libxcb-render0-dev libfontconfig1-dev libudev-dev libvulkan-dev libssl-dev libzstd-dev libgtk-3-dev libayatana-appindicator3-dev libxdo-dev libdbus-1-dev libclang-dev libxcb-xinput-dev libxcb-icccm4-dev libsqlite3-dev libxi-dev libxrandr-dev libxcursor-dev libgl1-mesa-dev libgbm-dev libpulse-dev nasm mono-mcs cmake > /dev/null
+          sudo apt-get install -y -qq --no-install-recommends pkg-config libasound2-dev libxkbcommon-x11-dev libwayland-dev libx11-xcb-dev libxcb-xkb-dev libxcb-shape0-dev libxcb-xfixes0-dev libxcb-randr0-dev libxcb-render0-dev libfontconfig1-dev libudev-dev libvulkan-dev libssl-dev libzstd-dev libgtk-3-dev libayatana-appindicator3-dev libxdo-dev libdbus-1-dev libclang-dev libxcb-xinput-dev libxcb-icccm4-dev libsqlite3-dev libxi-dev libxrandr-dev libxcursor-dev libgl1-mesa-dev libgbm-dev libpulse-dev nasm mono-mcs cmake rpm > /dev/null
       - name: Windows dependencies
         if: runner.os == 'Windows'
         shell: pwsh
@@ -88,6 +88,8 @@ jobs:
           if (!(Test-Path "out/Shiosai-$($env:TAG.Substring(1))-windows-$env:CPU-setup.exe")) {exit 1}
       - name: Debian package and portable archive
         if: runner.os == 'Linux'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           version="${TAG#shiosai-v}"
           if [[ "$version" == "$TAG" ]]; then version="${TAG#v}"; fi
@@ -109,6 +111,40 @@ jobs:
           dpkg-deb --root-owner-group -Zxz -z6 --build pkg "out/$name.deb"
           dpkg-deb --info "out/$name.deb"
           tar czf "out/$name.tar.gz" -C pkg/usr/bin shiosai
+          rpm_version="${version/-/~}"
+          rpm_arch="$([ "$CPU" = arm64 ] && echo aarch64 || echo x86_64)"
+          top="$RUNNER_TEMP/rpmbuild"
+          mkdir -p "$top"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
+          cat > "$top/SPECS/shiosai.spec" <<EOF
+          Name: shiosai
+          Version: $rpm_version
+          Release: 1
+          Summary: Shiosai music player
+          License: MIT
+          BuildArch: $rpm_arch
+          %description
+          Shiosai GPU desktop music player.
+          %install
+          mkdir -p %{buildroot}/usr/bin %{buildroot}/usr/share/applications %{buildroot}/usr/share/pixmaps
+          install -m755 "$PWD/pkg/usr/bin/shiosai" %{buildroot}/usr/bin/shiosai
+          install -m644 "$PWD/pkg/usr/share/applications/shiosai.desktop" %{buildroot}/usr/share/applications/shiosai.desktop
+          install -m644 "$PWD/pkg/usr/share/pixmaps/shiosai.png" %{buildroot}/usr/share/pixmaps/shiosai.png
+          %files
+          /usr/bin/shiosai
+          /usr/share/applications/shiosai.desktop
+          /usr/share/pixmaps/shiosai.png
+          EOF
+          rpmbuild --define "_topdir $top" -bb "$top/SPECS/shiosai.spec"
+          cp "$top/RPMS/$rpm_arch/shiosai-$rpm_version-1.$rpm_arch.rpm" "out/$name.rpm"
+          app_arch="$([ "$CPU" = arm64 ] && echo aarch64 || echo x86_64)"
+          appimage_tool="$RUNNER_TEMP/appimagetool-$app_arch.AppImage"
+          gh release download continuous --repo AppImage/appimagetool --pattern "appimagetool-$app_arch.AppImage" --dir "$RUNNER_TEMP"
+          chmod +x "$appimage_tool"
+          rm -rf "$RUNNER_TEMP/Shiosai.AppDir"
+          mkdir -p "$RUNNER_TEMP/Shiosai.AppDir"
+          cp -a pkg/. "$RUNNER_TEMP/Shiosai.AppDir/"
+          APPIMAGE_EXTRACT_AND_RUN=1 "$appimage_tool" "$RUNNER_TEMP/Shiosai.AppDir" "out/$name.AppImage"
+          chmod +x "out/$name.AppImage"
       - uses: actions/upload-artifact@v5
         with:
           name: shiosai-${{ matrix.platform }}-${{ matrix.cpu }}
@@ -116,6 +152,8 @@ jobs:
             out/Shiosai-*-setup.exe
             out/Shiosai-*.deb
             out/Shiosai-*.tar.gz
+            out/Shiosai-*.rpm
+            out/Shiosai-*.AppImage
           if-no-files-found: error
   publish:
     needs: package
