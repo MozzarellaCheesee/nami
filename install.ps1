@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Скрипт установки Nami Music Server для Windows Server и Windows Desktop.
@@ -138,19 +138,66 @@ if (-not $currentVersion) {
         [Net.ServicePointManager]::ServerCertificateValidationCallback = $prevCallback
     }
 }
+function ConvertTo-ServerVersion([string]$Tag) {
+    if (-not $Tag -or $Tag -match '^(desktop|android|shiosai)-') { return $null }
+    return ($Tag -replace '^(?:server-)?[vV]', '').Trim()
+}
+
+function Select-LatestServerRelease($Releases, [string]$AssetZip) {
+    $best = $null
+    $bestVer = $null
+    foreach ($rel in @($Releases)) {
+        if ($rel.draft -or $rel.prerelease) { continue }
+        $vStr = ConvertTo-ServerVersion $rel.tag_name
+        if (-not $vStr -or $vStr -notmatch '^\d+\.\d+\.\d+$') { continue }
+        $ver = [version]$vStr
+        $zipAsset = $rel.assets | Where-Object { $_.name -eq $AssetZip } | Select-Object -First 1
+        $exeAsset = if (-not $zipAsset) { $rel.assets | Where-Object { $_.name -like "*windows-x86_64*.exe" } | Select-Object -First 1 } else { $null }
+        $picked = if ($zipAsset) { $zipAsset } else { $exeAsset }
+        if ($picked -and (-not $bestVer -or $ver -gt $bestVer)) {
+            $bestVer = $ver
+            $best = [pscustomobject]@{
+                Version = $vStr
+                Url = $picked.browser_download_url
+                IsZip = [bool]$zipAsset
+            }
+        }
+    }
+    return $best
+}
+
+$assetZip = "nami-server-windows-x86_64.zip"
+# The regular build carries ONNX Runtime (karaoke word timings), which needs AVX and dies with an illegal
+# instruction on a CPU without it. Those get the build without it. 39 = PF_AVX_INSTRUCTIONS_AVAILABLE.
+try {
+    $cpu = Add-Type -Name NamiCpu -Namespace Win32 -PassThru -MemberDefinition '[DllImport("kernel32.dll")] public static extern bool IsProcessorFeaturePresent(uint feature);'
+    if (-not $cpu::IsProcessorFeaturePresent(39)) {
+        $assetZip = "nami-server-windows-x86_64-noavx.zip"
+        Write-Host "      Процессор без AVX: ставлю сборку без караоке-таймингов слов (остальное работает полностью)" -ForegroundColor Yellow
+    }
+} catch {}
+
 $earlyTargetVersion = $null
+$earlyReleases = $null
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    $earlyRelease = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ "User-Agent" = "Nami-Windows-Installer"; "Accept" = "application/vnd.github+json" }
-    $earlyTargetVersion = $earlyRelease.tag_name.TrimStart('v')
+    $earlyHeaders = @{ "User-Agent" = "Nami-Windows-Installer"; "Accept" = "application/vnd.github+json" }
+    $earlyReleases = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases?per_page=30" -Headers $earlyHeaders -ErrorAction SilentlyContinue
+    $pickedEarly = if ($earlyReleases) { Select-LatestServerRelease $earlyReleases $assetZip } else { $null }
+    if ($pickedEarly) {
+        $earlyTargetVersion = $pickedEarly.Version
+    } else {
+        $earlyRelease = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers $earlyHeaders
+        $earlyTargetVersion = ConvertTo-ServerVersion $earlyRelease.tag_name
+    }
 } catch {}
+$curNorm = ConvertTo-ServerVersion $currentVersion
 $upToDate = $false
-if ($currentVersion -and $earlyTargetVersion -and $currentVersion.TrimStart('v') -eq $earlyTargetVersion) {
-    Write-Host "      ✓ Обновления нет: у вас уже установлена последняя версия $currentVersion." -ForegroundColor Green
+if ($curNorm -and $earlyTargetVersion -and $curNorm -eq $earlyTargetVersion) {
+    Write-Host "      ✓ Обновления нет: у вас уже установлена последняя версия $curNorm." -ForegroundColor Green
     $upToDate = $true
-}
-if ($currentVersion -and $earlyTargetVersion) {
-    Write-Host "      Доступно обновление: $currentVersion → $earlyTargetVersion" -ForegroundColor Cyan
+} elseif ($curNorm -and $earlyTargetVersion) {
+    Write-Host "      Доступно обновление: $curNorm → $earlyTargetVersion" -ForegroundColor Cyan
 }
 
 # 3. Проверка и автоматическая установка FFmpeg
@@ -164,7 +211,7 @@ if ($ffmpegCmd) {
     $installed = $false
     if ($wingetCmd) {
         try {
-            Start-Process winget -ArgumentList "install -e --id Gyan.FFmpeg --scope machine --accept-source-agreements --accept-package-agreements --silent" -Wait -NoNewWindow
+            Start-Process winget -ArgumentList "install -e --id Gyan.FFmpeg --accept-source-agreements --accept-package-agreements --silent" -Wait -NoNewWindow
             # winget правит PATH в реестре, а текущий процесс держит его старое значение. Без
             # перечтения только что установленный (или уже стоявший) ffmpeg считается отсутствующим.
             $env:PATH = (@(
@@ -199,38 +246,22 @@ if ($upToDate) {
     $targetVersion = $currentVersion
 } else {
 
-$assetZip = "nami-server-windows-x86_64.zip"
 $assetExe = "nami-server-windows-x86_64.exe"
 
 try {
     Write-Host "      Запрос последнего релиза из GitHub ($Repo)..." -ForegroundColor Gray
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
     
-    $apiUrl = "https://api.github.com/repos/$Repo/releases"
     $headers = @{ "User-Agent" = "Nami-Windows-Installer"; "Accept" = "application/vnd.github+json" }
-    $releases = Invoke-RestMethod -Uri $apiUrl -Headers $headers -ErrorAction SilentlyContinue
+    $releases = if ($earlyReleases) { $earlyReleases } else { Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases?per_page=30" -Headers $headers -ErrorAction SilentlyContinue }
     
     $downloadUrl = $null
     $targetVersion = $null
-    if ($releases) {
-        foreach ($rel in $releases) {
-            if ($rel.assets) {
-                $zipAsset = $rel.assets | Where-Object { $_.name -like "*windows-x86_64*.zip" } | Select-Object -First 1
-                if ($zipAsset) {
-                    $downloadUrl = $zipAsset.browser_download_url
-                    $targetVersion = $rel.tag_name.TrimStart('v')
-                    $isZip = $true
-                    break
-                }
-                $exeAsset = $rel.assets | Where-Object { $_.name -like "*windows-x86_64*.exe" } | Select-Object -First 1
-                if ($exeAsset) {
-                    $downloadUrl = $exeAsset.browser_download_url
-                    $targetVersion = $rel.tag_name.TrimStart('v')
-                    $isZip = $false
-                    break
-                }
-            }
-        }
+    $pickedRelease = if ($releases) { Select-LatestServerRelease $releases $assetZip } else { $null }
+    if ($pickedRelease) {
+        $downloadUrl = $pickedRelease.Url
+        $targetVersion = $pickedRelease.Version
+        $isZip = $pickedRelease.IsZip
     }
     
     if (-not $downloadUrl) {
@@ -376,6 +407,21 @@ if ($Port -ne 4533) {
     try { [Environment]::SetEnvironmentVariable('NAMI_PORT', $null, 'Machine') } catch {}
     try { [Environment]::SetEnvironmentVariable('NAMI_PORT', $null, 'User') } catch {}
     Remove-Item Env:\NAMI_PORT -ErrorAction SilentlyContinue
+}
+
+# Команда `nami` в терминале, как на Linux: nami.cmd рядом с сервером и эта папка в PATH.
+# Без этого в PowerShell не работало ни `nami`, ни `nami-server` - только полный путь к exe.
+try {
+    Set-Content -Path (Join-Path $InstallDir "nami.cmd") -Value "@`"%~dp0nami-server.exe`" %*" -Encoding ASCII
+    $scope = if ($isAdmin) { 'Machine' } else { 'User' }
+    $current = [Environment]::GetEnvironmentVariable('PATH', $scope)
+    if (-not (($current -split ';') -contains $InstallDir)) {
+        [Environment]::SetEnvironmentVariable('PATH', ($current.TrimEnd(';') + ';' + $InstallDir), $scope)
+    }
+    if (-not (($env:PATH -split ';') -contains $InstallDir)) { $env:PATH = $env:PATH.TrimEnd(';') + ';' + $InstallDir }
+    Write-Host "      ✓ Команда nami доступна в новых окнах PowerShell (nami status, nami logs, nami --help)" -ForegroundColor Green
+} catch {
+    Write-Warning "Не удалось добавить команду nami в PATH: $_"
 }
 
 # 6. Ярлыки управления

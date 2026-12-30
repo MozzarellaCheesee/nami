@@ -62,7 +62,7 @@ jobs:
         working-directory: src
         run: |
           if ! cargo build --locked --release --target "$TARGET" --bin shiosai --manifest-path apps/desktop-gpu/Cargo.toml --message-format short >compile.log 2>&1; then
-            grep -E '^error(\[E[0-9]+\])?:|\.rs:[0-9]+:[0-9]+: error' compile.log | cut -c1-200 | tail -20 || true
+            grep -E '^error(\[E[0-9]+\])?:|\.rs:[0-9]+:[0-9]+: error|ld:|collect2:|undefined reference' compile.log | cut -c1-200 | tail -20 || true
             exit 1
           fi
       - name: Branded Windows installer
@@ -89,10 +89,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-24.04, target: x86_64-unknown-linux-gnu, cpu: x64 }
-          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, cpu: arm64 }
+          - { os: ubuntu-24.04, target: x86_64-unknown-linux-gnu, cpu: x64, container: buildpack-deps:noble, max_glibc: "2.39" }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, cpu: arm64, container: buildpack-deps:jammy, max_glibc: "2.35" }
     runs-on: ${{ matrix.os }}
-    container: buildpack-deps:jammy
+    container: ${{ matrix.container }}
     name: Shiosai (linux-${{ matrix.cpu }})
     env:
       TARGET: ${{ matrix.target }}
@@ -136,7 +136,7 @@ jobs:
         working-directory: src
         run: |
           if ! cargo build --locked --release --target "$TARGET" --bin shiosai --manifest-path apps/desktop-gpu/Cargo.toml --message-format short >compile.log 2>&1; then
-            grep -E '^error(\[E[0-9]+\])?:|\.rs:[0-9]+:[0-9]+: error' compile.log | cut -c1-200 | tail -20 || true
+            grep -E '^error(\[E[0-9]+\])?:|\.rs:[0-9]+:[0-9]+: error|ld:|collect2:|undefined reference' compile.log | cut -c1-200 | tail -20 || true
             exit 1
           fi
       - name: Verify ELF linkage and glibc floor
@@ -153,11 +153,12 @@ jobs:
             exit 1
           fi
           max_glibc=$(readelf --version-info "$bin" | grep -oE 'GLIBC_[0-9]+\.[0-9]+' | sed 's/GLIBC_//' | sort -V | tail -n1 || true)
-          echo "Max GLIBC required: ${max_glibc:-none}"
+          MAX_GLIBC="${{ matrix.max_glibc }}"
+          echo "Max GLIBC required: ${max_glibc:-none} (limit: $MAX_GLIBC)"
           if [[ -n "$max_glibc" ]]; then
-            top=$(printf '%s\n2.35\n' "$max_glibc" | sort -V | tail -n1)
-            if [[ "$top" != "2.35" ]]; then
-              echo "Binary requires GLIBC_$max_glibc (> 2.35)" >&2
+            top=$(printf '%s\n%s\n' "$max_glibc" "$MAX_GLIBC" | sort -V | tail -n1)
+            if [[ "$top" != "$MAX_GLIBC" ]]; then
+              echo "Binary requires GLIBC_$max_glibc (> $MAX_GLIBC)" >&2
               exit 1
             fi
           fi

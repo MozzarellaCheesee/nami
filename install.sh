@@ -6,7 +6,7 @@
 # Использование:
 #   curl -fsSL https://raw.githubusercontent.com/MozzarellaCheesee/nami/main/install.sh | bash
 #   или локально:
-#   bash deploy/install.sh
+#   bash server/deploy/install.sh
 # ==============================================================================
 
 set -euo pipefail
@@ -78,8 +78,12 @@ case "$ARCH" in
     aarch64|arm64)
         TARGET_ARCH="aarch64"
         ;;
+    riscv64)
+        TARGET_ARCH="riscv64"
+        log_warn "riscv64: всё, кроме разметки караоке по словам (ONNX Runtime под эту архитектуру не выпускается)."
+        ;;
     *)
-        log_error "Неподдерживаемая архитектура процессора: $ARCH. Поддерживаются x86_64 и aarch64."
+        log_error "Неподдерживаемая архитектура процессора: $ARCH. Поддерживаются x86_64, aarch64 и riscv64."
         exit 1
         ;;
 esac
@@ -103,6 +107,49 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 # Проверяем версию до установки пакетов, скачивания и перезапуска службы.
+strip_server_tag() {
+    local t="$1"
+    t="${t#server-}"
+    t="${t#v}"
+    t="${t#V}"
+    printf '%s' "$t"
+}
+
+resolve_latest_server_release() {
+    local json="$1"
+    local asset="$2"
+    if command -v python3 >/dev/null 2>&1; then
+        printf '%s' "$json" | python3 -c '
+import json, re, sys
+asset = sys.argv[1]
+def ver_key(tag):
+    if tag.startswith(("desktop-", "android-", "shiosai-")):
+        return None
+    v = tag.removeprefix("server-").lstrip("vV")
+    m = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", v)
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3)), v) if m else None
+try:
+    data = json.load(sys.stdin)
+except Exception:
+    sys.exit(0)
+best = None
+for rel in data if isinstance(data, list) else []:
+    if rel.get("draft") or rel.get("prerelease"):
+        continue
+    k = ver_key(rel.get("tag_name") or "")
+    if not k:
+        continue
+    for a in rel.get("assets") or []:
+        if a.get("name") == asset and a.get("browser_download_url"):
+            if best is None or k[:3] > best[0][:3]:
+                best = (k, rel["tag_name"], a["browser_download_url"])
+            break
+if best:
+    print(f"{best[1]}\t{best[2]}")
+' "$asset" 2>/dev/null || true
+    fi
+}
+
 EARLY_REQUESTED_VERSION="${1:-${VERSION:-}}"
 EARLY_CURRENT_VERSION=""
 if [ -x "${INSTALL_DIR}/nami-server" ]; then
@@ -116,10 +163,18 @@ elif [ -z "$EARLY_CURRENT_VERSION" ] && command -v curl >/dev/null 2>&1; then
 fi
 EARLY_TARGET_VERSION="$EARLY_REQUESTED_VERSION"
 if [ -z "$EARLY_TARGET_VERSION" ] && command -v curl >/dev/null 2>&1; then
-    EARLY_TARGET_VERSION="$(curl -fsSL -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPO}/releases/latest" 2>/dev/null | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n1 || true)"
+    EARLY_LIST_JSON="$(curl -fsSL -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=30" 2>/dev/null || true)"
+    if [ -n "$EARLY_LIST_JSON" ] && [ -n "${ASSET_NAME:-}" ]; then
+        EARLY_TARGET_VERSION="$(resolve_latest_server_release "$EARLY_LIST_JSON" "$ASSET_NAME" | cut -f1)"
+    fi
+    if [ -z "$EARLY_TARGET_VERSION" ]; then
+        EARLY_TARGET_VERSION="$(curl -fsSL -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPO}/releases/latest" 2>/dev/null | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n1 || true)"
+    fi
 fi
-if [ -n "$EARLY_CURRENT_VERSION" ] && [ -n "$EARLY_TARGET_VERSION" ] && [ "${EARLY_CURRENT_VERSION#v}" = "${EARLY_TARGET_VERSION#v}" ]; then
-    log_ok "Обновления нет: у вас уже установлена последняя версия ${EARLY_CURRENT_VERSION#v}."
+EARLY_CUR_NORM="$(strip_server_tag "$EARLY_CURRENT_VERSION")"
+EARLY_TGT_NORM="$(strip_server_tag "$EARLY_TARGET_VERSION")"
+if [ -n "$EARLY_CUR_NORM" ] && [ -n "$EARLY_TGT_NORM" ] && [ "$EARLY_CUR_NORM" = "$EARLY_TGT_NORM" ]; then
+    log_ok "Обновления нет: у вас уже установлена последняя версия ${EARLY_CUR_NORM}."
     exit 0
 fi
 
@@ -416,6 +471,7 @@ if [ "$HAS_NGINX" != true ] && ! command -v caddy >/dev/null 2>&1; then
     log_info "Загрузка официального исполняемого файла Caddy..."
     CADDY_ARCH="amd64"
     [ "$TARGET_ARCH" = "aarch64" ] && CADDY_ARCH="arm64"
+    [ "$TARGET_ARCH" = "riscv64" ] && CADDY_ARCH="riscv64"
     if curl -fsSL "https://caddyserver.com/api/download?os=linux&arch=${CADDY_ARCH}" -o "/tmp/caddy_bin" 2>/dev/null || \
        wget -qO "/tmp/caddy_bin" "https://caddyserver.com/api/download?os=linux&arch=${CADDY_ARCH}" 2>/dev/null; then
         $SUDO install -m 755 "/tmp/caddy_bin" /usr/local/bin/caddy
@@ -424,7 +480,8 @@ if [ "$HAS_NGINX" != true ] && ! command -v caddy >/dev/null 2>&1; then
 fi
 
 # Универсальный fallback для FFmpeg (статический бинарник)
-if ! command -v ffmpeg >/dev/null 2>&1; then
+# No static ffmpeg build for riscv64: there it comes from the distribution packages only.
+if ! command -v ffmpeg >/dev/null 2>&1 && [ "$TARGET_ARCH" != "riscv64" ]; then
     log_info "Загрузка статической сборки ffmpeg..."
     FFMPEG_ARCH="amd64"
     [ "$TARGET_ARCH" = "aarch64" ] && FFMPEG_ARCH="arm64"
@@ -477,6 +534,12 @@ trap cleanup EXIT
 
 BINARY_FOUND=false
 ASSET_NAME="nami-server-linux-${TARGET_ARCH}.tar.gz"
+# The regular x86_64 build carries ONNX Runtime (karaoke word timings), which needs AVX and dies with
+# "Illegal instruction" on a CPU without it (Celeron J, Atom, old NAS). Those get the build without it.
+if [ "$TARGET_ARCH" = "x86_64" ] && [ -r /proc/cpuinfo ] && ! grep -qw avx /proc/cpuinfo; then
+    ASSET_NAME="nami-server-linux-x86_64-noavx.tar.gz"
+    log_info "Процессор без AVX: ставлю сборку без караоке-таймингов слов (остальное работает полностью)."
+fi
 DOWNLOAD_SUCCESS=false
 SPECIFIED_VERSION="$EARLY_REQUESTED_VERSION"
 CURRENT_VERSION="$EARLY_CURRENT_VERSION"
@@ -490,12 +553,17 @@ if [ -n "$SPECIFIED_VERSION" ]; then
     DOWNLOAD_URL="https://github.com/${GITHUB_REPO}/releases/download/${SPECIFIED_VERSION}/${ASSET_NAME}"
 fi
 
-# 1. Пробуем получить через GitHub API список всех релизов (включая pre-releases)
+# 1. Пробуем получить через GitHub API список релизов и выбрать наибольшую стабильную серверную версию
 if [ -z "$DOWNLOAD_URL" ]; then
-    RELEASES_API_URL="https://api.github.com/repos/${GITHUB_REPO}/releases"
+    RELEASES_API_URL="https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=30"
     RELEASE_JSON="$(curl -fsSL -H "Accept: application/vnd.github+json" "$RELEASES_API_URL" 2>/dev/null || true)"
     if [ -n "$RELEASE_JSON" ]; then
-        DOWNLOAD_URL="$(echo "$RELEASE_JSON" | grep -o "https://[^\"]*releases/download/[^\"]*${ASSET_NAME}" | head -n1 || true)"
+        BEST_LINE="$(resolve_latest_server_release "$RELEASE_JSON" "$ASSET_NAME")"
+        if [ -n "$BEST_LINE" ]; then
+            DOWNLOAD_URL="$(printf '%s' "$BEST_LINE" | cut -f2)"
+        else
+            DOWNLOAD_URL="$(echo "$RELEASE_JSON" | grep -o "https://[^\"]*releases/download/[^\"]*${ASSET_NAME}" | head -n1 || true)"
+        fi
     fi
 fi
 
@@ -513,13 +581,14 @@ if [ -z "$DOWNLOAD_URL" ]; then
     DOWNLOAD_URL="https://github.com/${GITHUB_REPO}/releases/download/v0.1.2-beta.1/${ASSET_NAME}"
 fi
 
-TARGET_VERSION="${SPECIFIED_VERSION:-$(printf '%s' "$DOWNLOAD_URL" | sed -n 's#.*/releases/download/\([^/]*\)/.*#\1#p')}"
-if [ -n "$CURRENT_VERSION" ] && [ "${CURRENT_VERSION#v}" = "${TARGET_VERSION#v}" ]; then
-    log_ok "Обновления нет: у вас уже установлена последняя версия ${CURRENT_VERSION#v}."
+TARGET_VERSION="$(strip_server_tag "${SPECIFIED_VERSION:-$(printf '%s' "$DOWNLOAD_URL" | sed -n 's#.*/releases/download/\([^/]*\)/.*#\1#p')}")"
+CURRENT_NORM="$(strip_server_tag "$CURRENT_VERSION")"
+if [ -n "$CURRENT_NORM" ] && [ "$CURRENT_NORM" = "$TARGET_VERSION" ]; then
+    log_ok "Обновления нет: у вас уже установлена последняя версия ${CURRENT_NORM}."
     exit 0
 fi
-if [ -n "$CURRENT_VERSION" ]; then
-    log_info "Будет выполнено обновление: ${CURRENT_VERSION#v} → ${TARGET_VERSION#v}."
+if [ -n "$CURRENT_NORM" ]; then
+    log_info "Будет выполнено обновление: ${CURRENT_NORM} → ${TARGET_VERSION}."
 fi
 
 log_info "Попытка скачивания бинарного архива: ${ASSET_NAME}..."
@@ -726,7 +795,7 @@ log_info "Настройка директории данных ${DATA_DIR}..."
 $SUDO mkdir -p "$DATA_DIR"
 $SUDO chown -R nami:nami "$DATA_DIR"
 $SUDO chmod 750 "$DATA_DIR"
-printf '%s\n' "${TARGET_VERSION#v}" | $SUDO tee "${DATA_DIR}/version" >/dev/null
+printf '%s\n' "$TARGET_VERSION" | $SUDO tee "${DATA_DIR}/version" >/dev/null
 
 $SUDO mkdir -p /etc/caddy
 $SUDO chown -R nami:nami /etc/caddy 2>/dev/null || true
@@ -768,8 +837,35 @@ fi
 if [ "$NAMI_MODE" = "domain" ] && [ -n "$NAMI_DOMAIN" ]; then
     if [ "$HAS_NGINX" = true ]; then
         log_warn "Обнаружен Nginx — он уже занимает порты 80/443, поэтому Caddy не настраивается."
-        log_warn "Добавьте в конфигурацию Nginx proxy_pass на http://127.0.0.1:${PORT} для ${NAMI_DOMAIN}"
+        # A bare proxy_pass drops the WebSocket upgrade: the apps then never get live updates, device
+        # control and jams. The full block goes to a file to copy into Nginx.
+        NGINX_SNIPPET="${DATA_DIR}/nginx-${NAMI_DOMAIN}.conf"
+        cat << NGINXCONF | $SUDO tee "$NGINX_SNIPPET" > /dev/null
+server {
+    listen 80;
+    server_name ${NAMI_DOMAIN};
+    client_max_body_size 0;
+
+    location / {
+        proxy_pass http://127.0.0.1:${PORT};
+        proxy_http_version 1.1;
+        # WebSocket: live updates, device control and jams need both lines.
+        proxy_set_header Upgrade \$http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host \$host;
+        # The server limits by X-Real-IP; nothing a client sends is passed on as its address.
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$remote_addr;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_read_timeout 1h;
+        proxy_buffering off;
+    }
+}
+NGINXCONF
+        log_warn "Готовая конфигурация Nginx для ${NAMI_DOMAIN}: ${NGINX_SNIPPET}"
+        log_warn "Скопируйте её: sudo cp ${NGINX_SNIPPET} /etc/nginx/sites-enabled/nami.conf && sudo nginx -t && sudo systemctl reload nginx"
         log_warn "и выпустите сертификат: sudo certbot --nginx -d ${NAMI_DOMAIN}"
+        log_warn "Строки Upgrade/Connection обязательны: без них приложения не получают живые обновления."
     elif command -v caddy >/dev/null 2>&1; then
         log_info "Настройка Caddy для домена ${NAMI_DOMAIN}..."
         cat << EOF | $SUDO tee /etc/caddy/Caddyfile > /dev/null
@@ -915,31 +1011,26 @@ else
     echo -e "${BOLD}${GREEN}  🎉 Nami Server успешно установлен и запущен!${NC}"
     echo -e "${BOLD}${GREEN}======================================================================${NC}"
     echo
-    echo -e "  ${BOLD}ШАГ 1. Первичная настройка в браузере:${NC}"
+    echo -e "  ${BOLD}ШАГ 1. Откройте сервер в браузере и создайте владельца:${NC}"
     if [ "$NAMI_MODE" = "domain" ] && [ -n "$NAMI_DOMAIN" ]; then
-        echo -e "         👉 ${BOLD}${CYAN}https://${NAMI_DOMAIN}/setup${NC}"
+        echo -e "         👉 ${BOLD}${CYAN}https://${NAMI_DOMAIN}/${NC}"
         echo -e "         ${GREEN}Сертификат Let's Encrypt выпускается автоматически — предупреждений нет.${NC}"
         echo -e "         ${YELLOW}Если страница не открылась сразу: A-запись ${NAMI_DOMAIN} должна вести${NC}"
         echo -e "         ${YELLOW}на ${PRIMARY_IP}, а порты 80 и 443 быть доступны снаружи.${NC}"
     elif [ "$NAMI_MODE" = "proxy" ]; then
-        echo -e "         👉 ${BOLD}${CYAN}http://127.0.0.1:${PORT}/setup${NC} (через ваш обратный прокси)"
+        echo -e "         👉 ${BOLD}${CYAN}http://127.0.0.1:${PORT}/${NC} (через ваш обратный прокси)"
         echo -e "         ${YELLOW}Сервер слушает открытый HTTP на localhost — TLS терминирует прокси.${NC}"
     else
-        echo -e "         👉 ${BOLD}${CYAN}https://${PRIMARY_IP}:${PORT}/setup${NC}"
-        echo -e "         (или локально: ${CYAN}https://localhost:${PORT}/setup${NC})"
+        echo -e "         👉 ${BOLD}${CYAN}https://${PRIMARY_IP}:${PORT}/${NC}"
+        echo -e "         (или локально: ${CYAN}https://localhost:${PORT}/${NC})"
         echo -e "         ${YELLOW}Примечание: Браузер предупредит о самоподписанном сертификате.${NC}"
         echo -e "         ${YELLOW}Нажмите «Дополнительно» → «Перейти на сайт» (все пароли шифруются TLS).${NC}"
     fi
     echo
-    echo -e "  ${BOLD}ШАГ 2. В мастере укажите:${NC}"
-    echo -e "         • Папку с вашей музыкальной коллекцией (например: /home/music);"
-    echo -e "         • Логин и пароль администратора (от 8 символов);"
-    echo -e "         • Нажмите «Сохранить конфигурацию»."
+    echo -e "         Пока на сервере нет пользователей, страница входа предлагает создать владельца:"
+    echo -e "         логин и пароль от 8 символов. Ещё папки с музыкой добавляются во вкладке «Моя библиотека»."
     echo
-    echo -e "  ${BOLD}ШАГ 3. Примените настройки (перезапуск):${NC}"
-    echo -e "         ${BOLD}sudo systemctl restart nami${NC}"
-    echo
-    echo -e "  ${BOLD}ШАГ 4. Сопряжение с Android-клиентом:${NC}"
+    echo -e "  ${BOLD}ШАГ 2. Сопряжение с Android-клиентом:${NC}"
     echo -e "         • Снова откройте ${CYAN}${WEB_URL}/setup${NC}"
     echo -e "         • На странице отобразится ${BOLD}QR-код${NC} и 8-значный код."
     echo -e "         • В приложении Nami на смартфоне откройте:"
