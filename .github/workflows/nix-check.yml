@@ -44,10 +44,19 @@ jobs:
           out_shiosai=$(nix build .#shiosai --no-link --print-out-paths)
           test -x "$out_nami/bin/nami-desktop"
           test -x "$out_shiosai/bin/shiosai"
+          for w in "$out_nami/bin/nami-desktop" "$out_shiosai/bin/shiosai"; do
+            grep -q "NAMI_MANAGED_BY_NIX" "$w"
+            grep -q "ffmpeg" "$w"
+            grep -q "yt-dlp" "$w"
+          done
           for bin in "$out_nami/bin/.nami-desktop-wrapped" "$out_shiosai/bin/.shiosai-wrapped"; do
-            echo "=== ldd $bin ==="
-            ldd "$bin"
-            if ldd "$bin" | grep -q "not found"; then
+            interp=$(readelf -lW "$bin" | awk '/Requesting program interpreter:/ { gsub(/\]$/, "", $NF); print $NF }')
+            echo "=== $bin (interp: $interp) ==="
+            case "$interp" in /nix/store/*) ;; *) echo "Unexpected interpreter: $interp" >&2; exit 1 ;; esac
+            test -x "$interp"
+            libs=$("$interp" --list "$bin")
+            printf '%s\n' "$libs"
+            if printf '%s\n' "$libs" | grep -q "not found"; then
               echo "Missing shared libraries in $bin" >&2
               exit 1
             fi
