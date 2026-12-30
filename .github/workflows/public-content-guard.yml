@@ -1,0 +1,23 @@
+name: Public content guard
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  no-private-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Reject application source
+        shell: bash
+        run: |
+          forbidden=$(git ls-files | grep -E '(^|/)(apps|server|shared|src)/|\.(rs|kt|tsx|ts|cpp|h|swift|java)$' || true)
+          if [ -n "$forbidden" ]; then
+            echo "Application source is not allowed in the public repository:" >&2
+            printf '%s\n' "$forbidden" >&2
+            exit 1
+          fi

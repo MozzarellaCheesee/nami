@@ -1,0 +1,30 @@
+{
+  "nami": {
+    "tag": "v1.4.5",
+    "version": "1.4.5",
+    "assets": {
+      "x86_64-linux": {
+        "name": "nami_1.4.5_amd64.deb",
+        "sha256": "572b03840903f5b46f33da26a243fdc5937e5ea2c6ce071e5cbe13f746e21412"
+      },
+      "aarch64-linux": {
+        "name": "nami_1.4.5_arm64.deb",
+        "sha256": "5a493c43051ff2be6f6d2af80dc57a861367d4e04373f9b76142529e9668390f"
+      }
+    }
+  },
+  "shiosai": {
+    "tag": "shiosai-v0.0.2-beta",
+    "version": "0.0.2-beta",
+    "assets": {
+      "x86_64-linux": {
+        "name": "Shiosai-0.0.2-beta-linux-x64.deb",
+        "sha256": "cd611745183d1b70a326d0d4f5927cf224e8f6fe78c043062ed505bfee0f9c1d"
+      },
+      "aarch64-linux": {
+        "name": "Shiosai-0.0.2-beta-linux-arm64.deb",
+        "sha256": "1e36c423c80920b4a2edee2043a69a4510a8c99f3de82e3c78788e40b01a9331"
+      }
+    }
+  }
+}

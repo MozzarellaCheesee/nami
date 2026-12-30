@@ -17,7 +17,7 @@ FLAC & Hi-Res · synced karaoke lyrics · parametric EQ · built-in <code>osu!</
 
 <br/>
 
-<a href="https://github.com/MozzarellaCheesee/nami/releases/tag/v1.4.1-beta.5"><img src="https://img.shields.io/badge/release-1.4.1--beta.5-C24A34?style=for-the-badge" alt="Release 1.4.1-beta.5"></a>
+<a href="https://github.com/MozzarellaCheesee/nami/releases/tag/v1.4.5"><img src="https://img.shields.io/badge/release-1.4.5-C24A34?style=for-the-badge" alt="Release 1.4.1-beta.5"></a>
 <a href="https://github.com/MozzarellaCheesee/nami/releases"><img src="https://img.shields.io/github/downloads/MozzarellaCheesee/nami/total?style=for-the-badge&label=downloads&color=1F2328" alt="Downloads"></a>
 <a href="https://github.com/MozzarellaCheesee/nami/stargazers"><img src="https://img.shields.io/github/stars/MozzarellaCheesee/nami?style=for-the-badge&color=2B5B84" alt="Stars"></a>
 <a href="https://github.com/MozzarellaCheesee/nami/issues"><img src="https://img.shields.io/github/issues/MozzarellaCheesee/nami?style=for-the-badge&color=1F2328" alt="Issues"></a>
@@ -173,7 +173,20 @@ FLAC & Hi-Res · synced karaoke lyrics · parametric EQ · built-in <code>osu!</
 |---|---|---|
 | **Windows** `x64` / `ARM64` | NSIS / MSI | [Download latest release](https://github.com/MozzarellaCheesee/nami/releases/latest) |
 | **Linux** `x86_64` / `ARM64` | `AppImage`, `DEB`, `RPM` | [Download latest release](https://github.com/MozzarellaCheesee/nami/releases/latest) |
+| **Nix / NixOS** `x86_64` / `ARM64` | Flake (`nami`, `shiosai`) | `nix run github:MozzarellaCheesee/nami#nami` |
 | **Android** `8.0+` | APK | [Download latest release](https://github.com/MozzarellaCheesee/nami/releases/latest) |
+
+### Nix / NixOS
+
+Install the official release packages directly. The application source is not used.
+
+```bash
+nix run github:MozzarellaCheesee/nami#nami
+nix run github:MozzarellaCheesee/nami#shiosai
+```
+
+Pin `github:MozzarellaCheesee/nami` in your flake inputs and use `packages.${system}.nami` or `packages.${system}.shiosai`.
+Update with `nix flake update`.
 
 ### Nami Server
 

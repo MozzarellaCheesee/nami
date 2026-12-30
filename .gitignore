@@ -1,1 +1,13 @@
 rel/
+
+# The public repository contains release metadata and documentation only.
+# Application source stays in MozzarellaCheesee/nami-dev.
+apps/
+server/
+shared/
+src/
+target/
+*.env
+*.pem
+*.key
+*.p12

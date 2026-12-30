@@ -17,7 +17,7 @@ FLAC & Hi-Res · тексты и караоке · параметрически�
 
 <br/>
 
-<a href="https://github.com/MozzarellaCheesee/nami/releases/tag/v1.4.1-beta.5"><img src="https://img.shields.io/badge/release-1.4.1--beta.5-C24A34?style=for-the-badge" alt="Release 1.4.1-beta.5"></a>
+<a href="https://github.com/MozzarellaCheesee/nami/releases/tag/v1.4.5"><img src="https://img.shields.io/badge/release-1.4.5-C24A34?style=for-the-badge" alt="Release 1.4.1-beta.5"></a>
 <a href="https://github.com/MozzarellaCheesee/nami/releases"><img src="https://img.shields.io/github/downloads/MozzarellaCheesee/nami/total?style=for-the-badge&label=downloads&color=1F2328" alt="Downloads"></a>
 <a href="https://github.com/MozzarellaCheesee/nami/stargazers"><img src="https://img.shields.io/github/stars/MozzarellaCheesee/nami?style=for-the-badge&color=2B5B84" alt="Stars"></a>
 <a href="https://github.com/MozzarellaCheesee/nami/issues"><img src="https://img.shields.io/github/issues/MozzarellaCheesee/nami?style=for-the-badge&color=1F2328" alt="Issues"></a>
@@ -173,7 +173,20 @@ FLAC & Hi-Res · тексты и караоке · параметрически�
 |---|---|---|
 | **Windows** `x64` / `ARM64` | NSIS / MSI | [Скачать последний релиз](https://github.com/MozzarellaCheesee/nami/releases/latest) |
 | **Linux** `x86_64` / `ARM64` | `AppImage`, `DEB`, `RPM` | [Скачать последний релиз](https://github.com/MozzarellaCheesee/nami/releases/latest) |
+| **Nix / NixOS** `x86_64` / `ARM64` | Flake (`nami`, `shiosai`) | `nix run github:MozzarellaCheesee/nami#nami` |
 | **Android** `8.0+` | APK | [Скачать последний релиз](https://github.com/MozzarellaCheesee/nami/releases/latest) |
+
+### Nix / NixOS
+
+Установка приложений напрямую из официального релиза. Исходный код приложения не используется.
+
+```bash
+nix run github:MozzarellaCheesee/nami#nami
+nix run github:MozzarellaCheesee/nami#shiosai
+```
+
+Для закрепления в системе добавьте `github:MozzarellaCheesee/nami` в `inputs` своего flake и используйте `packages.${system}.nami` или `packages.${system}.shiosai`.
+Обновление выполняется командой `nix flake update`.
 
 ### Nami Server
 

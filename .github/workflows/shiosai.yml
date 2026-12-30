@@ -16,7 +16,7 @@ env:
   TAG: ${{ inputs.tag }}
   CARGO_TERM_COLOR: never
   CARGO_INCREMENTAL: 0
-  RUSTFLAGS: -Awarnings
+  RUSTFLAGS: ""
 jobs:
   package-windows:
     strategy:
@@ -303,6 +303,10 @@ jobs:
           path: dist
           pattern: shiosai-*
           merge-multiple: true
+      - uses: actions/checkout@v5
+        with:
+          path: pub
+          sparse-checkout: packaging/nix
       - name: Publish beta and dedicated update manifest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -331,3 +335,14 @@ jobs:
           jq -s --arg v "$version" --arg n "$notes" --arg d "$(date -u +%FT%TZ)" '{version:$v,notes:$n,pub_date:$d,platforms:add}' entries.json >dist/shiosai.json
           jq -e '(.platforms | length) == 4' dist/shiosai.json
           gh release create "$TAG" dist/Shiosai-* dist/shiosai.json --prerelease --latest=false --target main -R "$GITHUB_REPOSITORY" --title "Shiosai $version" --notes "$notes"
+          jq --arg tag "$TAG" --arg version "$version" \
+            --arg xsha "$(sha256sum dist/Shiosai-$version-linux-x64.deb | awk '{print $1}')" \
+            --arg asha "$(sha256sum dist/Shiosai-$version-linux-arm64.deb | awk '{print $1}')" \
+            '.shiosai = {tag:$tag, version:$version, assets:{"x86_64-linux":{name:("Shiosai-"+$version+"-linux-x64.deb"), sha256:$xsha}, "aarch64-linux":{name:("Shiosai-"+$version+"-linux-arm64.deb"), sha256:$asha}}}' \
+            pub/packaging/nix/releases.json > pub/packaging/nix/releases.json.tmp
+          mv pub/packaging/nix/releases.json.tmp pub/packaging/nix/releases.json
+          git -C pub config user.name nami-release
+          git -C pub config user.email release@nami-music.ru
+          git -C pub add packaging/nix/releases.json
+          git -C pub diff --cached --quiet || git -C pub commit -m "chore(nix): pin Shiosai $TAG"
+          git -C pub push origin main
