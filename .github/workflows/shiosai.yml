@@ -18,17 +18,82 @@ env:
   CARGO_INCREMENTAL: 0
   RUSTFLAGS: -Awarnings
 jobs:
-  package:
+  package-windows:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: windows-latest, target: x86_64-pc-windows-msvc, cpu: x64, platform: windows }
-          - { os: windows-11-arm, target: aarch64-pc-windows-msvc, cpu: arm64, platform: windows }
-          - { os: ubuntu-24.04, target: x86_64-unknown-linux-gnu, cpu: x64, platform: linux }
-          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, cpu: arm64, platform: linux }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, cpu: x64 }
+          - { os: windows-11-arm, target: aarch64-pc-windows-msvc, cpu: arm64 }
     runs-on: ${{ matrix.os }}
-    name: Shiosai (${{ matrix.platform }}-${{ matrix.cpu }})
+    name: Shiosai (windows-${{ matrix.cpu }})
+    env:
+      TARGET: ${{ matrix.target }}
+      CPU: ${{ matrix.cpu }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: MozzarellaCheesee/nami-dev
+          ref: ${{ inputs.source || inputs.tag }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+          path: src
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Check release version
+        shell: bash
+        run: |
+          version=$(awk -F'"' '/^version = /{print $2;exit}' src/apps/desktop-gpu/Cargo.toml)
+          case "$TAG" in
+            shiosai-v*) release_version="${TAG#shiosai-v}" ;;
+            v*) release_version="${TAG#v}" ;;
+            *) echo "Invalid Shiosai tag: $TAG" >&2; exit 1 ;;
+          esac
+          test "$release_version" = "$version"
+          mkdir out
+      - name: Windows dependencies
+        shell: pwsh
+        run: |
+          "C:\Program Files\LLVM\bin" >> $env:GITHUB_PATH
+          choco install nsis --no-progress -y
+      - name: Compile
+        shell: bash
+        working-directory: src
+        run: |
+          if ! cargo build --locked --release --target "$TARGET" --bin shiosai --manifest-path apps/desktop-gpu/Cargo.toml --message-format short >compile.log 2>&1; then
+            grep -E '^error(\[E[0-9]+\])?:|\.rs:[0-9]+:[0-9]+: error' compile.log | cut -c1-200 | tail -20 || true
+            exit 1
+          fi
+      - name: Branded Windows installer
+        shell: pwsh
+        run: |
+          $ver = $env:TAG -replace '^(?:shiosai-)?v', ''
+          $bin = "$env:GITHUB_WORKSPACE/src/apps/desktop-gpu/target/$env:TARGET/release/shiosai.exe"
+          try {
+            ./src/apps/installer/build-shiosai.ps1 -Exe $bin -Target $env:TARGET -Version $ver -OutDir "$env:GITHUB_WORKSPACE/out" *> "$env:RUNNER_TEMP/installer.log"
+          } catch {
+            Write-Host "Installer failed at line $($_.InvocationInfo.ScriptLineNumber): $($_.Exception.Message)"
+            Get-Content "$env:RUNNER_TEMP/installer.log" -ErrorAction SilentlyContinue | Select-Object -Last 20
+            exit 1
+          }
+          if (!(Test-Path "out/Shiosai-$ver-windows-$env:CPU-setup.exe")) { exit 1 }
+      - uses: actions/upload-artifact@v5
+        with:
+          name: shiosai-windows-${{ matrix.cpu }}
+          path: out/Shiosai-*-setup.exe
+          if-no-files-found: error
+
+  package-linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, target: x86_64-unknown-linux-gnu, cpu: x64 }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, cpu: arm64 }
+    runs-on: ${{ matrix.os }}
+    container: buildpack-deps:jammy
+    name: Shiosai (linux-${{ matrix.cpu }})
     env:
       TARGET: ${{ matrix.target }}
       CPU: ${{ matrix.cpu }}
@@ -55,16 +120,17 @@ jobs:
           test "$release_version" = "$version"
           mkdir out
       - name: Linux dependencies
-        if: runner.os == 'Linux'
+        shell: bash
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends pkg-config libasound2-dev libxkbcommon-x11-dev libwayland-dev libx11-xcb-dev libxcb-xkb-dev libxcb-shape0-dev libxcb-xfixes0-dev libxcb-randr0-dev libxcb-render0-dev libfontconfig1-dev libudev-dev libvulkan-dev libssl-dev libzstd-dev libgtk-3-dev libayatana-appindicator3-dev libxdo-dev libdbus-1-dev libclang-dev libxcb-xinput-dev libxcb-icccm4-dev libsqlite3-dev libxi-dev libxrandr-dev libxcursor-dev libgl1-mesa-dev libgbm-dev libpulse-dev nasm mono-mcs cmake rpm > /dev/null
-      - name: Windows dependencies
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          "C:\Program Files\LLVM\bin" >> $env:GITHUB_PATH
-          choco install nsis --no-progress -y
+          SUDO=$(command -v sudo || true)
+          $SUDO apt-get update -qq
+          $SUDO apt-get install -y -qq --no-install-recommends \
+            pkg-config cmake binutils file rpm squashfs-tools desktop-file-utils \
+            libasound2-dev libfontconfig1-dev libfreetype6-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev \
+            libx11-xcb-dev libxcb1-dev libxcb-xkb-dev libxcb-shape0-dev \
+            libxcb-xfixes0-dev libxcb-randr0-dev libxcb-render0-dev \
+            libxcb-xinput-dev libxcb-icccm4-dev libxcursor-dev libvulkan-dev > /dev/null
       - name: Compile
         shell: bash
         working-directory: src
@@ -73,81 +139,140 @@ jobs:
             grep -E '^error(\[E[0-9]+\])?:|\.rs:[0-9]+:[0-9]+: error' compile.log | cut -c1-200 | tail -20 || true
             exit 1
           fi
-      - name: Branded Windows installer
-        if: runner.os == 'Windows'
-        shell: pwsh
+      - name: Verify ELF linkage and glibc floor
+        shell: bash
         run: |
-          $ver = $env:TAG -replace '^(?:shiosai-)?v', ''
-          $bin = "$env:GITHUB_WORKSPACE/src/apps/desktop-gpu/target/$env:TARGET/release/shiosai.exe"
-          try {
-            ./src/apps/installer/build-shiosai.ps1 -Exe $bin -Target $env:TARGET -Version $ver -OutDir "$env:GITHUB_WORKSPACE/out" *> "$env:RUNNER_TEMP/installer.log"
-          } catch {
-            Write-Host "Installer failed at line $($_.InvocationInfo.ScriptLineNumber): $($_.Exception.Message)"
-            Get-Content "$env:RUNNER_TEMP/installer.log" -ErrorAction SilentlyContinue | Select-Object -Last 20
+          set -euo pipefail
+          bin="src/apps/desktop-gpu/target/$TARGET/release/shiosai"
+          if ldd "$bin" | grep 'not found'; then
+            echo "Missing shared library dependencies" >&2
             exit 1
-          }
-          if (!(Test-Path "out/Shiosai-$ver-windows-$env:CPU-setup.exe")) { exit 1 }
-      - name: Debian package and portable archive
-        if: runner.os == 'Linux'
-        env:
-          GH_TOKEN: ${{ github.token }}
+          fi
+          if readelf -d "$bin" | grep -E 'libgtk-3|libxdo|libayatana|libappindicator|libdbus-1'; then
+            echo "Forbidden legacy toolkit dependency found in ELF" >&2
+            exit 1
+          fi
+          max_glibc=$(readelf --version-info "$bin" | grep -oE 'GLIBC_[0-9]+\.[0-9]+' | sed 's/GLIBC_//' | sort -V | tail -n1 || true)
+          echo "Max GLIBC required: ${max_glibc:-none}"
+          if [[ -n "$max_glibc" ]]; then
+            top=$(printf '%s\n2.35\n' "$max_glibc" | sort -V | tail -n1)
+            if [[ "$top" != "2.35" ]]; then
+              echo "Binary requires GLIBC_$max_glibc (> 2.35)" >&2
+              exit 1
+            fi
+          fi
+      - name: Package deb, rpm, AppImage and portable archive
+        shell: bash
         run: |
+          set -euo pipefail
           version="${TAG#shiosai-v}"
           if [[ "$version" == "$TAG" ]]; then version="${TAG#v}"; fi
+          pkg_version="${version//-/\~}"
           name="Shiosai-$version-linux-$CPU"
-          mkdir -p pkg/DEBIAN pkg/usr/share/applications pkg/usr/share/pixmaps
+          deb_arch=$(dpkg --print-architecture)
+          rpm_arch=$([ "$CPU" = arm64 ] && echo aarch64 || echo x86_64)
+          app_arch="$rpm_arch"
+
+          mkdir -p pkg/DEBIAN pkg/usr/share/applications pkg/usr/share/icons/hicolor/256x256/apps
           install -Dm755 "src/apps/desktop-gpu/target/$TARGET/release/shiosai" pkg/usr/bin/shiosai
-          install -m644 src/apps/desktop-gpu/assets/shiosai.png pkg/usr/share/pixmaps/shiosai.png
-          printf '%s\n' '[Desktop Entry]' Type=Application Name=Shiosai Exec=shiosai Icon=shiosai 'Categories=AudioVideo;Audio;Player;' Terminal=false >pkg/usr/share/applications/shiosai.desktop
+          install -m644 src/apps/desktop-gpu/assets/shiosai-256.png pkg/usr/share/icons/hicolor/256x256/apps/ru.nami.shiosai.png
+          cat >pkg/usr/share/applications/ru.nami.shiosai.desktop <<'EOF'
+          [Desktop Entry]
+          Type=Application
+          Name=Shiosai
+          Exec=/usr/bin/shiosai %U
+          Icon=ru.nami.shiosai
+          StartupWMClass=ru.nami.shiosai
+          Categories=AudioVideo;Audio;Player;
+          MimeType=x-scheme-handler/shiosai;audio/mpeg;audio/flac;audio/ogg;audio/wav;audio/mp4;audio/opus;audio/x-wav;audio/aac;
+          Terminal=false
+          EOF
+
+          deb_extra_deps=""
+          rpm_extra_deps=""
+          if [[ "$CPU" = "x64" ]]; then
+            deb_extra_deps=", libstdc++6"
+            rpm_extra_deps=$'\nRequires: libstdc++.so.6()(64bit)'
+          fi
+
           cat >pkg/DEBIAN/control <<EOF
           Package: shiosai
-          Version: $version
-          Architecture: $(dpkg --print-architecture)
+          Version: $pkg_version
+          Architecture: $deb_arch
           Maintainer: Nami <info@nami-music.ru>
-          Depends: libasound2t64, libgtk-3-0t64, libayatana-appindicator3-1, libxkbcommon-x11-0, libx11-xcb1, libxcb-xkb1, libxcb-randr0, libxcb-xfixes0, libxcb-xinput0, libvulkan1, libwayland-client0, libxdo3, xdg-utils
-          Recommends: ffmpeg, mono-runtime
+          Depends: libasound2t64 | libasound2, libfontconfig1, libfreetype6, libxkbcommon0, libxkbcommon-x11-0, libx11-xcb1, libxcb1, libxcb-xkb1, libxcb-shape0, libxcb-xfixes0, libxcb-randr0, libxcb-render0, libxcb-xinput0, libxcb-icccm4, libxcursor1, libvulkan1, libwayland-client0, xdg-utils$deb_extra_deps
+          Recommends: ffmpeg, xdg-desktop-portal
           Description: Shiosai music player
           EOF
-          if ldd pkg/usr/bin/shiosai | grep 'not found'; then exit 1; fi
+          cat >pkg/DEBIAN/postinst <<'EOF'
+          #!/bin/sh
+          set -e
+          command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q /usr/share/applications || true
+          command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+          exit 0
+          EOF
+          cat >pkg/DEBIAN/postrm <<'EOF'
+          #!/bin/sh
+          set -e
+          command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q /usr/share/applications || true
+          command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+          exit 0
+          EOF
+          chmod 755 pkg/DEBIAN/postinst pkg/DEBIAN/postrm
+
           dpkg-deb --root-owner-group -Zxz -z6 --build pkg "out/$name.deb"
           dpkg-deb --info "out/$name.deb"
           tar czf "out/$name.tar.gz" -C pkg/usr/bin shiosai
-          rpm_version="${version//-/_}"
-          rpm_arch="$([ "$CPU" = arm64 ] && echo aarch64 || echo x86_64)"
+
           top="$RUNNER_TEMP/rpmbuild"
           mkdir -p "$top"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
           cat > "$top/SPECS/shiosai.spec" <<EOF
           Name: shiosai
-          Version: $rpm_version
+          Version: $pkg_version
           Release: 1
           Summary: Shiosai music player
           License: MIT
           BuildArch: $rpm_arch
+          AutoReqProv: no
+          Requires: libasound.so.2()(64bit)
+          Requires: libfontconfig.so.1()(64bit)
+          Requires: libfreetype.so.6()(64bit)
+          Requires: libxkbcommon.so.0()(64bit)
+          Requires: libxkbcommon-x11.so.0()(64bit)
+          Requires: libxcb.so.1()(64bit)
+          Requires: libvulkan.so.1()(64bit)
+          Requires: libwayland-client.so.0()(64bit)$rpm_extra_deps
           %description
           Shiosai GPU desktop music player.
           %install
-          mkdir -p %{buildroot}/usr/bin %{buildroot}/usr/share/applications %{buildroot}/usr/share/pixmaps
+          mkdir -p %{buildroot}/usr/bin %{buildroot}/usr/share/applications %{buildroot}/usr/share/icons/hicolor/256x256/apps
           install -m755 "$PWD/pkg/usr/bin/shiosai" %{buildroot}/usr/bin/shiosai
-          install -m644 "$PWD/pkg/usr/share/applications/shiosai.desktop" %{buildroot}/usr/share/applications/shiosai.desktop
-          install -m644 "$PWD/pkg/usr/share/pixmaps/shiosai.png" %{buildroot}/usr/share/pixmaps/shiosai.png
+          install -m644 "$PWD/pkg/usr/share/applications/ru.nami.shiosai.desktop" %{buildroot}/usr/share/applications/ru.nami.shiosai.desktop
+          install -m644 "$PWD/pkg/usr/share/icons/hicolor/256x256/apps/ru.nami.shiosai.png" %{buildroot}/usr/share/icons/hicolor/256x256/apps/ru.nami.shiosai.png
+          %post
+          command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q /usr/share/applications || :
+          command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || :
+          %postun
+          command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q /usr/share/applications || :
+          command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || :
           %files
           /usr/bin/shiosai
-          /usr/share/applications/shiosai.desktop
-          /usr/share/pixmaps/shiosai.png
+          /usr/share/applications/ru.nami.shiosai.desktop
+          /usr/share/icons/hicolor/256x256/apps/ru.nami.shiosai.png
           EOF
-          rpmbuild --define "_topdir $top" -bb "$top/SPECS/shiosai.spec"
-          cp "$top/RPMS/$rpm_arch/shiosai-$rpm_version-1.$rpm_arch.rpm" "out/$name.rpm"
-          app_arch="$([ "$CPU" = arm64 ] && echo aarch64 || echo x86_64)"
+          rpmbuild --define "_topdir $top" --define "_rpmformat 4" -bb "$top/SPECS/shiosai.spec"
+          cp "$top/RPMS/$rpm_arch/shiosai-$pkg_version-1.$rpm_arch.rpm" "out/$name.rpm"
+
           appimage_tool="$RUNNER_TEMP/appimagetool-$app_arch.AppImage"
-          gh release download continuous --repo AppImage/appimagetool --pattern "appimagetool-$app_arch.AppImage" --dir "$RUNNER_TEMP"
+          curl -fsSL "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-$app_arch.AppImage" -o "$appimage_tool"
           chmod +x "$appimage_tool"
           rm -rf "$RUNNER_TEMP/Shiosai.AppDir"
           mkdir -p "$RUNNER_TEMP/Shiosai.AppDir"
           cp -a pkg/. "$RUNNER_TEMP/Shiosai.AppDir/"
           rm -rf "$RUNNER_TEMP/Shiosai.AppDir/DEBIAN"
-          cp pkg/usr/share/applications/shiosai.desktop "$RUNNER_TEMP/Shiosai.AppDir/shiosai.desktop"
-          cp pkg/usr/share/pixmaps/shiosai.png "$RUNNER_TEMP/Shiosai.AppDir/shiosai.png"
-          ln -sf shiosai.png "$RUNNER_TEMP/Shiosai.AppDir/.DirIcon"
+          cp pkg/usr/share/applications/ru.nami.shiosai.desktop "$RUNNER_TEMP/Shiosai.AppDir/ru.nami.shiosai.desktop"
+          cp pkg/usr/share/icons/hicolor/256x256/apps/ru.nami.shiosai.png "$RUNNER_TEMP/Shiosai.AppDir/ru.nami.shiosai.png"
+          ln -sf ru.nami.shiosai.png "$RUNNER_TEMP/Shiosai.AppDir/.DirIcon"
           cat > "$RUNNER_TEMP/Shiosai.AppDir/AppRun" <<'EOF'
           #!/bin/sh
           HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
@@ -159,16 +284,16 @@ jobs:
           test -s "out/$name.deb" && test -s "out/$name.tar.gz" && test -s "out/$name.rpm" && test -s "out/$name.AppImage"
       - uses: actions/upload-artifact@v5
         with:
-          name: shiosai-${{ matrix.platform }}-${{ matrix.cpu }}
+          name: shiosai-linux-${{ matrix.cpu }}
           path: |
-            out/Shiosai-*-setup.exe
             out/Shiosai-*.deb
             out/Shiosai-*.tar.gz
             out/Shiosai-*.rpm
             out/Shiosai-*.AppImage
           if-no-files-found: error
+
   publish:
-    needs: package
+    needs: [package-windows, package-linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write
