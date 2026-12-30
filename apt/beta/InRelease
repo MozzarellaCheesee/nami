@@ -1,0 +1,39 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Date: Wed, 30 Dec 2026 22:00:56 +0000
+Label: Nami
+Origin: Nami
+Suite: beta
+MD5Sum:
+ 158ad4c6ca9c1415818a6f4fd3dfe29a             1904 Packages
+ a949c63fe6841865a640d7886d794676              891 Packages.gz
+ fd4bac216384bdeafb40542bd1725482               75 Release
+SHA1:
+ e029efa95342f40e9b5fdcf677db6e1edc1d0cdc             1904 Packages
+ bea2937bd9ed532847aaea7a70f8ee6bd0b1ae25              891 Packages.gz
+ 38d6eeca61acfc4b3d4264e3bb1dbc5d10bc0046               75 Release
+SHA256:
+ 682889e049b00326b2692eb0a9b9a28af90bf784100e08369a7c8dae4c337453             1904 Packages
+ 2726758a0c284c59c9828201633886c1097dfbb2a43ffc2707d42ba3f6aad3c5              891 Packages.gz
+ c59bddf007822fbdbe65fcbf3e9ef1747d4721e6e81c34711815e3f1fbc99ee3               75 Release
+SHA512:
+ 5bc7ce5860f33fe9d80991ccccf0e173f0a2176d12fd10c30b76f8510db3ed63d9ca427c57fe8e99cc9d275f3906de7a6b9fa0d09d05a13ad52edb0220259747             1904 Packages
+ 30c2d6cfe6b5633ecf83231f7b333cf22e21efdc9400f903bbe952732c6f25a92a6099aa4488b358b966ce96fd14938366ae5c8228c2e357f81b8aa8b2a310aa              891 Packages.gz
+ 581636659bce1d5fba6f658b899a7e378edc792928ae6354f9832d014aea47e3284a4784c6f9189db1cd42f216ea537bf8c097406974864a8e6ad49247b5caa8               75 Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEdKmv3wFlhkmrbS2xjqdhGaDDq/kFAms1fxgACgkQjqdhGaDD
+q/k+MRAAn9wfz7rBZBFCLylZRW4tiQ9aVahnWwPCkFbgA27WP9Waw3TRj0rxjJ+w
+JDtbFl13eDIDSQCwT9LWrXVcFfxoWX9AQsnGBPJiwgnuv/9YV3vFJhzsHOolStVK
+SAUL0EtGzrd78w+lnw1xP83Z4lrH7264K5KDnN57Bgj0oCkvAW+gUL6ds1BeSMZu
+lBZiBWcUYjbRVCCtl0o3pUxHD/uVTCxA36ef3GxhucnsFZ47lLCcecca1tr8Qt7t
+XCawzd6agt5BucVmXXP11OQaJjPgi6iPFlf6lwsRxut4xF8ZR7iyEphqQazLatpg
+xZYz7ZHVm+uzTjd8S1+VSGhLc2qA16WNlNERBzJT28cSXBk5F1+AtlXSdEDL5P+2
+w/GWF0uunMwpfH2kmxnuilfe4dBVjDmh47tY0E53sA9BgUdK9KalUcu64IoG5kC6
+ElNvZe39RjdDn1429otUL2AFSfulY+GoeEmqiuu8SUhw4X1DBIGjHIdwIsofYG95
+8sW6umFSm9KFeP2wv/IoqyGZmF5pbOXAsyby5GBOPxefbNdANGUU16bZJanYbEE8
+2r2fURX0i+9A4cSmt61pHs+ItidJWNWnGQh/seUaXJVcYTuuI+vzFmNMYmZVq9rs
+rA8fB+2wqOpXnPzlbKoWh8B0GdKNFrfbOwByhLbrgA9BBGjcolU=
+=E4eG
+-----END PGP SIGNATURE-----

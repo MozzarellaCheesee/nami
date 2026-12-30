@@ -1,0 +1,39 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Date: Wed, 30 Dec 2026 22:00:55 +0000
+Label: Nami
+Origin: Nami
+Suite: stable
+MD5Sum:
+ 158ad4c6ca9c1415818a6f4fd3dfe29a             1904 Packages
+ a949c63fe6841865a640d7886d794676              891 Packages.gz
+ 2fe104c614ddfa94ec1a358ddfd23ca2               77 Release
+SHA1:
+ e029efa95342f40e9b5fdcf677db6e1edc1d0cdc             1904 Packages
+ bea2937bd9ed532847aaea7a70f8ee6bd0b1ae25              891 Packages.gz
+ 173f81c248f9c6e75d19d02fa15388d38cf9be87               77 Release
+SHA256:
+ 682889e049b00326b2692eb0a9b9a28af90bf784100e08369a7c8dae4c337453             1904 Packages
+ 2726758a0c284c59c9828201633886c1097dfbb2a43ffc2707d42ba3f6aad3c5              891 Packages.gz
+ 59ced6d6c534a74baf29cd72a9b2e2b75c8852acd4c155731cabcca1c242300d               77 Release
+SHA512:
+ 5bc7ce5860f33fe9d80991ccccf0e173f0a2176d12fd10c30b76f8510db3ed63d9ca427c57fe8e99cc9d275f3906de7a6b9fa0d09d05a13ad52edb0220259747             1904 Packages
+ 30c2d6cfe6b5633ecf83231f7b333cf22e21efdc9400f903bbe952732c6f25a92a6099aa4488b358b966ce96fd14938366ae5c8228c2e357f81b8aa8b2a310aa              891 Packages.gz
+ e4f5503a4fb14daf79302b695b53e9a00403d2b4a8f580a8483b15dc5af77e94f89ffc23ea892f615ca0e2491a38747449d4f1cf4755b6d74ffe3cb595ec594c               77 Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEdKmv3wFlhkmrbS2xjqdhGaDDq/kFAms1fxcACgkQjqdhGaDD
+q/nTuw//Yfc7eV9Za2S4ocWpHXMD2/cH0lrfjQbGpz4ti3ErPzh+BxJwjRI2GjNB
+hVHApSRJ8I3XC3NKW6wjYlLi0Co8pK6B6DM98yLJgGLw1WRgUvCmyvU8FBq42PyY
+E1qPoEm2vaikUC+hdqY2GWBNgryG9BHYwcDDCBwDxugXodHZ2+VTeqMIdImIcOxO
+AdkhoqBxyAucO3qJYm9/Zp9tL30gp/XMZQFdy06TJMHQciHaA6AeVFLsiqX2I2ww
+6+bUvbXrL4TM2vrxFjfOTF03rPKZkPB+9ahkulflpIELwBORqwyQ7rTo8D6D8LNu
+TBGmFdLRaqHX0IofzIad7vJ9mXLOum01yQ+/dbkXfDoFzjCUb5FvV4ZBH+KlFD7l
+i48LfZkT/3rQVHSDYh8W92mo41oIzfu1S3BflybxFKQ2JAzAPyDv+Jn67wa2HJLt
+csoPkFGvRtYt6hbO+FFM6WJRqTPk2vv4V+oG+hsHBcWzgL0MsG6VIeokKLdk9erx
+nOLdRwkSDqzvUPTMJSDnSEfzQhvdtRv4fL5XxpwtSPm2jepiRijFAqUOM7AxXnNt
+TfnRlVx1OuOSf6lPYBOsMrd6Cxy9CBGqv+cPJqQRSHv6wJFfnIJpfeI9pQA/HEqa
+i/tHL6MIPXSoevh3Gt5JPyRDulpNNwuOjVJpDmzQpP0A6kxJDfI=
+=VSSB
+-----END PGP SIGNATURE-----
