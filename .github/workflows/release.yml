@@ -351,7 +351,10 @@ jobs:
             entry linux-aarch64 "Nami-$DESK-linux-arm64.AppImage"
           } > entries.json
           CLEAN=${TAG#desktop-}; CLEAN=${CLEAN#server-}; CLEAN=${CLEAN#android-}
-          NOTES=$(awk -v v="## $CLEAN " 'index($0, v) == 1 {on=1; next} /^## / {on=0} on' pub/CHANGELOG.md 2>/dev/null | tr -d '\r' | sed '/^$/d')
+          NOTES=$(awk -v v="## $TAG " 'index($0, v) == 1 {on=1; next} /^## / {on=0} on' pub/CHANGELOG.md 2>/dev/null | tr -d '\r' | sed '/^$/d')
+          if [ -z "$NOTES" ]; then
+            NOTES=$(awk -v v="## $CLEAN " 'index($0, v) == 1 {on=1; next} /^## / {on=0} on' pub/CHANGELOG.md 2>/dev/null | tr -d '\r' | sed '/^$/d')
+          fi
           if [ -n "${{ inputs.only }}" ] && gh release download "$TAG" -R "${{ github.repository }}" -p latest.json -O prev-latest.json 2>/dev/null; then
             jq -s --arg d "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '.[0] * {pub_date: $d, platforms: ((.[0].platforms // {}) + (.[1:] | add))}' prev-latest.json entries.json > dist/latest.json
           elif [ -s entries.json ]; then
@@ -382,16 +385,35 @@ jobs:
           fi
           # Keep only release metadata in the public flake. No source path is copied.
           DESK=$(sed -n 's/^version = "\(.*\)".*/\1/p' src/apps/desktop/src-tauri/Cargo.toml | head -1)
+          VER=$(sed -n 's/^version = "\(.*\)".*/\1/p' src/server/Cargo.toml | head -1)
+          has_nami_nix=0
+          has_server_nix=0
           if [[ "$TAG" =~ ^(desktop-)?v[0-9] && -n "$DESK" && -f "dist/nami_${DESK}_amd64.deb" && -f "dist/nami_${DESK}_arm64.deb" ]]; then
+            has_nami_nix=1
+          fi
+          if [[ "$TAG" =~ ^(server-)?v[0-9] && -n "$VER" && -f "dist/nami-server-linux-x86_64.tar.gz" && -f "dist/nami-server-linux-aarch64.tar.gz" ]]; then
+            has_server_nix=1
+          fi
+          if [[ "$has_nami_nix" -eq 1 || "$has_server_nix" -eq 1 ]]; then
             git -C pub fetch origin main
             git -C pub reset --hard origin/main
             mkdir -p pub/packaging/nix
-            jq --arg tag "$TAG" --arg version "$DESK" \
-              --arg xsha "$(sha256sum "dist/nami_${DESK}_amd64.deb" | awk '{print $1}')" \
-              --arg asha "$(sha256sum "dist/nami_${DESK}_arm64.deb" | awk '{print $1}')" \
-              '.nami = {tag:$tag, version:$version, assets:{"x86_64-linux":{name:("nami_"+$version+"_amd64.deb"), sha256:$xsha}, "aarch64-linux":{name:("nami_"+$version+"_arm64.deb"), sha256:$asha}}}' \
-              pub/packaging/nix/releases.json > pub/packaging/nix/releases.json.tmp
-            mv pub/packaging/nix/releases.json.tmp pub/packaging/nix/releases.json
+            if [[ "$has_nami_nix" -eq 1 ]]; then
+              jq --arg tag "$TAG" --arg version "$DESK" \
+                --arg xsha "$(sha256sum "dist/nami_${DESK}_amd64.deb" | awk '{print $1}')" \
+                --arg asha "$(sha256sum "dist/nami_${DESK}_arm64.deb" | awk '{print $1}')" \
+                '.nami = {tag:$tag, version:$version, assets:{"x86_64-linux":{name:("nami_"+$version+"_amd64.deb"), sha256:$xsha}, "aarch64-linux":{name:("nami_"+$version+"_arm64.deb"), sha256:$asha}}}' \
+                pub/packaging/nix/releases.json > pub/packaging/nix/releases.json.tmp
+              mv pub/packaging/nix/releases.json.tmp pub/packaging/nix/releases.json
+            fi
+            if [[ "$has_server_nix" -eq 1 ]]; then
+              jq --arg tag "$TAG" --arg version "$VER" \
+                --arg xsha "$(sha256sum "dist/nami-server-linux-x86_64.tar.gz" | awk '{print $1}')" \
+                --arg asha "$(sha256sum "dist/nami-server-linux-aarch64.tar.gz" | awk '{print $1}')" \
+                '.["nami-server"] = {tag:$tag, version:$version, assets:{"x86_64-linux":{name:"nami-server-linux-x86_64.tar.gz", sha256:$xsha}, "aarch64-linux":{name:"nami-server-linux-aarch64.tar.gz", sha256:$asha}}}' \
+                pub/packaging/nix/releases.json > pub/packaging/nix/releases.json.tmp
+              mv pub/packaging/nix/releases.json.tmp pub/packaging/nix/releases.json
+            fi
             git -C pub config user.name nami-release
             git -C pub config user.email release@nami-music.ru
             git -C pub add packaging/nix/releases.json
@@ -438,3 +460,11 @@ jobs:
           git -c user.name=nami-release -c user.email=release@nami-music.ru commit -q -m "packages $TAG"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
 
+
+  nix-check:
+    name: Nix check
+    needs: publish
+    if: ${{ inputs.only == '' && !startsWith(inputs.tag, 'android-') }}
+    uses: ./.github/workflows/nix-check.yml
+    with:
+      ref: main

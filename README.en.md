@@ -173,7 +173,7 @@ FLAC & Hi-Res · synced karaoke lyrics · parametric EQ · built-in <code>osu!</
 |---|---|---|
 | **Windows** `x64` / `ARM64` | NSIS / MSI | [Download latest release](https://github.com/MozzarellaCheesee/nami/releases/latest) |
 | **Linux** `x86_64` / `ARM64` | `AppImage`, `DEB`, `RPM` | [Download latest release](https://github.com/MozzarellaCheesee/nami/releases/latest) |
-| **Nix / NixOS** `x86_64` / `ARM64` | Flake (`nami`, `shiosai`) | `nix run github:MozzarellaCheesee/nami#nami` |
+| **Nix / NixOS** `x86_64` / `ARM64` | Flake (`nami`, `shiosai`, `nami-server`) | `nix run github:MozzarellaCheesee/nami#nami` |
 | **Android** `8.0+` | APK | [Download latest release](https://github.com/MozzarellaCheesee/nami/releases/latest) |
 
 ### Nix / NixOS
@@ -183,6 +183,7 @@ Install the official release packages directly. The application source is not us
 ```bash
 nix run github:MozzarellaCheesee/nami#nami
 nix run github:MozzarellaCheesee/nami#shiosai
+nix run github:MozzarellaCheesee/nami#nami-server
 ```
 
 Pin `github:MozzarellaCheesee/nami` in your flake inputs and use `packages.${system}.nami` or `packages.${system}.shiosai`.

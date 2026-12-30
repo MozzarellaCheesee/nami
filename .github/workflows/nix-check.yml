@@ -13,6 +13,12 @@ on:
       - 'flake.lock'
       - 'packaging/nix/**'
       - '.github/workflows/nix-check.yml'
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: false
+        default: ''
   workflow_dispatch:
 
 permissions:
@@ -30,26 +36,38 @@ jobs:
           - { system: aarch64-linux, os: ubuntu-24.04-arm }
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref || github.sha }}
       - uses: DeterminateSystems/nix-installer-action@main
       - name: Evaluate flakes
         shell: bash
         run: |
           nix flake check --no-build
           nix flake check --no-build ./packaging/nix
-      - name: Build clients and verify linked libraries
+      - name: Build packages and verify linked libraries
         shell: bash
         run: |
           set -euo pipefail
           out_nami=$(nix build .#nami --no-link --print-out-paths)
           out_shiosai=$(nix build .#shiosai --no-link --print-out-paths)
+          out_server=$(nix build .#nami-server --no-link --print-out-paths)
           test -x "$out_nami/bin/nami-desktop"
           test -x "$out_shiosai/bin/shiosai"
-          for w in "$out_nami/bin/nami-desktop" "$out_shiosai/bin/shiosai"; do
+          test -x "$out_server/bin/nami-server"
+          for w in "$out_nami/bin/nami-desktop" "$out_shiosai/bin/shiosai" "$out_server/bin/nami-server"; do
             grep -q "NAMI_MANAGED_BY_NIX" "$w"
             grep -q "ffmpeg" "$w"
             grep -q "yt-dlp" "$w"
           done
-          for bin in "$out_nami/bin/.nami-desktop-wrapped" "$out_shiosai/bin/.shiosai-wrapped"; do
+          bins=(
+            "$out_nami/bin/.nami-desktop-wrapped"
+            "$out_shiosai/bin/.shiosai-wrapped"
+            "$out_server/libexec/nami-server/nami-server"
+          )
+          if [ -x "$out_server/libexec/nami-server/discord-bridge/nami-discord-bridge" ]; then
+            bins+=("$out_server/libexec/nami-server/discord-bridge/nami-discord-bridge")
+          fi
+          for bin in "${bins[@]}"; do
             interp=$(readelf -lW "$bin" | awk '/Requesting program interpreter:/ { gsub(/\]$/, "", $NF); print $NF }')
             echo "=== $bin (interp: $interp) ==="
             case "$interp" in /nix/store/*) ;; *) echo "Unexpected interpreter: $interp" >&2; exit 1 ;; esac

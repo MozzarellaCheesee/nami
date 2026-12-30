@@ -307,7 +307,9 @@ jobs:
       - uses: actions/checkout@v5
         with:
           path: pub
-          sparse-checkout: packaging/nix
+          sparse-checkout: |
+            CHANGELOG.md
+            packaging/nix
       - name: Publish beta and dedicated update manifest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -335,7 +337,13 @@ jobs:
           done
           jq -s --arg v "$version" --arg n "$notes" --arg d "$(date -u +%FT%TZ)" '{version:$v,notes:$n,pub_date:$d,platforms:add}' entries.json >dist/shiosai.json
           jq -e '(.platforms | length) == 4' dist/shiosai.json
-          gh release create "$TAG" dist/Shiosai-* dist/shiosai.json --prerelease --latest=false --target main -R "$GITHUB_REPOSITORY" --title "Shiosai $version" --notes "$notes"
+          cl_notes=$(awk -v v="## $TAG " 'index($0, v) == 1 {on=1; next} /^## / {on=0} on' pub/CHANGELOG.md 2>/dev/null | tr -d '\r' | sed '/^$/d')
+          if [ -z "$cl_notes" ]; then
+            cl_notes=$(awk -v v="## shiosai-v$version " 'index($0, v) == 1 {on=1; next} /^## / {on=0} on' pub/CHANGELOG.md 2>/dev/null | tr -d '\r' | sed '/^$/d')
+          fi
+          if [ -n "$cl_notes" ]; then notes="$cl_notes"; fi
+          PRE=$([[ "$version" == *-* ]] && echo --prerelease || echo --prerelease=false)
+          gh release create "$TAG" dist/Shiosai-* dist/shiosai.json $PRE --latest=false --target main -R "$GITHUB_REPOSITORY" --title "Shiosai $version" --notes "$notes"
           git -C pub fetch origin main
           git -C pub reset --hard origin/main
           jq --arg tag "$TAG" --arg version "$version" \
@@ -351,3 +359,10 @@ jobs:
             git -C pub commit -m "chore(nix): pin Shiosai $TAG"
             git -C pub push origin main || { git -C pub pull --rebase origin main && git -C pub push origin main; }
           fi
+
+  nix-check:
+    name: Nix check
+    needs: publish
+    uses: ./.github/workflows/nix-check.yml
+    with:
+      ref: main

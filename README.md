@@ -173,7 +173,7 @@ FLAC & Hi-Res · тексты и караоке · параметрически�
 |---|---|---|
 | **Windows** `x64` / `ARM64` | NSIS / MSI | [Скачать последний релиз](https://github.com/MozzarellaCheesee/nami/releases/latest) |
 | **Linux** `x86_64` / `ARM64` | `AppImage`, `DEB`, `RPM` | [Скачать последний релиз](https://github.com/MozzarellaCheesee/nami/releases/latest) |
-| **Nix / NixOS** `x86_64` / `ARM64` | Flake (`nami`, `shiosai`) | `nix run github:MozzarellaCheesee/nami#nami` |
+| **Nix / NixOS** `x86_64` / `ARM64` | Flake (`nami`, `shiosai`, `nami-server`) | `nix run github:MozzarellaCheesee/nami#nami` |
 | **Android** `8.0+` | APK | [Скачать последний релиз](https://github.com/MozzarellaCheesee/nami/releases/latest) |
 
 ### Nix / NixOS
@@ -183,6 +183,7 @@ FLAC & Hi-Res · тексты и караоке · параметрически�
 ```bash
 nix run github:MozzarellaCheesee/nami#nami
 nix run github:MozzarellaCheesee/nami#shiosai
+nix run github:MozzarellaCheesee/nami#nami-server
 ```
 
 Для закрепления в системе добавьте `github:MozzarellaCheesee/nami` в `inputs` своего flake и используйте `packages.${system}.nami` или `packages.${system}.shiosai`.
