@@ -1,0 +1,93 @@
+{
+  "title": [
+    "Shiosai 0.0.3 Beta",
+    "Shiosai 0.0.3 Beta"
+  ],
+  "summary": [
+    "Discord работает через Nami ID и показывает обложки даже из локальной сети, шрифты встроены для чистых систем Linux, фоновые окна на Windows скрыты, а YouTube устойчивее к ошибкам 403.",
+    "Discord now works through Nami ID with artwork from your LAN, fonts are bundled for clean Linux systems, background console windows on Windows are hidden, and YouTube handles 403 errors better."
+  ],
+  "poster": "0.0.3-shiosai-beta.png",
+  "sections": [
+    {
+      "label": [
+        "Discord",
+        "Discord"
+      ],
+      "title": [
+        "Статус через Nami ID и обложки из локальной сети",
+        "Status via Nami ID and artwork from your LAN"
+      ],
+      "body": [
+        [
+          "В настройках Discord можно один раз подключить Nami ID и показывать текущий трек без собственного приложения Discord и внешнего сервера. При отключении статус снимается сразу.",
+          "Connect Nami ID once in Discord settings to show the current track without your own Discord app or public server. Disconnecting clears your status right away."
+        ],
+        [
+          "Обложки теперь передаются в Discord даже когда сервер работает локально без домена, а кнопка перехода на nami-music.ru остаётся видимой всегда.",
+          "Album artwork now reaches Discord even when your server runs locally without a domain, and the nami-music.ru button stays always visible."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Linux и шрифты",
+        "Linux and fonts"
+      ],
+      "title": [
+        "Встроенные шрифты и стабильный запуск на основных дистрибутивах",
+        "Bundled fonts and smoother runs across major distros"
+      ],
+      "body": [
+        [
+          "Шрифты для латиницы, кириллицы и японского встроены прямо в приложение, поэтому интерфейс читается даже на минимальных системах Linux без заранее установленных шрифтов.",
+          "Fonts for Latin, Cyrillic, and Japanese are bundled with the app, so the interface renders cleanly even on minimal Linux installs without system fonts."
+        ],
+        [
+          "Сборки для Ubuntu, Fedora, Arch и NixOS публикуются в форматах AppImage, .deb, .rpm и .tar.gz для x64 и ARM64. Исправлены поведение окна, трея и лишние системные зависимости.",
+          "Builds for Ubuntu, Fedora, Arch, and NixOS ship as AppImage, .deb, .rpm, and .tar.gz for x64 and ARM64. Window handling, tray behavior, and extra system dependencies are cleaned up."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Windows и скорость",
+        "Windows and speed"
+      ],
+      "title": [
+        "Без всплывающих консолей и с аккуратным установщиком",
+        "No flashing consoles and a cleaner installer"
+      ],
+      "body": [
+        [
+          "Фоновые утилиты на Windows больше не открывают чёрные окна консоли поверх или позади приложения. Снижен расход памяти и ускорен отклик интерфейса.",
+          "Background helpers on Windows no longer flash console windows during playback or downloads. Memory use is lower and interface interactions respond faster."
+        ],
+        [
+          "Фирменный установщик Shiosai показывает актуальную версию, закрывает запущенный экземпляр перед обновлением и не трогает стабильную Nami.",
+          "The branded Shiosai installer shows the current version, closes a running instance before updating, and leaves stable Nami untouched."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "YouTube и плеер",
+        "YouTube and player"
+      ],
+      "title": [
+        "Меньше ошибок 403 и исправления текста песен",
+        "Fewer 403 errors and lyrics fixes"
+      ],
+      "body": [
+        [
+          "Добавлено автоматическое определение JS-рантайма для yt-dlp и самообновление при HTTP 403. Если ролик недоступен, Shiosai ищет подходящую рабочую аудиоверсию того же трека.",
+          "Added automatic JS runtime detection for yt-dlp and self-updates on HTTP 403. When a video is unavailable, Shiosai looks for a playable audio upload of the same track."
+        ],
+        [
+          "Исправлены блок смещения текста песен и состояния наведения кнопок в плеере и списках.",
+          "Fixed the lyrics offset control and hover states on player and list buttons."
+        ]
+      ]
+    }
+  ]
+}
