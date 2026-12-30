@@ -1,0 +1,61 @@
+{
+  "title": ["Nami 1.4.6", "Nami 1.4.6"],
+  "summary": [
+    "Discord работает через Nami ID без своего сервера и приложения, YouTube реже упирается в 403 и недоступные ролики, а Android напрямую находит DLNA-стримеры.",
+    "Discord works through Nami ID without your own server or app, YouTube hits fewer 403 and unavailable errors, and Android discovers DLNA streamers directly."
+  ],
+  "sections": [
+    {
+      "label": ["Discord", "Discord"],
+      "title": ["Статус через Nami ID и обложки из локальной сети", "Status via Nami ID and artwork from your LAN"],
+      "body": [
+        [
+          "В настройках Discord на ПК и телефоне можно один раз подключить Nami ID и показывать текущий трек без собственного приложения Discord и даже без личного сервера. При отключении статус снимается сразу.",
+          "In Discord settings on desktop and phone, connect Nami ID once to show what you are listening to without your own Discord app or personal server. Disconnecting clears your status immediately."
+        ],
+        [
+          "Обложки теперь доходят до Discord даже если сервер работает локально без домена, а кнопка перехода на nami-music.ru остаётся включённой всегда.",
+          "Album artwork now reaches Discord even when your server runs locally without a domain, and the nami-music.ru button stays always visible."
+        ]
+      ]
+    },
+    {
+      "label": ["YouTube", "YouTube"],
+      "title": ["Меньше ошибок 403 и недоступных роликов", "Fewer 403 and unavailable video errors"],
+      "body": [
+        [
+          "На сервере, ПК и в Shiosai добавили автоматическое определение установленного JS-рантайма (Node, Bun или QuickJS) с проверкой поддержки флага старым yt-dlp. При ошибке 403 встроенный yt-dlp сам обновляется.",
+          "Server, desktop, and Shiosai now detect an installed JS runtime (Node, Bun, or QuickJS) after checking that yt-dlp supports the flag. On HTTP 403, the managed yt-dlp updates itself."
+        ],
+        [
+          "Если ролик недоступен в вашем регионе или через прокси, Nami автоматически ищет подходящую рабочую аудиоверсию того же трека, отсеивая ремиксы, замедленные версии и длинные лупы.",
+          "When a video is unavailable in your region or proxy, Nami automatically looks for a playable audio upload of the same track while skipping remixes, slowed edits, and long loops."
+        ]
+      ]
+    },
+    {
+      "label": ["Сервер и Android", "Server and Android"],
+      "title": ["Symfonium, DLNA-стримеры и чистые переводы", "Symfonium, DLNA streamers, and complete translations"],
+      "body": [
+        [
+          "Вместе с клиентами выходит сервер Nami 1.4.7: исправлена синхронизация по OpenSubsonic API в Symfonium, улучшено обновление встроенного моста Discord и перезапуск службы на Windows и Linux.",
+          "Alongside the apps comes Nami Server 1.4.7: OpenSubsonic API sync in Symfonium is fixed, and self-updates of the Discord bridge and service restarts on Windows and Linux are more reliable."
+        ],
+        [
+          "На Android появился прямой SSDP/SOAP-поиск DLNA-стримеров вроде Premiera SX1 Pro и улучшена передача очереди между устройствами. Новые настройки Discord переведены на все 16 языков.",
+          "On Android, direct SSDP/SOAP discovery now finds DLNA streamers like Premiera SX1 Pro, and queue handoff across devices is smoother. The new Discord settings are translated into all 16 languages."
+        ]
+      ]
+    },
+    {
+      "label": ["Установщик", "Installer"],
+      "title": ["Обновлённый установщик Windows", "Updated Windows installer"],
+      "body": [
+        [
+          "Фирменный установщик Nami и Shiosai теперь показывает актуальную версию, корректно обновляет уже установленную копию и завершает запущенный Shiosai перед заменой файла.",
+          "The branded Nami and Shiosai installers now show the right version, update existing installs cleanly, and close a running Shiosai process before replacing the binary."
+        ]
+      ]
+    }
+  ]
+}

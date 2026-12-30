@@ -17,7 +17,7 @@
               binary = if tauri then "nami-desktop" else "shiosai";
               asset = release.assets.${system};
               runtime = with pkgs; [
-                wayland libxkbcommon libX11 libxcb libXcursor libXrandr
+                wayland libxkbcommon libX11 libxcb xorg.xcbutilwm libXcursor libXrandr
                 libglvnd vulkan-loader libpulseaudio libappindicator-gtk3
               ];
             in pkgs.stdenv.mkDerivation {

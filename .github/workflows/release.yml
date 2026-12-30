@@ -176,13 +176,19 @@ jobs:
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - id: tag
+        shell: bash
+        run: |
+          CLEAN="${TAG#server-}"
+          echo "clean=$CLEAN" >> "$GITHUB_OUTPUT"
+          [[ "$CLEAN" != *-* ]] && echo "stable=true" >> "$GITHUB_OUTPUT" || echo "stable=false" >> "$GITHUB_OUTPUT"
       - id: meta
         uses: docker/metadata-action@v5
         with:
           images: ghcr.io/${{ github.repository_owner }}/nami-server
           tags: |
-            type=raw,value=${{ inputs.tag }}
-            type=raw,value=latest,enable=${{ !contains(inputs.tag, '-') }}
+            type=raw,value=${{ steps.tag.outputs.clean }}
+            type=raw,value=latest,enable=${{ steps.tag.outputs.stable == 'true' }}
       - uses: docker/build-push-action@v5
         with:
           context: ctx
@@ -200,8 +206,8 @@ jobs:
         with:
           images: ghcr.io/${{ github.repository_owner }}/nami-server
           tags: |
-            type=raw,value=${{ inputs.tag }}-noavx
-            type=raw,value=latest-noavx,enable=${{ !contains(inputs.tag, '-') }}
+            type=raw,value=${{ steps.tag.outputs.clean }}-noavx
+            type=raw,value=latest-noavx,enable=${{ steps.tag.outputs.stable == 'true' }}
       - uses: docker/build-push-action@v5
         with:
           context: ctx/noavx
@@ -290,7 +296,7 @@ jobs:
               [ "${#EXES[@]}" -eq 1 ] || exit 1
               EXE="${EXES[0]}"
               PAYLOAD="$(cygpath -w "$(pwd)/$EXE")"
-              NAMI_INSTALLER_PAYLOAD="$PAYLOAD" quiet cargo build --release --manifest-path ../installer/src-tauri/Cargo.toml --target ${{ matrix.target }}
+              NAMI_INSTALLER_PAYLOAD="$PAYLOAD" NAMI_INSTALLER_VERSION="$VER" TAURI_CONFIG="{\"version\":\"$VER\"}" quiet cargo build --release --manifest-path ../installer/src-tauri/Cargo.toml --target ${{ matrix.target }}
               CUSTOM_EXE="../installer/src-tauri/target/${{ matrix.target }}/release/nami-installer.exe"
               npx tauri signer sign "$CUSTOM_EXE"
               cp "$CUSTOM_EXE" "$OUT/Nami-$VER-windows-$ARCH-setup.exe"
@@ -344,7 +350,8 @@ jobs:
             entry linux-x86_64 "Nami-$DESK-linux-x86_64.AppImage"
             entry linux-aarch64 "Nami-$DESK-linux-arm64.AppImage"
           } > entries.json
-          NOTES=$(awk -v v="## $TAG " 'index($0, v) == 1 {on=1; next} /^## / {on=0} on' pub/CHANGELOG.md 2>/dev/null | tr -d '\r' | sed '/^$/d')
+          CLEAN=${TAG#desktop-}; CLEAN=${CLEAN#server-}; CLEAN=${CLEAN#android-}
+          NOTES=$(awk -v v="## $CLEAN " 'index($0, v) == 1 {on=1; next} /^## / {on=0} on' pub/CHANGELOG.md 2>/dev/null | tr -d '\r' | sed '/^$/d')
           if [ -n "${{ inputs.only }}" ] && gh release download "$TAG" -R "${{ github.repository }}" -p latest.json -O prev-latest.json 2>/dev/null; then
             jq -s --arg d "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '.[0] * {pub_date: $d, platforms: ((.[0].platforms // {}) + (.[1:] | add))}' prev-latest.json entries.json > dist/latest.json
           elif [ -s entries.json ]; then
@@ -372,21 +379,26 @@ jobs:
             gh release upload "$TAG" dist/* --clobber -R "${{ github.repository }}"
           else
             gh release create "$TAG" dist/* -R "${{ github.repository }}" --title "Nami $TAG" --notes-file body.md $PRE --target main
+          fi
           # Keep only release metadata in the public flake. No source path is copied.
-          if [[ "$TAG" =~ ^v[0-9] && -f "dist/nami_${VER}_amd64.deb" && -f "dist/nami_${VER}_arm64.deb" ]]; then
+          DESK=$(sed -n 's/^version = "\(.*\)".*/\1/p' src/apps/desktop/src-tauri/Cargo.toml | head -1)
+          if [[ "$TAG" =~ ^(desktop-)?v[0-9] && -n "$DESK" && -f "dist/nami_${DESK}_amd64.deb" && -f "dist/nami_${DESK}_arm64.deb" ]]; then
+            git -C pub fetch origin main
+            git -C pub reset --hard origin/main
             mkdir -p pub/packaging/nix
-            jq --arg tag "$TAG" --arg version "$VER" \
-              --arg xsha "$(sha256sum dist/nami_${VER}_amd64.deb | awk '{print $1}')" \
-              --arg asha "$(sha256sum dist/nami_${VER}_arm64.deb | awk '{print $1}')" \
+            jq --arg tag "$TAG" --arg version "$DESK" \
+              --arg xsha "$(sha256sum "dist/nami_${DESK}_amd64.deb" | awk '{print $1}')" \
+              --arg asha "$(sha256sum "dist/nami_${DESK}_arm64.deb" | awk '{print $1}')" \
               '.nami = {tag:$tag, version:$version, assets:{"x86_64-linux":{name:("nami_"+$version+"_amd64.deb"), sha256:$xsha}, "aarch64-linux":{name:("nami_"+$version+"_arm64.deb"), sha256:$asha}}}' \
               pub/packaging/nix/releases.json > pub/packaging/nix/releases.json.tmp
             mv pub/packaging/nix/releases.json.tmp pub/packaging/nix/releases.json
             git -C pub config user.name nami-release
             git -C pub config user.email release@nami-music.ru
             git -C pub add packaging/nix/releases.json
-            git -C pub diff --cached --quiet || git -C pub commit -m "chore(nix): pin Nami $TAG"
-            git -C pub push origin main
-          fi
+            if ! git -C pub diff --cached --quiet; then
+              git -C pub commit -m "chore(nix): pin Nami $TAG"
+              git -C pub push origin main || { git -C pub pull --rebase origin main && git -C pub push origin main; }
+            fi
           fi
 
   repo:
@@ -409,7 +421,8 @@ jobs:
           echo "$KEY" | gpg --batch --import
           mkdir -p pkgs site
           gh release download "$TAG" -R "${{ github.repository }}" -p '*.deb' -p '*.rpm' -D pkgs
-          CH=$([[ "$TAG" == *-* ]] && echo beta || echo stable)
+          CLEAN=${TAG#desktop-}; CLEAN=${CLEAN#server-}; CLEAN=${CLEAN#android-}
+          CH=$([[ "$CLEAN" == *-* ]] && echo beta || echo stable)
           bash src/apps/desktop/linux/pkgrepo.sh pkgs site "$CH"
           # Stable is also the newest beta when no beta is newer: a beta user is never left behind.
           [ "$CH" = stable ] && bash src/apps/desktop/linux/pkgrepo.sh pkgs site beta

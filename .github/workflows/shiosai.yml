@@ -335,6 +335,8 @@ jobs:
           jq -s --arg v "$version" --arg n "$notes" --arg d "$(date -u +%FT%TZ)" '{version:$v,notes:$n,pub_date:$d,platforms:add}' entries.json >dist/shiosai.json
           jq -e '(.platforms | length) == 4' dist/shiosai.json
           gh release create "$TAG" dist/Shiosai-* dist/shiosai.json --prerelease --latest=false --target main -R "$GITHUB_REPOSITORY" --title "Shiosai $version" --notes "$notes"
+          git -C pub fetch origin main
+          git -C pub reset --hard origin/main
           jq --arg tag "$TAG" --arg version "$version" \
             --arg xsha "$(sha256sum dist/Shiosai-$version-linux-x64.deb | awk '{print $1}')" \
             --arg asha "$(sha256sum dist/Shiosai-$version-linux-arm64.deb | awk '{print $1}')" \
@@ -344,5 +346,7 @@ jobs:
           git -C pub config user.name nami-release
           git -C pub config user.email release@nami-music.ru
           git -C pub add packaging/nix/releases.json
-          git -C pub diff --cached --quiet || git -C pub commit -m "chore(nix): pin Shiosai $TAG"
-          git -C pub push origin main
+          if ! git -C pub diff --cached --quiet; then
+            git -C pub commit -m "chore(nix): pin Shiosai $TAG"
+            git -C pub push origin main || { git -C pub pull --rebase origin main && git -C pub push origin main; }
+          fi
