@@ -28,16 +28,16 @@
     }
   },
   "nami-server": {
-    "tag": "server-v1.4.7",
-    "version": "1.4.7",
+    "tag": "server-v1.4.8",
+    "version": "1.4.8",
     "assets": {
       "x86_64-linux": {
         "name": "nami-server-linux-x86_64.tar.gz",
-        "sha256": "b8af72f53a3da3218f5b58b987594657ac6fb235e56e23362c186de9294946e9"
+        "sha256": "38ecf2c9dfdbc2a0cd46def337b469cece36d671892b8e782fafea77b7841e65"
       },
       "aarch64-linux": {
         "name": "nami-server-linux-aarch64.tar.gz",
-        "sha256": "e02889d6ebe1eafdf219cf1a846d739017e97194e1ae2d10d137912b56fda4b6"
+        "sha256": "9ba1b80230fa5f7806fdd119ee5bc704371b9276f5d85afe4a9de80b5f1dedaa"
       }
     }
   }
