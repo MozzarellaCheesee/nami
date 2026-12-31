@@ -1,15 +1,15 @@
 {
   "nami": {
-    "tag": "v1.4.6",
-    "version": "1.4.6",
+    "tag": "v1.4.7",
+    "version": "1.4.7",
     "assets": {
       "x86_64-linux": {
-        "name": "nami_1.4.6_amd64.deb",
-        "sha256": "f29d38c56ce3b00a2318566134c221d4adf992b9f9f15f8f1d1be25f936c04f3"
+        "name": "nami_1.4.7_amd64.deb",
+        "sha256": "562b8c71c12ecf03aed7c07527af08df3c7368305f26947fa9f16d2de67c04db"
       },
       "aarch64-linux": {
-        "name": "nami_1.4.6_arm64.deb",
-        "sha256": "6d9c699beadd70901a318b6dacd59c95254ec5ffe13b254ffdc179c4662cf7f1"
+        "name": "nami_1.4.7_arm64.deb",
+        "sha256": "9460477d8dd65d0daaf639c4551f192310ae567d201c29ebb5eeb44c6a03a5e0"
       }
     }
   },
