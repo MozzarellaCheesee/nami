@@ -14,16 +14,16 @@
     }
   },
   "shiosai": {
-    "tag": "shiosai-v0.0.3-beta",
-    "version": "0.0.3-beta",
+    "tag": "shiosai-v0.0.4-beta",
+    "version": "0.0.4-beta",
     "assets": {
       "x86_64-linux": {
-        "name": "Shiosai-0.0.3-beta-linux-x64.deb",
-        "sha256": "ce9822385370c928cd8aaa7d792bcd722e4f9b022e9513be7e7b1ba2a121d51e"
+        "name": "Shiosai-0.0.4-beta-linux-x64.deb",
+        "sha256": "e045df8d1768ee9914101a0e2ae1eddb752730de6a3e379f088843b321897b52"
       },
       "aarch64-linux": {
-        "name": "Shiosai-0.0.3-beta-linux-arm64.deb",
-        "sha256": "d82493798c12a7b3627e7612e1402f4b066f88a9b732eb5d55e7d0c189efba5c"
+        "name": "Shiosai-0.0.4-beta-linux-arm64.deb",
+        "sha256": "badff843aa5d7d52e57a7ad87e273f232d4036d7e6bd0121fa16b9551ca03edf"
       }
     }
   },
