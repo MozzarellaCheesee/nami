@@ -335,13 +335,13 @@ jobs:
               test -s "dist/Shiosai-$version-linux-$cpu.$ext"
             done
           done
-          jq -s --arg v "$version" --arg n "$notes" --arg d "$(date -u +%FT%TZ)" '{version:$v,notes:$n,pub_date:$d,platforms:add}' entries.json >dist/shiosai.json
-          jq -e '(.platforms | length) == 4' dist/shiosai.json
           cl_notes=$(awk -v v="## $TAG " 'index($0, v) == 1 {on=1; next} /^## / {on=0} on' pub/CHANGELOG.md 2>/dev/null | tr -d '\r' | sed '/^$/d')
           if [ -z "$cl_notes" ]; then
             cl_notes=$(awk -v v="## shiosai-v$version " 'index($0, v) == 1 {on=1; next} /^## / {on=0} on' pub/CHANGELOG.md 2>/dev/null | tr -d '\r' | sed '/^$/d')
           fi
           if [ -n "$cl_notes" ]; then notes="$cl_notes"; fi
+          jq -s --arg v "$version" --arg n "$notes" --arg d "$(date -u +%FT%TZ)" '{version:$v,notes:$n,pub_date:$d,platforms:add}' entries.json >dist/shiosai.json
+          jq -e '(.platforms | length) == 4' dist/shiosai.json
           PRE=$([[ "$version" == *-* ]] && echo --prerelease || echo --prerelease=false)
           gh release create "$TAG" dist/Shiosai-* dist/shiosai.json $PRE --latest=false --target main -R "$GITHUB_REPOSITORY" --title "Shiosai $version" --notes "$notes"
           git -C pub fetch origin main

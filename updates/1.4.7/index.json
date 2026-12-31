@@ -1,0 +1,89 @@
+{
+  "title": [
+    "Nami 1.4.7",
+    "Nami 1.4.7"
+  ],
+  "summary": [
+    "Основная папка музыки сама раскладывает отдельные треки по артистам и альбомам, Windows-сервер обновляется в один клик даже со старых версий 1.4.2–1.4.7, а на Android снова работает обновление прямо из приложения.",
+    "The primary music folder sorts single tracks into artist and album subfolders automatically, Windows servers update in one click even from 1.4.2–1.4.7, and in-app updates work cleanly on Android again."
+  ],
+  "poster": "1.4.7.png",
+  "sections": [
+    {
+      "label": [
+        "Порядок в файлах",
+        "Tidy files"
+      ],
+      "title": [
+        "Основная папка музыки и автоматическая раскладка",
+        "Primary music folder and automatic sorting"
+      ],
+      "body": [
+        [
+          "В настройках можно выбрать основную папку библиотеки. Когда вы добавляете отдельный трек, перетаскиваете файл в окно, сохраняете трек из сети или импортируете песню из osu!, файл сразу ложится в «Артист / Альбом» (или «Singles») и не засоряет список подключённых папок.",
+          "Pick a primary library folder in settings. Whenever you add a single file, drag and drop tracks, save from online sources, or import from osu!, files go straight into Artist / Album (or Singles) without cluttering your connected folders list."
+        ],
+        [
+          "Треки, которые уже лежат россыпью в корне основной папки, автоматически раскладываются при следующем сканировании. При раскладке по тегам сохраняются ID треков, свои обложки, папки scans/artwork, тексты .lrc, видеоклипы и фото артистов, а имена вроде «Tyler, The Creator» и «Myth & Roid» не разрезаются.",
+          "Loose audio files already sitting in the root of your primary folder are sorted automatically on the next scan. Organizing by tags keeps track IDs, custom covers, scans/artwork folders, .lrc lyrics, video clips, and artist photos intact, and names like Tyler, The Creator or Myth & Roid stay untouched."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Обновление сервера",
+        "Server updates"
+      ],
+      "title": [
+        "Надёжное обновление на Windows и красивое описание релизов",
+        "Reliable Windows updates and formatted release notes"
+      ],
+      "body": [
+        [
+          "В сервере 1.4.8 исправлена блокировка файла обновления на Windows, из-за которой раньше всегда появлялось «Server update already in progress» даже после перезагрузки. Настольный Nami 1.4.7 теперь сам находит локальный сервер (в том числе по LAN-адресу и как службу NamiServer) и обновляет даже старые версии 1.4.2–1.4.7 в один клик с сохранением всех данных.",
+          "Server 1.4.8 fixes the Windows update lock bug that falsely reported Server update already in progress even after a reboot. Nami Desktop 1.4.7 now detects a server on the same PC (including LAN addresses and the NamiServer Windows Service) and upgrades even 1.4.2–1.4.7 in one click while keeping all data."
+        ],
+        [
+          "Загрузка обновлений теперь ждёт до 10 минут и при обрыве переходит на curl, а в веб-панели и клиентах описание релиза отображается с нормальным форматированием Markdown. Ошибки показываются сразу, а команда nami автоматически прописывается в PATH на Windows.",
+          "Update downloads now allow up to 10 minutes and fall back to curl on errors, and release notes render as formatted Markdown in the web panel and desktop apps. Server errors appear immediately, and the nami command is added to PATH automatically on Windows."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Android и синхронизация",
+        "Android and sync"
+      ],
+      "title": [
+        "Обновление APK и устойчивый офлайн",
+        "APK updates and steadier offline sync"
+      ],
+      "body": [
+        [
+          "Исправлена нумерация сборок Android (versionCode по SemVer), из-за которой новая версия могла не ставиться поверх старой. Повышена надёжность синхронизации, работы без доступа к серверу и передачи воспроизведения между устройствами.",
+          "Fixed Android build numbering (SemVer versionCode) so new releases install cleanly over older ones. Sync, offline use when the server is unreachable, and playback handoff across devices are steadier."
+        ],
+        [
+          "На сервере защищена роль последнего владельца, чтобы нельзя было случайно остаться без прав администратора.",
+          "On the server, the last owner role is now protected so you cannot accidentally lock yourself out of admin rights."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Плеер и импорт",
+        "Player and import"
+      ],
+      "title": [
+        "Онлайн-источники, аудио и NixOS",
+        "Online sources, audio, and NixOS"
+      ],
+      "body": [
+        [
+          "По итогам второго раунда аудита исправлены ошибки импорта и скачивания треков из сети, работы с плейлистами, визуала и кастинга. Для Linux добавлена готовая сборка nami-server в Nix flake.",
+          "A second audit pass fixed bugs in online search and downloads, playlists, visual polish, and casting. On Linux, the Nix flake now also includes a nami-server package."
+        ]
+      ]
+    }
+  ]
+}

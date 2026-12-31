@@ -675,7 +675,7 @@ fi
 # Даёт self-update ("Установить обновление" в веб-UI) право переименовать/заменить сам файл, не
 # трогая права на общий /usr/local/bin.
 $SUDO chown -R nami:nami "$BIN_DIR"
-$SUDO chmod 750 "$BIN_DIR"
+$SUDO chmod 755 "$BIN_DIR"
 
 # Права sudo для пользователя nami: мастер /setup настраивает Nginx, Caddy, Certbot и
 # брандмауэр от его имени.

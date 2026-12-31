@@ -18,6 +18,10 @@ on:
         description: Optional single desktop target (e.g. windows-x64) to rebuild and merge
         required: false
         default: ""
+      skip_server:
+        description: Skip server jobs on v* when server is released under server-v*
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -31,7 +35,7 @@ env:
 
 jobs:
   server-linux:
-    if: ${{ inputs.only == '' && !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
+    if: ${{ inputs.only == '' && inputs.skip_server != 'true' && !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
     name: Server (${{ matrix.arch }})
     runs-on: ${{ matrix.os }}
     # The noavx variant must not hold the release.
@@ -76,7 +80,7 @@ jobs:
 
   # ONNX Runtime has no riscv64 build: this server goes without karaoke word timings (--no-default-features).
   server-riscv64:
-    if: ${{ inputs.only == '' && !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
+    if: ${{ inputs.only == '' && inputs.skip_server != 'true' && !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
     name: Server (riscv64)
     runs-on: ubuntu-24.04
     steps:
@@ -101,7 +105,7 @@ jobs:
         with: { name: server-riscv64, path: nami-server-linux-riscv64.tar.gz }
 
   server-windows:
-    if: ${{ inputs.only == '' && !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
+    if: ${{ inputs.only == '' && inputs.skip_server != 'true' && !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') }}
     name: Server (windows)
     runs-on: windows-latest
     steps:
@@ -149,7 +153,7 @@ jobs:
   docker:
     name: Docker image
     needs: server-linux
-    if: ${{ inputs.only == '' && !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') && needs.server-linux.result == 'success' }}
+    if: ${{ inputs.only == '' && inputs.skip_server != 'true' && !startsWith(inputs.tag, 'desktop-') && !startsWith(inputs.tag, 'android-') && needs.server-linux.result == 'success' }}
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
@@ -317,7 +321,7 @@ jobs:
     name: Publish
     needs: [server-linux, server-riscv64, server-windows, desktop]
     # A full release requires all desktop targets.
-    if: always() && !cancelled() && (needs.desktop.result == 'success' || startsWith(inputs.tag, 'android-') || startsWith(inputs.tag, 'server-')) && (inputs.only != '' || startsWith(inputs.tag, 'desktop-') || startsWith(inputs.tag, 'android-') || (needs.server-linux.result == 'success' && needs.server-windows.result == 'success'))
+    if: always() && !cancelled() && (needs.desktop.result == 'success' || startsWith(inputs.tag, 'android-') || startsWith(inputs.tag, 'server-')) && (inputs.only != '' || inputs.skip_server == 'true' || startsWith(inputs.tag, 'desktop-') || startsWith(inputs.tag, 'android-') || (needs.server-linux.result == 'success' && needs.server-windows.result == 'success'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -336,7 +340,7 @@ jobs:
         run: |
           mkdir -p dist
           find art -type f -exec cp {} dist/ \;
-          if [[ "$TAG" != desktop-* && "$TAG" != android-* && -z "${{ inputs.only }}" ]]; then
+          if [[ "$TAG" != desktop-* && "$TAG" != android-* && -z "${{ inputs.only }}" && "${{ inputs.skip_server }}" != "true" ]]; then
             cp src/server/deploy/install.sh src/server/deploy/install.ps1 dist/
           fi
           VER=$(sed -n 's/^version = "\(.*\)".*/\1/p' src/server/Cargo.toml | head -1)

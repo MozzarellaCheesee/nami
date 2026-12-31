@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 <#
 .SYNOPSIS
     Скрипт установки Nami Music Server для Windows Server и Windows Desktop.
@@ -106,6 +106,19 @@ if (-not $isAdmin) {
         Write-Warning "Установка будет выполнена локально в: $InstallDir"
         Write-Warning "Правило брандмауэра может потребовать ручного добавления."
     }
+}
+
+if (-not $PSBoundParameters.ContainsKey('InstallDir') -and -not (Test-Path (Join-Path $InstallDir 'nami-server.exe'))) {
+    try {
+        $svcImg = (Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\NamiServer' -Name ImagePath -ErrorAction SilentlyContinue).ImagePath
+        if ($svcImg) {
+            $svcImg = [Environment]::ExpandEnvironmentVariables($svcImg.Trim())
+            $svcExe = if ($svcImg.StartsWith('"')) { ($svcImg -split '"')[1] } elseif ($svcImg -match '^(.*?\.exe)(?:\s|$)') { $Matches[1] } else { $null }
+            if ($svcExe -and (Test-Path -LiteralPath $svcExe)) {
+                $InstallDir = Split-Path -Parent $svcExe
+            }
+        }
+    } catch {}
 }
 
 Write-Host "[1/6] Подготовка рабочей директории..." -ForegroundColor Cyan
@@ -287,8 +300,20 @@ try {
     # nami-server.exe снова заблокирует файл к моменту Copy-Item.
     $namiTask = Get-ScheduledTask -TaskName "NamiServer" -ErrorAction SilentlyContinue
     if ($namiTask) { Disable-ScheduledTask -TaskName "NamiServer" -ErrorAction SilentlyContinue | Out-Null }
+    $namiSvc = Get-Service -Name "NamiServer" -ErrorAction SilentlyContinue
+    if ($namiSvc -and $namiSvc.Status -ne 'Stopped') {
+        Stop-Service -Name "NamiServer" -Force -ErrorAction SilentlyContinue
+        for ($i = 0; $i -lt 20; $i++) {
+            $namiSvc = Get-Service -Name "NamiServer" -ErrorAction SilentlyContinue
+            if (-not $namiSvc -or $namiSvc.Status -eq 'Stopped') { break }
+            Start-Sleep -Milliseconds 500
+        }
+    }
     Get-Process "nami-server" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Milliseconds 500
+    foreach ($stale in @(".nami-update.lock", "nami-server.exe.next", "nami-server.exe.old")) {
+        Remove-Item -LiteralPath (Join-Path $InstallDir $stale) -Force -ErrorAction SilentlyContinue
+    }
 
     # Copy-Item с повтором: файл ещё может быть занят, если процесс не успел
     # освободить хендл (антивирус, медленное завершение и т.п.).
@@ -413,12 +438,28 @@ if ($Port -ne 4533) {
 # Без этого в PowerShell не работало ни `nami`, ни `nami-server` - только полный путь к exe.
 try {
     Set-Content -Path (Join-Path $InstallDir "nami.cmd") -Value "@`"%~dp0nami-server.exe`" %*" -Encoding ASCII
-    $scope = if ($isAdmin) { 'Machine' } else { 'User' }
-    $current = [Environment]::GetEnvironmentVariable('PATH', $scope)
-    if (-not (($current -split ';') -contains $InstallDir)) {
-        [Environment]::SetEnvironmentVariable('PATH', ($current.TrimEnd(';') + ';' + $InstallDir), $scope)
+    $normDir = $InstallDir.Trim().TrimEnd('\', '/')
+    $hasDir = {
+        param([string]$p)
+        if (-not $p) { return $false }
+        return ($p -split ';' | Where-Object { $_ -and $_.Trim().TrimEnd('\', '/').Equals($normDir, [StringComparison]::OrdinalIgnoreCase) }).Count -gt 0
     }
-    if (-not (($env:PATH -split ';') -contains $InstallDir)) { $env:PATH = $env:PATH.TrimEnd(';') + ';' + $InstallDir }
+    $machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+    $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+    if (-not (& $hasDir $machinePath) -and -not (& $hasDir $userPath)) {
+        $scopes = if ($isAdmin) { @('Machine', 'User') } else { @('User') }
+        foreach ($scope in $scopes) {
+            try {
+                $cur = [Environment]::GetEnvironmentVariable('Path', $scope)
+                $next = if ($cur) { $cur.TrimEnd(';') + ';' + $normDir } else { $normDir }
+                [Environment]::SetEnvironmentVariable('Path', $next, $scope)
+                break
+            } catch {}
+        }
+    }
+    if (-not (& $hasDir $env:PATH)) {
+        $env:PATH = if ($env:PATH) { $env:PATH.TrimEnd(';') + ';' + $normDir } else { $normDir }
+    }
     Write-Host "      ✓ Команда nami доступна в новых окнах PowerShell (nami status, nami logs, nami --help)" -ForegroundColor Green
 } catch {
     Write-Warning "Не удалось добавить команду nami в PATH: $_"

@@ -1,0 +1,85 @@
+{
+  "title": [
+    "Shiosai 0.0.4-beta",
+    "Shiosai 0.0.4-beta"
+  ],
+  "summary": [
+    "Основная папка музыки сама раскладывает отдельные треки и файлы из корня по артистам и альбомам, раскладка по тегам бережёт обложки и .lrc, а локальный Windows-сервер обновляется в один клик даже с 1.4.2–1.4.7.",
+    "The primary music folder sorts single and loose root files into artist and album folders automatically, organizing preserves covers and .lrc files, and local Windows servers upgrade in one click even from 1.4.2–1.4.7."
+  ],
+  "poster": "0.0.4-shiosai-beta.png",
+  "sections": [
+    {
+      "label": [
+        "Порядок в файлах",
+        "Tidy files"
+      ],
+      "title": [
+        "Основная папка и автоматическая сортировка",
+        "Primary folder and automatic sorting"
+      ],
+      "body": [
+        [
+          "Отдельные треки, файлы из drag-and-drop и импорт из osu! теперь попадают прямо в «Артист / Альбом» (или «Singles») внутри основной папки и не засоряют список подключённых папок.",
+          "Single files, drag-and-drop imports, and osu! tracks now go straight into Artist / Album (or Singles) inside your primary folder without cluttering the connected folders list."
+        ],
+        [
+          "Файлы, уже лежащие россыпью в корне основной папки, раскладываются автоматически с сохранением их записей и истории.",
+          "Loose audio files already sitting in the root of your primary folder are sorted automatically while keeping their library records and history."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Раскладка по тегам",
+        "Organize by tags"
+      ],
+      "title": [
+        "Обложки, тексты и клипы остаются на месте",
+        "Covers, lyrics, and clips stay intact"
+      ],
+      "body": [
+        [
+          "При наведении порядка в локальных и серверных папках Shiosai переносит .lrc, локальные клипы, обложки альбомов, фото артистов и папки scans/artwork до удаления пустых директорий. Имена с запятыми и «&» обрабатываются аккуратно.",
+          "When organizing local or server folders, Shiosai moves .lrc lyrics, local video clips, album covers, artist photos, and scans/artwork directories before removing empty folders. Names with commas and ampersands stay intact."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Обновление сервера",
+        "Server updates"
+      ],
+      "title": [
+        "Обновление Windows-сервера в один клик",
+        "One-click Windows server upgrades"
+      ],
+      "body": [
+        [
+          "Shiosai теперь сам находит сервер на этом же ПК (в том числе по LAN-адресу и как службу Windows NamiServer) и обновляет даже старые версии 1.4.2–1.4.7, где не работало самообновление из-за ошибки блокировки файла.",
+          "Shiosai now detects a server running on the same PC (including LAN addresses and the NamiServer Windows Service) and upgrades even 1.4.2–1.4.7 builds whose self-updater hit a Windows file-lock bug."
+        ],
+        [
+          "Ошибки при обновлении удалённого сервера показываются сразу и с понятной подсказкой, а описание изменений поддерживает Markdown.",
+          "Remote update errors show up immediately with clear guidance, and release notes support Markdown formatting."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Синхронизация и импорт",
+        "Sync and import"
+      ],
+      "title": [
+        "Стабильность после второго аудита",
+        "Stability fixes from the second audit"
+      ],
+      "body": [
+        [
+          "Исправлены ошибки синхронизации, офлайн-режима, онлайн-поиска, экспорта треков и отображения плеера. Убрано лишнее предупреждение компиляции, обновлены переводы.",
+          "Fixed bugs in sync, offline mode, online search, track export, and player UI, along with updated translations and cleaner builds."
+        ]
+      ]
+    }
+  ]
+}
