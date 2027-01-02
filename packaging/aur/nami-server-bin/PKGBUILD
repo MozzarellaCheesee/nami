@@ -1,9 +1,9 @@
 # Maintainer: Nami <release@nami-music.ru>
 pkgname=nami-server-bin
-_pkgver=1.4.8
-pkgver=1.4.8
+_pkgver=1.4.9
+pkgver=1.4.9
 pkgrel=1
-_tag=server-v1.4.8
+_tag=server-v1.4.9
 pkgdesc="Self-hosted Nami music server"
 arch=('x86_64' 'aarch64')
 url="https://nami-music.ru/server/"
@@ -40,9 +40,9 @@ sha256sums=(
   '6b61ac0b656ebad6747f8538dcf74463cb35273989aec524d80ce26b9f71af26'
 )
 source_x86_64=("nami-server-linux-x86_64-${_pkgver}.tar.gz::https://github.com/MozzarellaCheesee/nami/releases/download/${_tag}/nami-server-linux-x86_64.tar.gz")
-sha256sums_x86_64=('38ecf2c9dfdbc2a0cd46def337b469cece36d671892b8e782fafea77b7841e65')
+sha256sums_x86_64=('65618f56aa616eea90a08830fd7ed5f3c876fcd4443341dc0f6f56b70364db15')
 source_aarch64=("nami-server-linux-aarch64-${_pkgver}.tar.gz::https://github.com/MozzarellaCheesee/nami/releases/download/${_tag}/nami-server-linux-aarch64.tar.gz")
-sha256sums_aarch64=('9ba1b80230fa5f7806fdd119ee5bc704371b9276f5d85afe4a9de80b5f1dedaa')
+sha256sums_aarch64=('524e8255c16cc1e53e1b84fddfd96f26888c2089f602bb782716aa788eed441c')
 
 package() {
   local archive="nami-server-linux-${CARCH}-${_pkgver}.tar.gz"

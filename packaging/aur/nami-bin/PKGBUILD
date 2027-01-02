@@ -1,9 +1,9 @@
 # Maintainer: Nami <release@nami-music.ru>
 pkgname=nami-bin
-_pkgver=1.4.7
-pkgver=1.4.7
+_pkgver=1.4.8
+pkgver=1.4.8
 pkgrel=1
-_tag=v1.4.7
+_tag=v1.4.8
 pkgdesc="Music player for your local library and self-hosted Nami server"
 arch=('x86_64' 'aarch64')
 url="https://nami-music.ru/"
@@ -25,11 +25,11 @@ provides=('nami')
 conflicts=('nami')
 options=('!strip' '!debug')
 source=('ru.nami.desktop.metainfo.xml')
-sha256sums=('c5b9f5303cace40f501619906dce088b62ef37a6e6e3c9bc0f065e5d461a3bc9')
+sha256sums=('fa2726b27ac2832956880c35cdd8d2c6e0ecad8b423eada6758a2614eb9c1510')
 source_x86_64=("https://github.com/MozzarellaCheesee/nami/releases/download/${_tag}/nami_${_pkgver}_amd64.deb")
-sha256sums_x86_64=('562b8c71c12ecf03aed7c07527af08df3c7368305f26947fa9f16d2de67c04db')
+sha256sums_x86_64=('27c9ad32f02e3b12029bf89e42a6246538fe0ba5c0a1083a6eb08df3ab19ea75')
 source_aarch64=("https://github.com/MozzarellaCheesee/nami/releases/download/${_tag}/nami_${_pkgver}_arm64.deb")
-sha256sums_aarch64=('9460477d8dd65d0daaf639c4551f192310ae567d201c29ebb5eeb44c6a03a5e0')
+sha256sums_aarch64=('d2e6bde94e5e20cec080e3d3af79760e6c81e721c2071b61c5b2823a055d4f8a')
 
 package() {
   tar -xf data.tar.* -C "$pkgdir"

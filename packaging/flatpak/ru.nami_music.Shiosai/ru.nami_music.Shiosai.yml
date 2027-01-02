@@ -41,14 +41,14 @@ modules:
         only-arches:
           - x86_64
         dest-filename: shiosai.deb
-        url: https://github.com/MozzarellaCheesee/nami/releases/download/shiosai-v0.0.4-beta/Shiosai-0.0.4-beta-linux-x64.deb
-        sha256: e045df8d1768ee9914101a0e2ae1eddb752730de6a3e379f088843b321897b52
+        url: https://github.com/MozzarellaCheesee/nami/releases/download/shiosai-v0.0.5-beta/Shiosai-0.0.5-beta-linux-x64.deb
+        sha256: 0229fdaddeba6aea4f5be180c3742605f71e3c3d6e8691502d483ed097bf49e0
       - type: file
         only-arches:
           - aarch64
         dest-filename: shiosai.deb
-        url: https://github.com/MozzarellaCheesee/nami/releases/download/shiosai-v0.0.4-beta/Shiosai-0.0.4-beta-linux-arm64.deb
-        sha256: badff843aa5d7d52e57a7ad87e273f232d4036d7e6bd0121fa16b9551ca03edf
+        url: https://github.com/MozzarellaCheesee/nami/releases/download/shiosai-v0.0.5-beta/Shiosai-0.0.5-beta-linux-arm64.deb
+        sha256: 1f00a1e352fccde1c1a21269b2ecf31f78e421bcf6ec81cf45ed64bff538ffcb
       - type: file
         path: ru.nami_music.Shiosai.desktop
       - type: file

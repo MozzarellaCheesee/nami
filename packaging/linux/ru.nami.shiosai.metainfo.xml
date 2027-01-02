@@ -44,6 +44,9 @@
   </provides>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="0.0.5-beta" date="2027-01-02">
+      <url type="details">https://nami-music.ru/updates/0.0.5-shiosai-beta/</url>
+    </release>
     <release version="0.0.4-beta" date="2026-12-31">
       <url type="details">https://nami-music.ru/updates/0.0.4-shiosai-beta/</url>
     </release>

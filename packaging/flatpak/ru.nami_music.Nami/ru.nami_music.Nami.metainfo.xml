@@ -44,6 +44,9 @@
   </provides>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.4.8" date="2027-01-02">
+      <url type="details">https://nami-music.ru/updates/1.4.8/</url>
+    </release>
     <release version="1.4.7" date="2026-12-31">
       <url type="details">https://nami-music.ru/updates/1.4.7/</url>
     </release>

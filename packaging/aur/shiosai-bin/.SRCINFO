@@ -1,6 +1,6 @@
 pkgbase = shiosai-bin
 	pkgdesc = GPU-accelerated desktop music player for Nami
-	pkgver = 0.0.4beta
+	pkgver = 0.0.5beta
 	pkgrel = 1
 	url = https://nami-music.ru/
 	arch = x86_64
@@ -26,10 +26,10 @@ pkgbase = shiosai-bin
 	options = !strip
 	options = !debug
 	source = ru.nami.shiosai.metainfo.xml
-	sha256sums = 6c6bf2ed57db9935b127ccb78ed577e64323390f2812d2be03328b30ad4a4125
-	source_x86_64 = https://github.com/MozzarellaCheesee/nami/releases/download/shiosai-v0.0.4-beta/Shiosai-0.0.4-beta-linux-x64.deb
-	sha256sums_x86_64 = e045df8d1768ee9914101a0e2ae1eddb752730de6a3e379f088843b321897b52
-	source_aarch64 = https://github.com/MozzarellaCheesee/nami/releases/download/shiosai-v0.0.4-beta/Shiosai-0.0.4-beta-linux-arm64.deb
-	sha256sums_aarch64 = badff843aa5d7d52e57a7ad87e273f232d4036d7e6bd0121fa16b9551ca03edf
+	sha256sums = 57e997f04dea900beeeaefd1319cfa66b261607944eb774e076ec169b02c30ae
+	source_x86_64 = https://github.com/MozzarellaCheesee/nami/releases/download/shiosai-v0.0.5-beta/Shiosai-0.0.5-beta-linux-x64.deb
+	sha256sums_x86_64 = 0229fdaddeba6aea4f5be180c3742605f71e3c3d6e8691502d483ed097bf49e0
+	source_aarch64 = https://github.com/MozzarellaCheesee/nami/releases/download/shiosai-v0.0.5-beta/Shiosai-0.0.5-beta-linux-arm64.deb
+	sha256sums_aarch64 = 1f00a1e352fccde1c1a21269b2ecf31f78e421bcf6ec81cf45ed64bff538ffcb
 
 pkgname = shiosai-bin
