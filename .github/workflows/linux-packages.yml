@@ -158,14 +158,20 @@ jobs:
   publish-aur:
     name: Publish to AUR
     needs: aur-check
-    if: ${{ inputs.publish_aur && secrets.AUR_SSH_PRIVATE_KEY != '' }}
+    if: ${{ inputs.publish_aur }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - name: Configure AUR SSH key
+        id: aur-key
         env:
           AUR_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
         run: |
+          if [ -z "$AUR_KEY" ]; then
+            echo "AUR_SSH_PRIVATE_KEY secret is not configured; skipping AUR push."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           install -dm700 ~/.ssh
           printf '%s\n' "$AUR_KEY" > ~/.ssh/aur_key
           chmod 600 ~/.ssh/aur_key
@@ -177,7 +183,9 @@ jobs:
             IdentitiesOnly yes
           EOF
           chmod 600 ~/.ssh/config
+          echo "ready=true" >> "$GITHUB_OUTPUT"
       - name: Push selected AUR packages
+        if: steps.aur-key.outputs.ready == 'true'
         env:
           TARGET: ${{ inputs.target }}
         run: |

@@ -8,6 +8,8 @@ shared/
 src/
 target/
 *.env
+!packaging/linux/nami-server.env
+!packaging/aur/nami-server-bin/nami-server.env
 *.pem
 *.key
 *.p12
