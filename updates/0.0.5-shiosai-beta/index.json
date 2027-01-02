@@ -1,0 +1,77 @@
+{
+  "title": [
+    "Shiosai 0.0.5-beta",
+    "Shiosai 0.0.5-beta"
+  ],
+  "summary": [
+    "«Моя волна» теперь синхронизируется и переносится между Shiosai, Nami и телефоном со всеми кнопками, перетаскивание окна за шапку снова работает со снегопадом, добавлен переключатель «Сингл», а большие библиотеки и плагины работают через общее ядро.",
+    "My Wave now syncs and transfers across Shiosai, Nami, and mobile with its controls intact, dragging the window by the header works again with snow enabled, albums gain a Single toggle, and large libraries and plugins run on the shared core."
+  ],
+  "poster": "0.0.5-shiosai-beta.png",
+  "sections": [
+    {
+      "label": [
+        "Волна и Connect",
+        "Wave and Connect"
+      ],
+      "title": [
+        "Полноценная «Моя волна» на другом устройстве",
+        "Full My Wave controls when transferring playback"
+      ],
+      "body": [
+        [
+          "Когда «Моя волна» запущена в Nami или на телефоне, блок волны в Shiosai теперь сам подстраивается под текущий режим, показывает пресет и причину подбора, а при передаче воспроизведения волна продолжает играть как волна, а не как обычная очередь.",
+          "When My Wave is playing on Nami or mobile, the Wave card in Shiosai now mirrors its mode, preset, and match reason, and transferring playback keeps My Wave active instead of downgrading it to a plain queue."
+        ],
+        [
+          "Исправили ситуацию, когда после переключения на другое устройство воспроизведение ставилось на паузу, и ускорили отклик пульта.",
+          "Fixed playback pausing after switching devices and improved remote-control responsiveness."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Удобство и стабильность",
+        "Usability and stability"
+      ],
+      "title": [
+        "Перетаскивание окна, переключатель «Сингл» и тихие логи",
+        "Window dragging, Single toggle, and quieter error logs"
+      ],
+      "body": [
+        [
+          "Вернули перетаскивание окна за шапку на Windows при включённом зимнем фоне со снегом — кнопки управления при этом работают как положено.",
+          "Restored dragging the window by the header on Windows while the winter snow scene is active, keeping all header buttons working normally."
+        ],
+        [
+          "В редактировании альбома добавили чекбокс «Сингл»: у синглов номер трека всегда равен 1. Изменения синхронизируются и с сервером Nami 1.4.9, и с локальной медиатекой.",
+          "Added a Single checkbox when editing albums so singles always keep track number 1. Changes sync with Nami Server 1.4.9 as well as local libraries."
+        ],
+        [
+          "Убрали лишние записи ERROR из телеметрии при обычной недоступности сервера, ошибках входа и сбросе аудиовыхода — они переведены в предупреждения.",
+          "Downgraded routine offline, login, and audio-output reset events from ERROR to WARN so error logs stay focused on real bugs."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Ядро, плагины и Linux",
+        "Core, plugins, and Linux"
+      ],
+      "title": [
+        "Ускорение на 40 000+ треках и поддержка Flatpak / AUR",
+        "Faster 40,000+ libraries and Flatpak / AUR support"
+      ],
+      "body": [
+        [
+          "Медиатека Shiosai перешла на снимок SQLite из общего ядра с плавным переходом со старого JSON, а плагины и их интерфейс теперь работают на единой песочнице и официальном каталоге.",
+          "Shiosai now stores a SQLite library snapshot via the shared core with seamless fallback from legacy JSON, and plugins share the unified sandbox and official marketplace."
+        ],
+        [
+          "На Linux добавлено определение установок Flatpak и AUR (в дополнение к Nix) и корректный Wayland app_id внутри Flatpak. В установщике Windows убрано мигание консоли и добавлено предупреждение, если плеер уже запущен.",
+          "On Linux, Shiosai now detects Flatpak and AUR installs (alongside Nix) and uses the matching Wayland app_id inside Flatpak. On Windows, the installer no longer flashes a console window and warns if the app is already running."
+        ]
+      ]
+    }
+  ]
+}

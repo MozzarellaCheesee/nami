@@ -1,0 +1,97 @@
+{
+  "title": [
+    "Nami 1.4.8",
+    "Nami 1.4.8"
+  ],
+  "summary": [
+    "«Моя волна» теперь переезжает на другое устройство вместе со своими режимами и кнопками, на Android обложки в системном плеере стали заметно чётче и исправлен вылет после обновления, большие коллекции работают быстрее, а у альбомов появился переключатель «Сингл».",
+    "My Wave now follows you across devices with its modes and controls intact, Android notification artwork is sharper and the post-update crash is fixed, large libraries run faster, and albums gain a Single toggle."
+  ],
+  "poster": "1.4.8.png",
+  "sections": [
+    {
+      "label": [
+        "Волна и Connect",
+        "Wave and Connect"
+      ],
+      "title": [
+        "«Моя волна» не теряется при переходе на другое устройство",
+        "My Wave stays intact when switching devices"
+      ],
+      "body": [
+        [
+          "Если запустить «Мою волну» на одном устройстве и переключить воспроизведение на другое, оно больше не превращается в обычную очередь: режим, пресет, причина подбора и кнопки «Больше такого» / «Меньше такого» переходят вместе с треком.",
+          "When you start My Wave on one device and transfer playback to another, it no longer turns into a plain queue: the mode, preset, match reason, and like/dislike-style feedback controls move over with the track."
+        ],
+        [
+          "Устройство-пульт тоже показывает активный блок «Моей волны» и подстраивается под текущий режим. Исправлена задержка при переключении треков с телефона и случайная пауза при передаче воспроизведения.",
+          "A remote device now mirrors the active My Wave card and current mode as well. We also cut track-skip latency from the phone and fixed playback pausing itself after transfer."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Android",
+        "Android"
+      ],
+      "title": [
+        "Чёткие обложки и исправление вылета после обновления",
+        "Sharper artwork and post-update crash fix"
+      ],
+      "body": [
+        [
+          "Исправили вылет приложения на Android при обновлении базы данных со старой версии до новой.",
+          "Fixed a crash on Android during the database migration from the previous version."
+        ],
+        [
+          "Подняли разрешение обложек в системном плеере и кэше до 1024 px — в шторке уведомлений и на экране блокировки они больше не мылятся. Также поправили жест шторки плеера вверх и добавили индексацию под большие коллекции.",
+          "Raised artwork resolution for the system media player and disk cache up to 1024 px so covers stay crisp in notifications and on the lock screen. We also fixed pulling the player sheet upward and improved indexing for large libraries."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Скорость и ядро",
+        "Speed and shared core"
+      ],
+      "title": [
+        "Быстрая работа на библиотеках 40 000+ треков",
+        "Built to stay fast on 40,000+ track libraries"
+      ],
+      "body": [
+        [
+          "Основная логика поиска, очереди, «Моей волны», радио, умных плейлистов, статистики, итогов года, наград, Джем-сессий и песочницы плагинов вынесена в общее ядро, которое одинаково работает на ПК и телефоне.",
+          "Core logic for search, queues, My Wave, radio, smart playlists, stats, recaps, badges, Jam sessions, and the plugin sandbox now lives in a shared core used across desktop and mobile."
+        ],
+        [
+          "Ускорили поиск, пагинацию и работу с базой на больших коллекциях в десятки тысяч треков — интерфейс не подвисает при прокрутке и переключении треков.",
+          "We sped up search, paging, and database queries on libraries with tens of thousands of tracks so scrolling and skipping stay responsive."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Альбомы и Linux",
+        "Albums and Linux"
+      ],
+      "title": [
+        "Переключатель «Сингл» и поддержка Flatpak / AUR",
+        "Single toggle and Flatpak / AUR support"
+      ],
+      "body": [
+        [
+          "В окне редактирования альбома появилась галочка «Сингл». Если её включить, релиз помечается как сингл, а номер трека автоматически фиксируется на единице (работает и для локальных файлов, и на сервере).",
+          "Album editing now includes a Single checkbox. Turning it on marks the release as a single and keeps the track number pinned to 1 for both local files and server libraries."
+        ],
+        [
+          "На Linux Nami теперь корректно определяет установку через Flatpak и AUR (как раньше Nix) и не мешает системному пакетному менеджеру обновлять приложение.",
+          "On Linux, Nami now detects Flatpak and AUR installs (alongside Nix) and leaves updates to your package manager instead of showing conflicting built-in prompts."
+        ],
+        [
+          "Также в установщике Windows появилось аккуратное уведомление с просьбой закрыть запущенное приложение перед обновлением.",
+          "The Windows installer now prompts cleanly to close a running copy before updating."
+        ]
+      ]
+    }
+  ]
+}
