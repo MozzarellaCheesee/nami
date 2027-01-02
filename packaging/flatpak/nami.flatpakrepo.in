@@ -1,0 +1,6 @@
+[Flatpak Repo]
+Title=Nami
+Url=https://mozzarellacheesee.github.io/nami/flatpak/repo
+Homepage=https://nami-music.ru/
+Icon=https://raw.githubusercontent.com/MozzarellaCheesee/nami/main/assets/icon-wave.png
+GPGKey=@GPG_KEY_BASE64@

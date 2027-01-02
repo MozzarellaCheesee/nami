@@ -1,0 +1,209 @@
+name: Linux Packages (Flatpak & AUR)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Which package(s) to check/build
+        type: choice
+        options:
+          - all
+          - nami
+          - shiosai
+          - server
+        default: all
+      publish_flatpak:
+        description: Upload built .flatpak bundles to GitHub Releases
+        type: boolean
+        default: false
+      publish_aur:
+        description: Push updated PKGBUILD/.SRCINFO to AUR (requires AUR_SSH_PRIVATE_KEY)
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      target:
+        type: string
+        required: false
+        default: all
+      publish_flatpak:
+        type: boolean
+        required: false
+        default: false
+      publish_aur:
+        type: boolean
+        required: false
+        default: false
+    secrets:
+      AUR_SSH_PRIVATE_KEY:
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    name: Verify Linux metadata
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install validators
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends appstream desktop-file-utils
+      - name: Check sync & run tests
+        run: |
+          python3 tools/sync-linux-packages.py --check
+          python3 tools/test-sync-linux-packages.py
+      - name: Validate desktop files, AppStream XML, and shell scripts
+        run: |
+          desktop-file-validate \
+            packaging/linux/ru.nami.desktop.desktop \
+            packaging/linux/ru.nami.shiosai.desktop \
+            packaging/flatpak/ru.nami_music.Nami/ru.nami_music.Nami.desktop \
+            packaging/flatpak/ru.nami_music.Shiosai/ru.nami_music.Shiosai.desktop
+          appstreamcli validate --no-net \
+            packaging/linux/ru.nami.desktop.metainfo.xml \
+            packaging/linux/ru.nami.shiosai.metainfo.xml \
+            packaging/flatpak/ru.nami_music.Nami/ru.nami_music.Nami.metainfo.xml \
+            packaging/flatpak/ru.nami_music.Shiosai/ru.nami_music.Shiosai.metainfo.xml
+          bash -n packaging/flatpak/build-flatpak.sh
+          for pkg in packaging/aur/*/PKGBUILD; do
+            bash -n "$pkg"
+          done
+
+  flatpak:
+    name: Flatpak (${{ matrix.arch }})
+    needs: verify
+    if: ${{ inputs.target == 'all' || inputs.target == 'nami' || inputs.target == 'shiosai' || inputs.target == '' }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, os: ubuntu-24.04 }
+          - { arch: aarch64, os: ubuntu-24.04-arm }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Flatpak toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends flatpak flatpak-builder appstream desktop-file-utils python3
+          sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+      - name: Run Flathub linter
+        if: ${{ matrix.arch == 'x86_64' }}
+        run: |
+          sudo flatpak install -y --noninteractive flathub org.flatpak.Builder
+          for app_id in ru.nami_music.Nami ru.nami_music.Shiosai; do
+            (
+              cd "packaging/flatpak/$app_id"
+              flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest "$app_id.yml"
+              flatpak run --command=flatpak-builder-lint org.flatpak.Builder appstream "$app_id.metainfo.xml"
+            )
+          done
+      - name: Build Nami Flatpak
+        if: ${{ inputs.target == 'all' || inputs.target == 'nami' || inputs.target == '' }}
+        run: |
+          sudo flatpak install -y --noninteractive flathub org.gnome.Platform//48 org.gnome.Sdk//48
+          bash packaging/flatpak/build-flatpak.sh nami flatpak-out
+      - name: Build Shiosai Flatpak
+        if: ${{ inputs.target == 'all' || inputs.target == 'shiosai' || inputs.target == '' }}
+        run: |
+          sudo flatpak install -y --noninteractive flathub org.freedesktop.Platform//24.08 org.freedesktop.Sdk//24.08
+          bash packaging/flatpak/build-flatpak.sh shiosai flatpak-out
+      - uses: actions/upload-artifact@v5
+        with:
+          name: flatpak-${{ matrix.arch }}
+          path: flatpak-out/*.flatpak
+          if-no-files-found: error
+      - name: Upload Flatpak bundles to GitHub Releases
+        if: ${{ inputs.publish_flatpak }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for app in nami shiosai; do
+            if [ "${{ inputs.target }}" != "all" ] && [ -n "${{ inputs.target }}" ] && [ "${{ inputs.target }}" != "$app" ]; then
+              continue
+            fi
+            tag="$(python3 -c 'import json,sys; print(json.load(open("packaging/nix/releases.json"))[sys.argv[1]]["tag"])' "$app")"
+            ver="$(python3 -c 'import json,sys; print(json.load(open("packaging/nix/releases.json"))[sys.argv[1]]["version"])' "$app")"
+            prefix="Nami"
+            [ "$app" = "shiosai" ] && prefix="Shiosai"
+            bundle="flatpak-out/${prefix}-${ver}-linux-${{ matrix.arch }}.flatpak"
+            if [ -s "$bundle" ]; then
+              gh release upload "$tag" "$bundle" --clobber -R MozzarellaCheesee/nami
+            fi
+          done
+
+  aur-check:
+    name: AUR .SRCINFO check
+    needs: verify
+    runs-on: ubuntu-24.04
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verify makepkg --printsrcinfo matches committed .SRCINFO
+        run: |
+          set -euo pipefail
+          useradd -m builder
+          cp -r packaging/aur /home/builder/aur
+          chown -R builder:builder /home/builder/aur
+          for pkg in nami-bin shiosai-bin nami-server-bin; do
+            echo "=== Checking $pkg ==="
+            su - builder -c "cd ~/aur/$pkg && makepkg --printsrcinfo" > "/tmp/$pkg.SRCINFO"
+            diff -u "packaging/aur/$pkg/.SRCINFO" "/tmp/$pkg.SRCINFO"
+          done
+
+  publish-aur:
+    name: Publish to AUR
+    needs: aur-check
+    if: ${{ inputs.publish_aur && secrets.AUR_SSH_PRIVATE_KEY != '' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure AUR SSH key
+        env:
+          AUR_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+        run: |
+          install -dm700 ~/.ssh
+          printf '%s\n' "$AUR_KEY" > ~/.ssh/aur_key
+          chmod 600 ~/.ssh/aur_key
+          ssh-keyscan -H aur.archlinux.org >> ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<'EOF'
+          Host aur.archlinux.org
+            User aur
+            IdentityFile ~/.ssh/aur_key
+            IdentitiesOnly yes
+          EOF
+          chmod 600 ~/.ssh/config
+      - name: Push selected AUR packages
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          git config --global user.name "nami-release"
+          git config --global user.email "release@nami-music.ru"
+          pkgs=()
+          case "${TARGET:-all}" in
+            all) pkgs=(nami-bin shiosai-bin nami-server-bin) ;;
+            nami) pkgs=(nami-bin) ;;
+            shiosai) pkgs=(shiosai-bin) ;;
+            server) pkgs=(nami-server-bin) ;;
+            *) echo "Unknown target: $TARGET" >&2; exit 1 ;;
+          esac
+          for pkg in "${pkgs[@]}"; do
+            ver="$(python3 -c 'import re,sys; t=open(sys.argv[1]).read(); print(re.search(r"^_pkgver=(.+)$", t, re.M).group(1))' "packaging/aur/$pkg/PKGBUILD")"
+            work="/tmp/aur-repo-$pkg"
+            rm -rf "$work"
+            git clone "ssh://aur@aur.archlinux.org/${pkg}.git" "$work"
+            find "$work" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+            cp -a "packaging/aur/$pkg/." "$work/"
+            git -C "$work" add -A
+            if ! git -C "$work" diff --cached --quiet; then
+              git -C "$work" commit -m "update to $ver"
+              git -C "$work" push origin master
+            else
+              echo "$pkg already at $ver"
+            fi
+          done

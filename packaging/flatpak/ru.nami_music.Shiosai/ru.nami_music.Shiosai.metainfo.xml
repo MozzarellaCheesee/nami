@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ru.nami_music.Shiosai</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary=https://nami-music.ru/terms/</project_license>
+  <name>Shiosai</name>
+  <summary>GPU-accelerated desktop music player for Nami</summary>
+  <summary xml:lang="ru">Быстрый GPU-плеер для вашей коллекции и сервера Nami</summary>
+  <description>
+    <p>Shiosai is a fast single-binary GPU music client built on the shared Nami core, supporting local libraries, self-hosted Nami servers, Connect handoff, plugins, and low memory usage on Wayland and X11.</p>
+    <p xml:lang="ru">Shiosai — быстрый GPU-клиент Nami в одном исполняемом файле: локальная медиатека, подключение к серверу Nami, передача воспроизведения, плагины и низкое потребление памяти на Wayland и X11.</p>
+  </description>
+  <developer id="ru.nami-music">
+    <name>Nami</name>
+  </developer>
+  <url type="homepage">https://nami-music.ru/</url>
+  <url type="bugtracker">https://github.com/MozzarellaCheesee/nami/issues</url>
+  <launchable type="desktop-id">ru.nami_music.Shiosai.desktop</launchable>
+  <icon type="stock">ru.nami_music.Shiosai</icon>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Player</category>
+  </categories>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Home screen</caption>
+      <caption xml:lang="ru">Главный экран</caption>
+      <image>https://raw.githubusercontent.com/MozzarellaCheesee/nami/main/assets/desktop-home.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>Library</caption>
+      <caption xml:lang="ru">Медиатека</caption>
+      <image>https://raw.githubusercontent.com/MozzarellaCheesee/nami/main/assets/library.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>Player</caption>
+      <caption xml:lang="ru">Плеер</caption>
+      <image>https://raw.githubusercontent.com/MozzarellaCheesee/nami/main/assets/player.jpg</image>
+    </screenshot>
+  </screenshots>
+  <provides>
+    <binary>shiosai</binary>
+  </provides>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="0.0.4-beta" date="2026-12-31">
+      <url type="details">https://nami-music.ru/updates/0.0.4-shiosai-beta/</url>
+    </release>
+  </releases>
+</component>

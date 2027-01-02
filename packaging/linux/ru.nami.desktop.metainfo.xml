@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ru.nami.desktop</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary=https://nami-music.ru/terms/</project_license>
+  <name>Nami</name>
+  <summary>Music player for your local library and Nami server</summary>
+  <summary xml:lang="ru">Музыкальный плеер для вашей коллекции и сервера Nami</summary>
+  <description>
+    <p>Nami is a desktop music player for your local audio files and self-hosted Nami server, with lossless playback, equalizer, Opus converter, phone sync, and remote device handoff.</p>
+    <p xml:lang="ru">Nami — настольный музыкальный плеер для локальной медиатеки и собственного сервера Nami: воспроизведение без потерь, эквалайзер, конвертер в Opus, синхронизация с телефоном и передача воспроизведения между устройствами.</p>
+  </description>
+  <developer id="ru.nami-music">
+    <name>Nami</name>
+  </developer>
+  <url type="homepage">https://nami-music.ru/</url>
+  <url type="bugtracker">https://github.com/MozzarellaCheesee/nami/issues</url>
+  <launchable type="desktop-id">ru.nami.desktop.desktop</launchable>
+  <icon type="stock">ru.nami.desktop</icon>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Player</category>
+  </categories>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Home screen</caption>
+      <caption xml:lang="ru">Главный экран</caption>
+      <image>https://raw.githubusercontent.com/MozzarellaCheesee/nami/main/assets/desktop-home.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>Library</caption>
+      <caption xml:lang="ru">Медиатека</caption>
+      <image>https://raw.githubusercontent.com/MozzarellaCheesee/nami/main/assets/library.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>Player</caption>
+      <caption xml:lang="ru">Плеер</caption>
+      <image>https://raw.githubusercontent.com/MozzarellaCheesee/nami/main/assets/player.jpg</image>
+    </screenshot>
+  </screenshots>
+  <provides>
+    <binary>nami-desktop</binary>
+  </provides>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.4.7" date="2026-12-31">
+      <url type="details">https://nami-music.ru/updates/1.4.7/</url>
+    </release>
+  </releases>
+</component>

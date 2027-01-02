@@ -1,0 +1,27 @@
+[Unit]
+Description=Nami self-hosted music server
+Documentation=https://nami-music.ru/server/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nami
+Group=nami
+StateDirectory=nami-server
+WorkingDirectory=/var/lib/nami-server
+Environment=NAMI_DATA_DIR=/var/lib/nami-server
+Environment=NAMI_DB_PATH=/var/lib/nami-server/nami.db
+Environment=NAMI_PORT=4533
+EnvironmentFile=-/etc/nami-server.env
+ExecStart=/usr/bin/nami-server
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/nami-server
+
+[Install]
+WantedBy=multi-user.target

@@ -4,8 +4,8 @@
     "Nami 1.4.8"
   ],
   "summary": [
-    "«Моя волна» теперь переезжает на другое устройство вместе со своими режимами и кнопками, на Android обложки в системном плеере стали заметно чётче и исправлен вылет после обновления, большие коллекции работают быстрее, а у альбомов появился переключатель «Сингл».",
-    "My Wave now follows you across devices with its modes and controls intact, Android notification artwork is sharper and the post-update crash is fixed, large libraries run faster, and albums gain a Single toggle."
+    "«Моя волна» переезжает между устройствами вместе с режимами и кнопками, перемотка и переключение с пульта срабатывают сразу, полностью переработано «Здоровье библиотеки», исправлен порядок «Нового в библиотеке» и треков из osu!, большие коллекции на 40 000+ треков работают быстрее, а в Discord всегда приходят обложки со своей иконкой приложения.",
+    "My Wave moves across devices with its modes and controls intact, remote seeking and skipping respond immediately, Library Health is overhauled, Fresh Albums ordering and osu! local pairing are fixed, 40,000+ track libraries run faster, and Discord RPC reliably loads covers with its own app icon."
   ],
   "poster": "1.4.8.png",
   "sections": [
@@ -15,17 +15,37 @@
         "Wave and Connect"
       ],
       "title": [
-        "«Моя волна» не теряется при переходе на другое устройство",
-        "My Wave stays intact when switching devices"
+        "«Моя волна» и мгновенное управление с пульта",
+        "My Wave handoff and instant remote controls"
       ],
       "body": [
         [
-          "Если запустить «Мою волну» на одном устройстве и переключить воспроизведение на другое, оно больше не превращается в обычную очередь: режим, пресет, причина подбора и кнопки «Больше такого» / «Меньше такого» переходят вместе с треком.",
-          "When you start My Wave on one device and transfer playback to another, it no longer turns into a plain queue: the mode, preset, match reason, and like/dislike-style feedback controls move over with the track."
+          "Если запустить «Мою волну» на одном устройстве и переключить воспроизведение на другое, оно больше не превращается в обычную очередь: режим, пресет, причина подбора и кнопки «Больше такого» / «Меньше такого» переходят вместе с треком. Устройство-пульт тоже показывает активный блок «Моей волны».",
+          "When you start My Wave on one device and transfer playback to another, it no longer drops down to a plain queue: the mode, preset, match reason, and feedback controls move with the track. A remote device also mirrors the active My Wave card."
         ],
         [
-          "Устройство-пульт тоже показывает активный блок «Моей волны» и подстраивается под текущий режим. Исправлена задержка при переключении треков с телефона и случайная пауза при передаче воспроизведения.",
-          "A remote device now mirrors the active My Wave card and current mode as well. We also cut track-skip latency from the phone and fixed playback pausing itself after transfer."
+          "Перемотка трека на ПК сразу отражается на телефоне-пульте, кнопки «Далее» и «Назад» срабатывают без задержки, а случайная пауза после передачи воспроизведения исправлена.",
+          "Seeking on desktop now updates the phone remote right away, Next and Previous skip immediately, and playback no longer pauses itself after transfer."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Библиотека и osu!",
+        "Library and osu!"
+      ],
+      "title": [
+        "«Здоровье библиотеки», новинки и локальные треки из osu!",
+        "Library Health, Fresh Albums, and local osu! tracks"
+      ],
+      "body": [
+        [
+          "Переработали все инструменты «Здоровья библиотеки» на ПК и Android: поиск дубликатов учитывает качество звука, исправление тегов и очистка работают аккуратно с защитой данных, а результаты кэшируются для больших коллекций.",
+          "Overhauled every Library Health tool on desktop and Android: duplicate scanning sorts by audio quality, cleanup and tag tools protect your data, and results cache cleanly for large libraries."
+        ],
+        [
+          "Исправили порядок альбомов в разделе «Новое в библиотеке». Треки, перенесённые из osu!, теперь правильно распознаются как локальные и не помечаются как «только на сервере».",
+          "Fixed album ordering in the Fresh Albums section. Tracks imported from osu! now match local files properly instead of appearing as server-only."
         ]
       ]
     },
@@ -35,17 +55,17 @@
         "Android"
       ],
       "title": [
-        "Чёткие обложки и исправление вылета после обновления",
-        "Sharper artwork and post-update crash fix"
+        "Чёткие обложки, быстрый импорт и стабильное обновление",
+        "Crisper artwork, faster imports, and update crash fix"
       ],
       "body": [
         [
-          "Исправили вылет приложения на Android при обновлении базы данных со старой версии до новой.",
-          "Fixed a crash on Android during the database migration from the previous version."
+          "Исправили вылет на Android при обновлении базы данных со старой версии до новой. Подняли разрешение обложек в системном плеере и кэше до 1024 px — в шторке уведомлений и на экране блокировки они больше не мылятся.",
+          "Fixed the Android crash when migrating the database from the previous version. Raised artwork resolution in the system media player and disk cache up to 1024 px so notification and lock-screen covers stay sharp."
         ],
         [
-          "Подняли разрешение обложек в системном плеере и кэше до 1024 px — в шторке уведомлений и на экране блокировки они больше не мылятся. Также поправили жест шторки плеера вверх и добавили индексацию под большие коллекции.",
-          "Raised artwork resolution for the system media player and disk cache up to 1024 px so covers stay crisp in notifications and on the lock screen. We also fixed pulling the player sheet upward and improved indexing for large libraries."
+          "Поправили жест раскрытия шторки плеера вверх и ускорили первый импорт и индексацию на больших коллекциях.",
+          "Fixed dragging the player sheet upward and sped up initial import and indexing for large libraries."
         ]
       ]
     },
@@ -55,41 +75,37 @@
         "Speed and shared core"
       ],
       "title": [
-        "Быстрая работа на библиотеках 40 000+ треков",
-        "Built to stay fast on 40,000+ track libraries"
+        "Единое ядро, общий маркет плагинов и скорость на 40 000+ треках",
+        "Shared core, unified plugin market, and 40,000+ speed"
       ],
       "body": [
         [
-          "Основная логика поиска, очереди, «Моей волны», радио, умных плейлистов, статистики, итогов года, наград, Джем-сессий и песочницы плагинов вынесена в общее ядро, которое одинаково работает на ПК и телефоне.",
-          "Core logic for search, queues, My Wave, radio, smart playlists, stats, recaps, badges, Jam sessions, and the plugin sandbox now lives in a shared core used across desktop and mobile."
+          "Логика плеера, поиска, очереди, «Моей волны», радио, умных плейлистов, статистики, итогов, наград, Джем-сессий и песочницы плагинов объединена в одно общее ядро. Плагины на ПК и телефоне работают через общий каталог и одну песочницу.",
+          "Core logic for playback, search, queues, My Wave, radio, smart playlists, stats, recaps, badges, Jam sessions, and the plugin sandbox now runs in a single shared core. Desktop and mobile plugins share one sandbox and the official catalog."
         ],
         [
-          "Ускорили поиск, пагинацию и работу с базой на больших коллекциях в десятки тысяч треков — интерфейс не подвисает при прокрутке и переключении треков.",
-          "We sped up search, paging, and database queries on libraries with tens of thousands of tracks so scrolling and skipping stay responsive."
+          "Ускорили первичное сканирование, кэширование миниатюр обложек, поиск и работу с базой на библиотеках из десятков тысяч треков.",
+          "Accelerated initial scanning, cover thumbnail caching, search, and database queries on libraries with tens of thousands of tracks."
         ]
       ]
     },
     {
       "label": [
-        "Альбомы и Linux",
-        "Albums and Linux"
+        "Discord, синглы и ОС",
+        "Discord, singles, and OS"
       ],
       "title": [
-        "Переключатель «Сингл» и поддержка Flatpak / AUR",
-        "Single toggle and Flatpak / AUR support"
+        "Обложки в Discord, переключатель «Сингл», Windows и Linux",
+        "Discord covers, Single toggle, Windows and Linux"
       ],
       "body": [
         [
-          "В окне редактирования альбома появилась галочка «Сингл». Если её включить, релиз помечается как сингл, а номер трека автоматически фиксируется на единице (работает и для локальных файлов, и на сервере).",
-          "Album editing now includes a Single checkbox. Turning it on marks the release as a single and keeps the track number pinned to 1 for both local files and server libraries."
+          "Обложки в Discord RPC теперь подгружаются стабильно, а у Nami и Shiosai отображаются свои отдельные иконки приложений. В редактировании альбома появился переключатель «Сингл» — у синглов номер трека всегда равен 1.",
+          "Discord RPC now loads covers reliably and displays distinct app icons for Nami and Shiosai. Album editing adds a Single toggle so singles always keep track number 1."
         ],
         [
-          "На Linux Nami теперь корректно определяет установку через Flatpak и AUR (как раньше Nix) и не мешает системному пакетному менеджеру обновлять приложение.",
-          "On Linux, Nami now detects Flatpak and AUR installs (alongside Nix) and leaves updates to your package manager instead of showing conflicting built-in prompts."
-        ],
-        [
-          "Также в установщике Windows появилось аккуратное уведомление с просьбой закрыть запущенное приложение перед обновлением.",
-          "The Windows installer now prompts cleanly to close a running copy before updating."
+          "На Windows убрали мелькающие консольные окна фоновых утилит и добавили понятное уведомление установщика, если плеер уже запущен. На Linux добавлено определение установок Flatpak и AUR.",
+          "On Windows, background helper tools no longer flash console windows and the installer prompts cleanly if the app is already running. On Linux, Nami detects Flatpak and AUR installs."
         ]
       ]
     }

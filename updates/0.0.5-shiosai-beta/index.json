@@ -4,8 +4,8 @@
     "Shiosai 0.0.5-beta"
   ],
   "summary": [
-    "«Моя волна» теперь синхронизируется и переносится между Shiosai, Nami и телефоном со всеми кнопками, перетаскивание окна за шапку снова работает со снегопадом, добавлен переключатель «Сингл», а большие библиотеки и плагины работают через общее ядро.",
-    "My Wave now syncs and transfers across Shiosai, Nami, and mobile with its controls intact, dragging the window by the header works again with snow enabled, albums gain a Single toggle, and large libraries and plugins run on the shared core."
+    "«Моя волна» переносится между Shiosai, Nami и телефоном со всеми кнопками, перемотка в Connect идёт без задержки, переработано «Здоровье библиотеки», исправлено перетаскивание окна за шапку, а сканирование и плагины работают быстрее на едином ядре.",
+    "My Wave transfers across Shiosai, Nami, and mobile with its controls intact, Connect seeking updates immediately, Library Health is overhauled, header window dragging is fixed, and scanning and plugins run faster on the shared core."
   ],
   "poster": "0.0.5-shiosai-beta.png",
   "sections": [
@@ -15,61 +15,81 @@
         "Wave and Connect"
       ],
       "title": [
-        "Полноценная «Моя волна» на другом устройстве",
-        "Full My Wave controls when transferring playback"
+        "Полноценная «Моя волна» и мгновенная перемотка",
+        "Full My Wave controls and instant seeking"
       ],
       "body": [
         [
-          "Когда «Моя волна» запущена в Nami или на телефоне, блок волны в Shiosai теперь сам подстраивается под текущий режим, показывает пресет и причину подбора, а при передаче воспроизведения волна продолжает играть как волна, а не как обычная очередь.",
-          "When My Wave is playing on Nami or mobile, the Wave card in Shiosai now mirrors its mode, preset, and match reason, and transferring playback keeps My Wave active instead of downgrading it to a plain queue."
+          "Когда «Моя волна» запущена в Nami или на телефоне, блок волны в Shiosai подстраивается под текущий режим, показывает пресет и причину подбора. При передаче воспроизведения волна остаётся волной, а не сбрасывается в обычную очередь.",
+          "When My Wave plays on Nami or mobile, the Wave card in Shiosai mirrors its mode, preset, and match reason. Transferring playback keeps My Wave active instead of downgrading it to a plain queue."
         ],
         [
-          "Исправили ситуацию, когда после переключения на другое устройство воспроизведение ставилось на паузу, и ускорили отклик пульта.",
-          "Fixed playback pausing after switching devices and improved remote-control responsiveness."
+          "Исправили паузу после переключения устройства и ускорили синхронизацию перемотки и кнопок управления в режиме пульта.",
+          "Fixed playback pausing after switching devices and made remote seeking and playback buttons respond right away."
         ]
       ]
     },
     {
       "label": [
-        "Удобство и стабильность",
-        "Usability and stability"
+        "Библиотека и osu!",
+        "Library and osu!"
       ],
       "title": [
-        "Перетаскивание окна, переключатель «Сингл» и тихие логи",
-        "Window dragging, Single toggle, and quieter error logs"
+        "«Здоровье библиотеки», порядок новинок и треки из osu!",
+        "Library Health, Fresh Albums ordering, and osu! pairing"
       ],
       "body": [
         [
-          "Вернули перетаскивание окна за шапку на Windows при включённом зимнем фоне со снегом — кнопки управления при этом работают как положено.",
-          "Restored dragging the window by the header on Windows while the winter snow scene is active, keeping all header buttons working normally."
+          "Доработали все инструменты «Здоровья библиотеки» для безопасной проверки и очистки коллекции, сортировки дубликатов по качеству и правки тегов.",
+          "Overhauled all Library Health tools for safe inspection, quality-sorted duplicate review, cleanup, and tag editing."
         ],
         [
-          "В редактировании альбома добавили чекбокс «Сингл»: у синглов номер трека всегда равен 1. Изменения синхронизируются и с сервером Nami 1.4.9, и с локальной медиатекой.",
-          "Added a Single checkbox when editing albums so singles always keep track number 1. Changes sync with Nami Server 1.4.9 as well as local libraries."
-        ],
-        [
-          "Убрали лишние записи ERROR из телеметрии при обычной недоступности сервера, ошибках входа и сбросе аудиовыхода — они переведены в предупреждения.",
-          "Downgraded routine offline, login, and audio-output reset events from ERROR to WARN so error logs stay focused on real bugs."
+          "Поправили порядок свежих альбомов в разделе «Новое в библиотеке». Треки из osu! теперь корректно связываются с локальными файлами и не выглядят как «только на сервере».",
+          "Fixed sorting of fresh albums in the Recently Added section. Tracks imported from osu! now pair with local files properly instead of appearing as server-only."
         ]
       ]
     },
     {
       "label": [
-        "Ядро, плагины и Linux",
-        "Core, plugins, and Linux"
+        "Скорость и ядро",
+        "Speed and shared core"
       ],
       "title": [
-        "Ускорение на 40 000+ треках и поддержка Flatpak / AUR",
-        "Faster 40,000+ libraries and Flatpak / AUR support"
+        "Параллельное сканирование, единое ядро и общий маркет плагинов",
+        "Parallel scanning, shared core, and unified plugin market"
       ],
       "body": [
         [
-          "Медиатека Shiosai перешла на снимок SQLite из общего ядра с плавным переходом со старого JSON, а плагины и их интерфейс теперь работают на единой песочнице и официальном каталоге.",
-          "Shiosai now stores a SQLite library snapshot via the shared core with seamless fallback from legacy JSON, and plugins share the unified sandbox and official marketplace."
+          "Shiosai переведён на единое ядро со снимком медиатеки SQLite и плавным переходом со старого JSON, а плагины работают на общей песочнице и официальном маркете.",
+          "Shiosai now runs on the unified core with a SQLite library snapshot and seamless migration from legacy JSON, while plugins use the shared sandbox and official marketplace."
         ],
         [
-          "На Linux добавлено определение установок Flatpak и AUR (в дополнение к Nix) и корректный Wayland app_id внутри Flatpak. В установщике Windows убрано мигание консоли и добавлено предупреждение, если плеер уже запущен.",
-          "On Linux, Shiosai now detects Flatpak and AUR installs (alongside Nix) and uses the matching Wayland app_id inside Flatpak. On Windows, the installer no longer flashes a console window and warns if the app is already running."
+          "Добавили параллельное потоковое сканирование при первом импорте огромной библиотеки и ускорили загрузку и кэширование миниатюр обложек для 40 000+ треков.",
+          "Added parallel streaming scan batches for huge first imports and sped up cover thumbnail decoding and caching for 40,000+ track libraries."
+        ]
+      ]
+    },
+    {
+      "label": [
+        "Окно, Discord и ОС",
+        "Window, Discord, and OS"
+      ],
+      "title": [
+        "Перетаскивание окна, Discord RPC, синглы и системы",
+        "Window dragging, Discord RPC, singles, and OS support"
+      ],
+      "body": [
+        [
+          "Исправили вылет при перетаскивании окна за шапку на Windows (теперь используется асинхронное перемещение, кнопки в шапке работают без сбоев). Добавили чекбокс «Сингл» в редактировании альбома — у синглов номер трека всегда равен 1.",
+          "Fixed a crash when dragging the window by the header on Windows (using async move while keeping all header buttons responsive). Added a Single checkbox in album editing so singles always keep track number 1."
+        ],
+        [
+          "В Discord RPC обложки загружаются стабильно, а у Shiosai отображается своя иконка. Рутинные ошибки сети, входа и сброса аудиовыхода понижены с ERROR до WARN.",
+          "Discord RPC reliably loads covers and shows Shiosai's own icon. Routine offline, login, and audio-output reset events are downgraded from ERROR to WARN."
+        ],
+        [
+          "На Windows убрали мигание консольных окон фоновых утилит и добавили предупреждение установщика, если приложение уже запущено. На Linux добавлено определение установок Flatpak и AUR и корректный Wayland app_id.",
+          "On Windows, background helper tools no longer flash console windows and the installer warns if the app is already running. On Linux, Shiosai detects Flatpak and AUR installs and uses the matching Wayland app_id."
         ]
       ]
     }

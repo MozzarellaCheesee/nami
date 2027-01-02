@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Nami
+Comment=Music player for your local library and Nami server
+Comment[ru]=Музыкальный плеер для вашей коллекции и сервера Nami
+Exec=nami-desktop %U
+Icon=ru.nami_music.Nami
+StartupWMClass=nami-desktop
+Terminal=false
+Categories=AudioVideo;Audio;Player;Music;
+MimeType=audio/flac;audio/mpeg;audio/mp4;audio/aac;audio/ogg;audio/opus;audio/wav;audio/x-wav;audio/aiff;audio/x-ms-wma;audio/x-ape;audio/x-wavpack;audio/x-matroska;

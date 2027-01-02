@@ -1,0 +1,45 @@
+# Maintainer: Nami <release@nami-music.ru>
+pkgname=shiosai-bin
+_pkgver=0.0.4-beta
+pkgver=0.0.4beta
+pkgrel=1
+_tag=shiosai-v0.0.4-beta
+pkgdesc="GPU-accelerated desktop music player for Nami"
+arch=('x86_64' 'aarch64')
+url="https://nami-music.ru/"
+license=('LicenseRef-proprietary')
+depends=(
+  'alsa-lib'
+  'fontconfig'
+  'freetype2'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'libxcb'
+  'xcb-util-wm'
+  'libxcursor'
+  'vulkan-icd-loader'
+  'wayland'
+  'xdg-utils'
+  'hicolor-icon-theme'
+)
+optdepends=(
+  'ffmpeg: audio conversion and transcoding'
+  'xdg-desktop-portal: native file dialogs and global shortcuts'
+  'pipewire-pulse: PipeWire audio output'
+)
+provides=('shiosai')
+conflicts=('shiosai')
+options=('!strip' '!debug')
+source=('ru.nami.shiosai.metainfo.xml')
+sha256sums=('6c6bf2ed57db9935b127ccb78ed577e64323390f2812d2be03328b30ad4a4125')
+source_x86_64=("https://github.com/MozzarellaCheesee/nami/releases/download/${_tag}/Shiosai-${_pkgver}-linux-x64.deb")
+sha256sums_x86_64=('e045df8d1768ee9914101a0e2ae1eddb752730de6a3e379f088843b321897b52')
+source_aarch64=("https://github.com/MozzarellaCheesee/nami/releases/download/${_tag}/Shiosai-${_pkgver}-linux-arm64.deb")
+sha256sums_aarch64=('badff843aa5d7d52e57a7ad87e273f232d4036d7e6bd0121fa16b9551ca03edf')
+
+package() {
+  tar -xf data.tar.* -C "$pkgdir"
+  install -Dm644 "$srcdir/ru.nami.shiosai.metainfo.xml" "$pkgdir/usr/share/metainfo/ru.nami.shiosai.metainfo.xml"
+  install -dm755 "$pkgdir/usr/share/shiosai"
+  printf "aur\n" > "$pkgdir/usr/share/shiosai/aur-managed"
+}

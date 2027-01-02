@@ -1,0 +1,60 @@
+# Maintainer: Nami <release@nami-music.ru>
+pkgname=nami-server-bin
+_pkgver=1.4.8
+pkgver=1.4.8
+pkgrel=1
+_tag=server-v1.4.8
+pkgdesc="Self-hosted Nami music server"
+arch=('x86_64' 'aarch64')
+url="https://nami-music.ru/server/"
+license=('LicenseRef-proprietary')
+depends=(
+  'gcc-libs'
+  'glibc'
+)
+optdepends=(
+  'ffmpeg: audio transcoding'
+  'yt-dlp: network search and downloads'
+  'libpulse: Discord Rich Presence bridge'
+  'alsa-lib: Discord Rich Presence bridge'
+  'libx11: Discord Rich Presence bridge'
+)
+provides=('nami-server')
+conflicts=('nami-server')
+backup=('etc/nami-server.env')
+options=('!strip' '!debug')
+noextract=(
+  "nami-server-linux-x86_64-${_pkgver}.tar.gz"
+  "nami-server-linux-aarch64-${_pkgver}.tar.gz"
+)
+source=(
+  'nami-server.service'
+  'nami-server.sysusers'
+  'nami-server.tmpfiles'
+  'nami-server.env'
+)
+sha256sums=(
+  '9e7401663e7d80069ba38e7eefe1fd959d47e5dde33faa5db4e6d2a6d8d8307a'
+  '4f2dc4fc05b111c52a3d7f42cc1fe19e05ef8cf6f72ab2d063a63f20a83151d6'
+  '2cc75334cc1cae95d55d165fcef4a8c3e865e78b995ea5736e60038601e6d8e3'
+  '6b61ac0b656ebad6747f8538dcf74463cb35273989aec524d80ce26b9f71af26'
+)
+source_x86_64=("nami-server-linux-x86_64-${_pkgver}.tar.gz::https://github.com/MozzarellaCheesee/nami/releases/download/${_tag}/nami-server-linux-x86_64.tar.gz")
+sha256sums_x86_64=('38ecf2c9dfdbc2a0cd46def337b469cece36d671892b8e782fafea77b7841e65')
+source_aarch64=("nami-server-linux-aarch64-${_pkgver}.tar.gz::https://github.com/MozzarellaCheesee/nami/releases/download/${_tag}/nami-server-linux-aarch64.tar.gz")
+sha256sums_aarch64=('9ba1b80230fa5f7806fdd119ee5bc704371b9276f5d85afe4a9de80b5f1dedaa')
+
+package() {
+  local archive="nami-server-linux-${CARCH}-${_pkgver}.tar.gz"
+  install -dm755 "$pkgdir/usr/lib/nami-server" "$pkgdir/usr/bin"
+  tar -xzf "$srcdir/$archive" -C "$pkgdir/usr/lib/nami-server"
+  chmod 0755 "$pkgdir/usr/lib/nami-server/nami-server"
+  if [ -f "$pkgdir/usr/lib/nami-server/discord-bridge/nami-discord-bridge" ]; then
+    chmod 0755 "$pkgdir/usr/lib/nami-server/discord-bridge/nami-discord-bridge"
+  fi
+  ln -s /usr/lib/nami-server/nami-server "$pkgdir/usr/bin/nami-server"
+  install -Dm644 "$srcdir/nami-server.service" "$pkgdir/usr/lib/systemd/system/nami-server.service"
+  install -Dm644 "$srcdir/nami-server.sysusers" "$pkgdir/usr/lib/sysusers.d/nami-server.conf"
+  install -Dm644 "$srcdir/nami-server.tmpfiles" "$pkgdir/usr/lib/tmpfiles.d/nami-server.conf"
+  install -Dm644 "$srcdir/nami-server.env" "$pkgdir/etc/nami-server.env"
+}

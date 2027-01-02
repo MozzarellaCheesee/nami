@@ -1,0 +1,63 @@
+id: ru.nami_music.Nami
+runtime: org.gnome.Platform
+runtime-version: '48'
+sdk: org.gnome.Sdk
+command: nami-desktop
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --share=network
+  - --filesystem=xdg-music
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --own-name=org.mpris.MediaPlayer2.nami
+  - --filesystem=xdg-run/discord-ipc-0
+add-extensions:
+  org.freedesktop.Platform.ffmpeg-full:
+    directory: lib/ffmpeg
+    version: '24.08'
+    add-ld-path: .
+    no-autodownload: false
+    autodelete: false
+modules:
+  - name: nami
+    buildsystem: simple
+    sources:
+      - type: file
+        only-arches:
+          - x86_64
+        dest-filename: nami.deb
+        url: https://github.com/MozzarellaCheesee/nami/releases/download/v1.4.7/nami_1.4.7_amd64.deb
+        sha256: 562b8c71c12ecf03aed7c07527af08df3c7368305f26947fa9f16d2de67c04db
+      - type: file
+        only-arches:
+          - aarch64
+        dest-filename: nami.deb
+        url: https://github.com/MozzarellaCheesee/nami/releases/download/v1.4.7/nami_1.4.7_arm64.deb
+        sha256: 9460477d8dd65d0daaf639c4551f192310ae567d201c29ebb5eeb44c6a03a5e0
+      - type: file
+        path: ru.nami_music.Nami.desktop
+      - type: file
+        path: ru.nami_music.Nami.metainfo.xml
+    build-commands:
+      - ar x nami.deb
+      - mkdir -p unpacked /app/bin /app/lib/ffmpeg /app/share/applications /app/share/metainfo
+      - tar -xf data.tar.* -C unpacked
+      - cp -a unpacked/usr/bin/. /app/bin/
+      - if [ -d unpacked/usr/lib ]; then cp -a unpacked/usr/lib/. /app/lib/; fi
+      - |
+        for src in unpacked/usr/share/icons/hicolor/*/apps/*.png; do
+          [ -f "$src" ] || continue
+          size_dir="$(basename "$(dirname "$(dirname "$src")")")"
+          case "$size_dir" in
+            128x128@2) size_dir=256x256 ;;
+            256x256@2) size_dir=512x512 ;;
+            *@*) continue ;;
+          esac
+          install -Dm644 "$src" "/app/share/icons/hicolor/${size_dir}/apps/ru.nami_music.Nami.png"
+        done
+      - install -Dm644 ru.nami_music.Nami.desktop /app/share/applications/ru.nami_music.Nami.desktop
+      - install -Dm644 ru.nami_music.Nami.metainfo.xml /app/share/metainfo/ru.nami_music.Nami.metainfo.xml

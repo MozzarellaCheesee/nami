@@ -1,0 +1,63 @@
+id: ru.nami_music.Shiosai
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: shiosai
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --share=network
+  - --filesystem=xdg-music
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --own-name=org.mpris.MediaPlayer2.shiosai
+  - --filesystem=xdg-run/discord-ipc-0
+add-extensions:
+  org.freedesktop.Platform.ffmpeg-full:
+    directory: lib/ffmpeg
+    version: '24.08'
+    add-ld-path: .
+    no-autodownload: false
+    autodelete: false
+modules:
+  - name: xcb-util-wm
+    buildsystem: autotools
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - '*.la'
+      - '*.a'
+    sources:
+      - type: archive
+        url: https://xcb.freedesktop.org/dist/xcb-util-wm-0.4.2.tar.xz
+        sha256: 62c34e21d06264687faea7edbf63632c9f04d55e72114aa4a57bb95e4f888a0b
+  - name: shiosai
+    buildsystem: simple
+    sources:
+      - type: file
+        only-arches:
+          - x86_64
+        dest-filename: shiosai.deb
+        url: https://github.com/MozzarellaCheesee/nami/releases/download/shiosai-v0.0.4-beta/Shiosai-0.0.4-beta-linux-x64.deb
+        sha256: e045df8d1768ee9914101a0e2ae1eddb752730de6a3e379f088843b321897b52
+      - type: file
+        only-arches:
+          - aarch64
+        dest-filename: shiosai.deb
+        url: https://github.com/MozzarellaCheesee/nami/releases/download/shiosai-v0.0.4-beta/Shiosai-0.0.4-beta-linux-arm64.deb
+        sha256: badff843aa5d7d52e57a7ad87e273f232d4036d7e6bd0121fa16b9551ca03edf
+      - type: file
+        path: ru.nami_music.Shiosai.desktop
+      - type: file
+        path: ru.nami_music.Shiosai.metainfo.xml
+    build-commands:
+      - ar x shiosai.deb
+      - mkdir -p unpacked /app/lib/ffmpeg
+      - tar -xf data.tar.* -C unpacked
+      - install -Dm755 unpacked/usr/bin/shiosai /app/bin/shiosai
+      - install -Dm644 unpacked/usr/share/icons/hicolor/256x256/apps/ru.nami.shiosai.png /app/share/icons/hicolor/256x256/apps/ru.nami_music.Shiosai.png
+      - install -Dm644 ru.nami_music.Shiosai.desktop /app/share/applications/ru.nami_music.Shiosai.desktop
+      - install -Dm644 ru.nami_music.Shiosai.metainfo.xml /app/share/metainfo/ru.nami_music.Shiosai.metainfo.xml

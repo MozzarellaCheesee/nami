@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Shiosai
+Comment=GPU-accelerated desktop music player for Nami
+Comment[ru]=Быстрый GPU-плеер для вашей коллекции и сервера Nami
+Exec=shiosai %U
+Icon=ru.nami.shiosai
+StartupWMClass=ru.nami.shiosai
+Terminal=false
+Categories=AudioVideo;Audio;Player;Music;
+MimeType=x-scheme-handler/shiosai;audio/flac;audio/mpeg;audio/mp4;audio/aac;audio/ogg;audio/opus;audio/wav;audio/x-wav;audio/aiff;audio/x-ape;audio/x-wavpack;audio/x-matroska;
