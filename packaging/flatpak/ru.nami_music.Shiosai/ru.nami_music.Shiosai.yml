@@ -1,6 +1,6 @@
 id: ru.nami_music.Shiosai
 runtime: org.freedesktop.Platform
-runtime-version: '24.08'
+runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 command: shiosai
 finish-args:
@@ -18,7 +18,7 @@ finish-args:
 add-extensions:
   org.freedesktop.Platform.ffmpeg-full:
     directory: lib/ffmpeg
-    version: '24.08'
+    version: '26.08'
     add-ld-path: .
     no-autodownload: false
     autodelete: false

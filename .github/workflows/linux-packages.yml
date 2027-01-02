@@ -88,7 +88,7 @@ jobs:
       - name: Install Flatpak toolchain
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends flatpak flatpak-builder appstream desktop-file-utils python3
+          sudo apt-get install -y -qq --no-install-recommends flatpak flatpak-builder appstream desktop-file-utils python3 elfutils
           sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
       - name: Run Flathub linter
         if: ${{ matrix.arch == 'x86_64' }}
@@ -104,12 +104,12 @@ jobs:
       - name: Build Nami Flatpak
         if: ${{ inputs.target == 'all' || inputs.target == 'nami' || inputs.target == '' }}
         run: |
-          sudo flatpak install -y --noninteractive flathub org.gnome.Platform//48 org.gnome.Sdk//48
+          sudo flatpak install -y --noninteractive flathub org.gnome.Platform//51 org.gnome.Sdk//51
           bash packaging/flatpak/build-flatpak.sh nami flatpak-out
       - name: Build Shiosai Flatpak
         if: ${{ inputs.target == 'all' || inputs.target == 'shiosai' || inputs.target == '' }}
         run: |
-          sudo flatpak install -y --noninteractive flathub org.freedesktop.Platform//24.08 org.freedesktop.Sdk//24.08
+          sudo flatpak install -y --noninteractive flathub org.freedesktop.Platform//26.08 org.freedesktop.Sdk//26.08
           bash packaging/flatpak/build-flatpak.sh shiosai flatpak-out
       - uses: actions/upload-artifact@v5
         with:

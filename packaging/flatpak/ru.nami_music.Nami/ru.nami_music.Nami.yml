@@ -1,6 +1,6 @@
 id: ru.nami_music.Nami
 runtime: org.gnome.Platform
-runtime-version: '48'
+runtime-version: '51'
 sdk: org.gnome.Sdk
 command: nami-desktop
 finish-args:
@@ -18,7 +18,7 @@ finish-args:
 add-extensions:
   org.freedesktop.Platform.ffmpeg-full:
     directory: lib/ffmpeg
-    version: '24.08'
+    version: '26.08'
     add-ld-path: .
     no-autodownload: false
     autodelete: false

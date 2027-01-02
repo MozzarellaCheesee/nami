@@ -83,14 +83,14 @@ def format_srcinfo(
         lines.append(f"\tprovides = {prov}")
     for conf in conflicts:
         lines.append(f"\tconflicts = {conf}")
-    if backup:
-        for b in backup:
-            lines.append(f"\tbackup = {b}")
-    for o in options:
-        lines.append(f"\toptions = {o}")
     if noextract:
         for n in noextract:
             lines.append(f"\tnoextract = {n}")
+    for o in options:
+        lines.append(f"\toptions = {o}")
+    if backup:
+        for b in backup:
+            lines.append(f"\tbackup = {b}")
     for s in source:
         lines.append(f"\tsource = {s}")
     for h in sha256sums:
